@@ -646,6 +646,8 @@ Pertama kalinya data selain BCA disentuh. Langkah rinci unduhan & pemeriksaan ad
 
 ## Minggu 15 — Orkestrasi LangGraph
 
+**Langkah rinci, keputusan rancangan (15.A–15.E), dan daftar periksa: `docs/PANDUAN_MINGGU15.md`.**
+
 - [ ] **15.1** `StateGraph(AgentState)`, 4 node, alur: `START → extraction → analyst → market → reporting → END`
       *(Market Observer bisa paralel dengan extraction+analyst — nilai plus, dan memperkuat argumen "lebih cepat" di Skenario 3)*
 - [ ] **15.2** Conditional edge: kalau extraction gagal → retry sekali → kalau tetap gagal, lapor ke user (jangan lanjut menghitung dari data kosong)
