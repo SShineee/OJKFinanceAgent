@@ -71,6 +71,16 @@ def check_c_query_parser_and_identity_card() -> None:
     p3 = tb.parse_analysis_request("Bagaimana kinerja keuangan perbankan?", avail)
     _assert(p3["ticker"] is None and p3["year"] is None, f"Parser tanpa ticker harus None: {p3}")
 
+    # Uji pencocokan alias nama perusahaan generik (inisial & kata pembeda)
+    mock_lib = [
+        {"ticker": "bxyy", "company": "PT Bank Xeno Yotta Tbk"},
+        {"ticker": "bmst", "company": "PT Bank Mentari (Persero) Tbk"},
+    ]
+    p4 = tb.parse_analysis_request("analisis keuangan bxy 2025", ["bxyy", "bmst"], library_entries=mock_lib)
+    _assert(p4["ticker"] == "bxyy" and p4["year"] == 2025, f"Parser alias inisial gagal: {p4}")
+    p5 = tb.parse_analysis_request("bagaimana tren mentari 2024?", ["bxyy", "bmst"], library_entries=mock_lib)
+    _assert(p5["ticker"] == "bmst" and p5["year"] == 2024, f"Parser alias kata nama gagal: {p5}")
+
     ident = Identity(
         ticker="demo",
         year=2025,
@@ -86,6 +96,12 @@ def check_c_query_parser_and_identity_card() -> None:
     _assert("&amp;" in card and "&lt;" in card, "Escape HTML kartu identitas gagal")
     _assert("DEMO" in card and "2025" in card, "Info ticker/tahun hilang di kartu identitas")
 
+    # Uji usulan otomatis kode & tahun untuk PDF tanpa kode saham IDX (non-Tbk / LK mandiri)
+    tk1, yr1 = tb.suggest_fallback_ticker_year(filename="Laporan Keuangan Bank Contoh 31 Desember 2025.pdf")
+    _assert(tk1 == "contoh" and yr1 == 2025, f"Usulan fallback LK mandiri meleset: {(tk1, yr1)}")
+    tk2, yr2 = tb.suggest_fallback_ticker_year(filename="final_annual-report-alpha-finance-tahun-buku-2025.pdf")
+    _assert(tk2 == "alphafinan" and yr2 == 2025, f"Usulan fallback non-Tbk meleset: {(tk2, yr2)}")
+
 
 def check_d_upload_size_and_throttled_editor() -> None:
     # R18: 55 MB ditolak jika Local Bot API tidak aktif, diterima jika aktif
@@ -95,6 +111,26 @@ def check_d_upload_size_and_throttled_editor() -> None:
     _assert(ok_small, "File 10 MB seharusnya lolos mode standar")
     ok_local, _ = tb.check_upload_size(55 * 1024 * 1024, local_api_active=True)
     _assert(ok_local, "File 55 MB seharusnya lolos saat Local Bot API aktif")
+    _assert(tb._looks_like_telegram_api_json(b'{"ok":false,"error_code":401,"description":"Unauthorized"}'), "JSON Telegram API valid tidak dikenali")
+    _assert(not tb._looks_like_telegram_api_json(b"<html>404 Not Found</html>"), "HTML non-Telegram tidak boleh dikenali sebagai Local Bot API")
+
+    # Uji pemetaan path Docker WSL2 (colon ':' -> '\uf03a')
+    with tempfile.TemporaryDirectory() as tmpdir:
+        orig_cache = tb.LOCAL_API_CACHE_DIR
+        try:
+            tb.LOCAL_API_CACHE_DIR = Path(tmpdir)
+            wsl_dir = Path(tmpdir) / "12345\uf03aTOKEN_DEMO" / "documents"
+            wsl_dir.mkdir(parents=True)
+            sample_pdf = wsl_dir / "file_0.pdf"
+            sample_pdf.write_bytes(b"%PDF-1.4 demo")
+            resolved = tb._resolve_local_downloaded_file("/var/lib/telegram-bot-api/12345:TOKEN_DEMO/documents/file_0.pdf")
+            _assert(resolved == sample_pdf, f"Pemetaan path WSL2 gagal: {resolved}")
+            # Uji juga bentuk URL yang ditempel oleh Bot.get_file() di python-telegram-bot pada Windows
+            prefixed = "http://localhost:8081/file/bot12345:TOKEN_DEMO//var/lib/telegram-bot-api/12345:TOKEN_DEMO/documents/file_0.pdf"
+            resolved2 = tb._resolve_local_downloaded_file(prefixed)
+            _assert(resolved2 == sample_pdf, f"Pemetaan path WSL2 ber-prefix URL gagal: {resolved2}")
+        finally:
+            tb.LOCAL_API_CACHE_DIR = orig_cache
 
     # Throttle editor (16.3a)
     edits: list[str] = []

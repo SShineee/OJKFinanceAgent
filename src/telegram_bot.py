@@ -82,19 +82,33 @@ def is_user_authorized(user_id: int | None, allowed_users: set[int]) -> bool:
     return int(user_id) in allowed_users
 
 
+def _looks_like_telegram_api_json(raw_bytes: bytes) -> bool:
+    """Pastikan respons berasal dari Telegram Bot API (JSON memuat kunci `ok` dan `error_code`/`result`)."""
+    try:
+        data = json.loads(raw_bytes.decode("utf-8", errors="ignore"))
+    except (ValueError, TypeError):
+        return False
+    return isinstance(data, dict) and "ok" in data and ("error_code" in data or "result" in data)
+
+
 def detect_local_bot_api(url: str | None = None, timeout: float = 1.2) -> bool:
-    """Cek apakah Local Bot API Server (Docker, R18) sedang hidup di URL lokal."""
+    """Cek apakah Local Bot API Server (Docker, R18) benar-benar hidup di URL lokal (bukan layanan lain di port 8081)."""
     target = (url if url is not None else config.TELEGRAM_LOCAL_API_URL) or ""
     target = target.strip().rstrip("/")
     if not target:
         return False
+    probe_url = f"{target}/bot0:probe/getMe"
     try:
-        req = urllib.request.Request(target, method="GET")
-        with urllib.request.urlopen(req, timeout=timeout):
-            return True
-    except urllib.error.HTTPError:
-        # Respons 404/401 dari server HTTP berarti server lokal hidup dan merespons
-        return True
+        req = urllib.request.Request(probe_url, method="GET")
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return _looks_like_telegram_api_json(resp.read(1024))
+    except urllib.error.HTTPError as exc:
+        try:
+            body = exc.read(1024)
+        except Exception:
+            body = b""
+        # Telegram Local Bot API selalu membalas JSON `{"ok":false,"error_code":401/404,...}`
+        return _looks_like_telegram_api_json(body)
     except Exception:
         return False
 
@@ -200,22 +214,104 @@ def format_library_html(entries: Sequence[dict[str, Any]]) -> str:
     return text
 
 
+_STOP_FILENAME_WORDS = frozenset({
+    "laporan", "keuangan", "tahunan", "annual", "report", "final", "tahun", "buku",
+    "konsolidasi", "konsolidasian", "audit", "audited", "desember", "december",
+    "januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus",
+    "september", "oktober", "november", "pt", "tbk", "persero", "bank", "pdf",
+    "pembangunan", "daerah", "indonesia", "ina", "eng", "id", "en",
+})
+
+
+def suggest_fallback_ticker_year(
+    *,
+    filename: str,
+    company: str | None = None,
+    detected_ticker: str | None = None,
+    detected_year: int | None = None,
+) -> tuple[str, int]:
+    """Usulkan `(ticker, year)` otomatis bila PDF tidak memuat kode saham IDX (mis. LK mandiri / non-Tbk)."""
+    yr = detected_year
+    if yr is None:
+        ym = _YEAR_SINGLE_RE.findall(filename or "")
+        yr = int(ym[-1]) if ym else time.localtime().tm_year
+
+    if detected_ticker and detected_ticker.strip():
+        return detected_ticker.strip().lower(), yr
+
+    # Coba ambil kata pembeda dari nama file terlebih dahulu (sering memuat nama singkat populer),
+    # lalu fallback ke nama perusahaan hasil deteksi.
+    stem = Path(filename or "dokumen.pdf").stem
+    for src_text in (stem, company or ""):
+        tokens = [
+            t.lower()
+            for t in re.findall(r"[A-Za-z]+", src_text)
+            if len(t) >= 2 and t.lower() not in _STOP_FILENAME_WORDS
+        ]
+        if tokens:
+            slug = "".join(tokens[:2])[:10]
+            if len(slug) >= 2:
+                return slug, yr
+
+    return f"doc{yr}", yr
+
+
+_STOP_COMPANY_WORDS = frozenset({
+    "pt", "tbk", "persero", "bank", "indonesia", "nasional", "utama", "sejahtera",
+    "dan", "the", "of", "and", "limited", "ltd", "corp", "corporation", "group",
+})
+
+
+def _company_aliases(ticker: str, company: str | None) -> set[str]:
+    """Bangun alias generik dari nama perusahaan di metadata (mis. inisial 'Bank Xeno Yotta' -> 'bxy')."""
+    aliases = {ticker.strip().lower()}
+    if not company:
+        return aliases
+    words = [w.lower() for w in re.findall(r"[A-Za-z0-9]+", company)]
+    core_words = [w for w in words if w not in ("pt", "tbk", "persero")]
+    # Inisial huruf pertama nama inti (mis. 'Bank Xeno Yotta' -> 'bxy')
+    if len(core_words) >= 2:
+        initials = "".join(w[0] for w in core_words)
+        if len(initials) >= 3:
+            aliases.add(initials)
+    # Kata pembeda unik di nama perusahaan
+    for w in core_words:
+        if len(w) >= 3 and w not in _STOP_COMPANY_WORDS:
+            aliases.add(w)
+    return aliases
+
+
 def parse_analysis_request(
     text: str,
     available_tickers: Sequence[str],
+    library_entries: Sequence[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Ekstrak `(ticker, years, query)` dari perintah `/analisis ...` atau pesan teks natural."""
     raw = (text or "").strip()
     cleaned = re.sub(r"^/analisis(?:@\w+)?\s*", "", raw, flags=re.IGNORECASE).strip()
 
     avail_set = {t.strip().lower() for t in available_tickers if t and t.strip()}
-    tokens = re.findall(r"[A-Za-z0-9]+", cleaned)
+    tokens = [t.lower() for t in re.findall(r"[A-Za-z0-9]+", cleaned)]
     found_ticker: str | None = None
     for tok in tokens:
-        low = tok.lower()
-        if low in avail_set:
-            found_ticker = low
+        if tok in avail_set:
+            found_ticker = tok
             break
+
+    # Jika kode saham 4 huruf tidak disebut persis, cocokkan generik ke alias nama perusahaan di pustaka
+    if found_ticker is None and library_entries:
+        alias_map: dict[str, list[str]] = {}
+        for ent in library_entries:
+            code = str(ent.get("ticker") or "").strip().lower()
+            if not code:
+                continue
+            for al in _company_aliases(code, ent.get("company")):
+                alias_map.setdefault(al, []).append(code)
+        for tok in tokens:
+            hits = alias_map.get(tok)
+            if hits and len(set(hits)) == 1:
+                found_ticker = hits[0]
+                break
 
     years: list[int] = []
     for m in _YEAR_RANGE_RE.finditer(cleaned):
@@ -312,17 +408,39 @@ class ThrottledStatusUpdater:
 
 
 def _resolve_local_downloaded_file(remote_file_path: str | None) -> Path | None:
-    """Petakan path container Docker `/var/lib/telegram-bot-api/...` ke volume host lokal (R18)."""
+    """Petakan path container Docker `/var/lib/telegram-bot-api/...` ke volume host lokal (R18).
+
+    Catatan Windows/WSL2 + python-telegram-bot:
+    1. Karena `/var/lib/...` tidak ada di host Windows, `Bot.get_file()` menganggapnya bukan file lokal
+       lalu menempelkan prefix `http://localhost:8081/file/bot<TOKEN>/` di depan path container;
+    2. Docker Desktop (WSL2 DrvFs) memetakan karakter `:` (ilegal di NTFS) pada nama folder
+       `<bot_id>:<token>` menjadi karakter Unicode Private Use `\\uf03a`.
+    """
     if not remote_file_path:
         return None
     norm = str(remote_file_path).replace("\\", "/")
-    if norm.startswith(LOCAL_API_CONTAINER_PREFIX):
-        rel = norm[len(LOCAL_API_CONTAINER_PREFIX):].lstrip("/")
-        cand = LOCAL_API_CACHE_DIR / rel
-        if cand.exists():
-            return cand
-    direct = Path(remote_file_path)
-    return direct if direct.exists() else None
+    if LOCAL_API_CONTAINER_PREFIX in norm:
+        rel = norm.split(LOCAL_API_CONTAINER_PREFIX, 1)[1].lstrip("/")
+        for candidate_rel in (rel, rel.replace(":", "\uf03a")):
+            cand = LOCAL_API_CACHE_DIR / candidate_rel
+            try:
+                if cand.exists():
+                    return cand
+            except OSError:
+                continue
+        # Fallback aman bila pemetaan prefix berbeda: cari berdasarkan nama file relatif di cache lokal
+        fname = Path(rel).name
+        if fname and LOCAL_API_CACHE_DIR.exists():
+            matches = sorted(LOCAL_API_CACHE_DIR.rglob(fname), key=lambda p: p.stat().st_mtime, reverse=True)
+            if matches:
+                return matches[0]
+    try:
+        direct = Path(remote_file_path)
+        if direct.exists():
+            return direct
+    except OSError:
+        pass
+    return None
 
 
 def build_telegram_application(
@@ -459,9 +577,15 @@ def build_telegram_application(
         await chat.send_message(tg_html, parse_mode=ParseMode.HTML, disable_web_page_preview=True)
 
         # 2. Kirim grafik rasio PNG (matplotlib Agg, 16.3d)
-        ident_info = resolve_report_identity(ticker, [year] if isinstance(year, int) else year)
+        resolved_years = (res.get("ratios") or {}).get("years") or ([year] if isinstance(year, int) else year)
+        file_year_lbl = (
+            f"{min(resolved_years)}-{max(resolved_years)}"
+            if isinstance(resolved_years, list) and len(resolved_years) > 1
+            else (str(resolved_years[0]) if isinstance(resolved_years, list) and resolved_years else year_lbl.replace(" ", "_").replace("–", "-"))
+        )
+        ident_info = resolve_report_identity(ticker, resolved_years)
         with tempfile.TemporaryDirectory() as tmpdir:
-            chart_path = Path(tmpdir) / f"rasio_{ticker}_{year_lbl}.png"
+            chart_path = Path(tmpdir) / f"rasio_{ticker}_{file_year_lbl}.png"
             rendered = await asyncio.to_thread(
                 render_ratio_chart,
                 res.get("ratios"),
@@ -473,18 +597,18 @@ def build_telegram_application(
                 with rendered.open("rb") as img_f:
                     await chat.send_photo(
                         photo=img_f,
-                        caption=f"Grafik Rasio Keuangan {ticker.upper()} ({year_lbl})",
+                        caption=f"Grafik Rasio Keuangan {ticker.upper()} ({file_year_lbl})",
                     )
 
             # 3. Kirim laporan lengkap sebagai file Markdown (.md, 16.3d)
-            md_name = f"laporan_{ticker}_{year_lbl.replace('–', '-')}.md"
+            md_name = f"laporan_{ticker}_{file_year_lbl}.md"
             md_path = Path(tmpdir) / md_name
             md_path.write_text(res.get("report") or "", encoding="utf-8")
             with md_path.open("rb") as doc_f:
                 await chat.send_document(
                     document=doc_f,
                     filename=md_name,
-                    caption=f"Laporan lengkap Markdown — {ticker.upper()} ({year_lbl})",
+                    caption=f"Laporan lengkap Markdown — {ticker.upper()} ({file_year_lbl})",
                 )
 
     async def cmd_analisis(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -500,7 +624,7 @@ def build_telegram_application(
             )
             return
 
-        parsed = parse_analysis_request(raw_text, avail)
+        parsed = parse_analysis_request(raw_text, avail, library_entries=entries)
         if not parsed["ticker"]:
             buttons = [
                 [InlineKeyboardButton(f"{e['ticker'].upper()} — {e['company']} ({', '.join(map(str, e['years']))})", callback_data=f"pick:{e['ticker']}")]
@@ -535,10 +659,19 @@ def build_telegram_application(
             return
         pending["ticker"] = args[0].strip().lower()
         pending["year"] = int(args[1])
+        kb = InlineKeyboardMarkup(
+            [
+                [
+                    InlineKeyboardButton("✅ Konfirmasi & Indeks", callback_data="upload:confirm"),
+                    InlineKeyboardButton("❌ Batal", callback_data="upload:cancel"),
+                ]
+            ]
+        )
         await update.effective_message.reply_text(
-            f"✏️ Nilai diperbarui menjadi <b>{html.escape(pending['ticker'].upper())} {pending['year']}</b>. "
-            f"Tekan tombol <b>Konfirmasi &amp; Indeks</b> pada kartu di atas untuk memproses.",
+            f"✏️ Nilai diperbarui menjadi <b>{html.escape(pending['ticker'].upper())} {pending['year']}</b>.\n"
+            f"Tekan <b>Konfirmasi &amp; Indeks</b> di bawah untuk mulai memproses dokumen.",
             parse_mode=ParseMode.HTML,
+            reply_markup=kb,
         )
 
     async def handle_pdf_upload(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -565,22 +698,64 @@ def build_telegram_application(
                 await asyncio.to_thread(shutil.copy2, local_src, dest_path)
             else:
                 await tg_file.download_to_drive(custom_path=str(dest_path))
-
-            ident = await asyncio.to_thread(identify, dest_path)
         except Exception as exc:
             await wait_msg.edit_text(
-                f"❌ <b>Gagal mengidentifikasi PDF:</b> <code>{html.escape(str(exc))}</code>",
+                f"❌ <b>Gagal mengunduh PDF dari Telegram:</b> <code>{html.escape(str(exc))}</code>",
                 parse_mode=ParseMode.HTML,
             )
             return
 
         uid = update.effective_user.id
+        try:
+            ident = await asyncio.to_thread(identify, dest_path)
+        except ValueError as exc:
+            # Bila gagal hanya karena kode saham/tahun tidak terdeteksi di isi PDF (mis. LK mandiri / non-Tbk),
+            # buat usulan kode & tahun otomatis agar pengguna cukup klik tombol Konfirmasi tanpa mengetik /koreksi.
+            from src.ingest import detect_metadata
+
+            try:
+                det = await asyncio.to_thread(detect_metadata.detect_pdf, dest_path)
+                sugg_ticker, sugg_year = suggest_fallback_ticker_year(
+                    filename=doc.file_name or safe_name,
+                    company=det.company,
+                    detected_ticker=det.ticker,
+                    detected_year=det.year,
+                )
+                ident = await asyncio.to_thread(identify, dest_path, sugg_ticker, sugg_year)
+                ident.warnings.append(
+                    f"Kode '{sugg_ticker.upper()}' diusulkan otomatis karena kode saham IDX tidak tertulis di PDF "
+                    f"(opsional: ubah dengan /koreksi KODE TAHUN sebelum konfirmasi)."
+                )
+            except Exception as inner_exc:
+                app.bot_data["pending_uploads"][uid] = {
+                    "pdf_path": dest_path,
+                    "filename": doc.file_name or safe_name,
+                    "ticker": None,
+                    "year": None,
+                    "identity": None,
+                    "caption": (msg.caption or "").strip(),
+                }
+                await wait_msg.edit_text(
+                    f"⚠️ <b>Identifikasi otomatis gagal:</b>\n"
+                    f"<code>{html.escape(str(inner_exc or exc))}</code>\n\n"
+                    f"Kirim <code>/koreksi KODE TAHUN</code> untuk menentukan kode &amp; tahun secara manual.",
+                    parse_mode=ParseMode.HTML,
+                )
+                return
+        except Exception as exc:
+            await wait_msg.edit_text(
+                f"❌ <b>Gagal membaca PDF:</b> <code>{html.escape(str(exc))}</code>",
+                parse_mode=ParseMode.HTML,
+            )
+            return
+
         app.bot_data["pending_uploads"][uid] = {
             "pdf_path": dest_path,
             "filename": doc.file_name or safe_name,
             "ticker": ident.ticker,
             "year": ident.year,
             "identity": ident,
+            "caption": (msg.caption or "").strip(),
         }
         kb = InlineKeyboardMarkup(
             [
@@ -610,6 +785,16 @@ def build_telegram_application(
             year = context.user_data.pop("pending_year", None)
             await cq.edit_message_text(f"✅ Emiten dipilih: <b>{html.escape(ticker.upper())}</b>", parse_mode=ParseMode.HTML)
             await _execute_analysis_flow(update, ticker=ticker, year=year, query=query)
+            return
+
+        if data.startswith("analyze_now:"):
+            parts = data.split(":", 2)
+            ticker = parts[1].strip().lower()
+            yr = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else None
+            caption_q = context.user_data.pop(f"upload_caption:{ticker}:{yr}", "")
+            q = caption_q or f"Analisis kinerja keuangan, rasio prudensial, dan konteks pasar {ticker.upper()} {yr or ''}."
+            await cq.edit_message_reply_markup(reply_markup=None)
+            await _execute_analysis_flow(update, ticker=ticker, year=yr, query=q)
             return
 
         if data == "upload:cancel":
@@ -654,14 +839,20 @@ def build_telegram_application(
                 return
 
             val_note = "" if res["validated"] else "\n⚠️ <i>Sektor non-bank: analisis akan diberi label belum divalidasi.</i>"
+            if pending.get("caption"):
+                context.user_data[f"upload_caption:{res['ticker']}:{res['year']}"] = pending["caption"]
+            analyze_kb = InlineKeyboardMarkup(
+                [[InlineKeyboardButton(f"📊 Analisis {res['ticker'].upper()} {res['year']} Sekarang", callback_data=f"analyze_now:{res['ticker']}:{res['year']}")]]
+            )
             await cq.edit_message_text(
                 f"✅ <b>Dokumen siap dianalisis!</b>\n"
                 f"• Emiten: <b>{html.escape(str(res['company']))}</b> (<code>{html.escape(res['ticker'].upper())}</code>)\n"
                 f"• Tahun: <code>{res['year']}</code> | Sektor: <i>{html.escape(str(res['sector']))}</i>\n"
                 f"• Total chunk: <code>{res['chunks']:,}</code> | Waktu: <code>{res['seconds']} s</code>"
                 f"{val_note}\n\n"
-                f"Kirim <code>/analisis {html.escape(res['ticker'])} {res['year']}</code> untuk memulai analisis.",
+                f"Tekan tombol di bawah atau kirim <code>/analisis {html.escape(res['ticker'])} {res['year']}</code>.",
                 parse_mode=ParseMode.HTML,
+                reply_markup=analyze_kb,
             )
 
     app.add_handler(CommandHandler(["start", "help"], cmd_start))
@@ -674,14 +865,22 @@ def build_telegram_application(
     return app
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    import argparse
+
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
     )
-    app = build_telegram_application()
+    ap = argparse.ArgumentParser(description="Bot Telegram OJKFinanceAgent (mode polling).")
+    ap.add_argument("--standard", action="store_true", help="Paksa server resmi Telegram (<= 20 MB).")
+    ap.add_argument("--local-api", action="store_true", help="Paksa Local Bot API Server (Docker, > 20 MB).")
+    args = ap.parse_args(argv)
+
+    use_local = True if args.local_api else (False if args.standard else None)
+    app = build_telegram_application(use_local_api=use_local)
     allowed = app.bot_data["allowed_users"]
     if not allowed:
         logger.warning(

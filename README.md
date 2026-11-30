@@ -64,8 +64,8 @@ flowchart LR
 | **Minggu 13** | **Agent 3 — Market Observer Agent** (Tavily dinamis + filter lapis-2 + degradasi mulus) | **Selesai** | [docs/PANDUAN_MINGGU13.md](docs/PANDUAN_MINGGU13.md) |
 | **Minggu 14** | **Agent 4 — Reporting Agent** (Markdown 5 bagian + audit URL + ringkasan Telegram) | **Selesai** | [docs/PANDUAN_MINGGU14.md](docs/PANDUAN_MINGGU14.md) |
 | **Minggu 15** | **Orkestrasi LangGraph** (`StateGraph` paralel, conditional retry, timing, diagram Bab 4, E2E) | **Selesai** | [docs/PANDUAN_MINGGU15.md](docs/PANDUAN_MINGGU15.md) |
-| **Minggu 16** | **Baseline Single-Agent + Bot Telegram** (`Local Bot API Server`) — **GATE 5** | Kode selesai *(sisa screenshot live 16.4)* | [docs/PANDUAN_MINGGU16.md](docs/PANDUAN_MINGGU16.md) |
-| **Minggu 17–20** | Pengujian Skenario 1 (RAGAS), Skenario 2 (MAPE 5× run), Skenario 3 (Multi vs Single) | Terjadwal | [docs/ROADMAP.md](docs/ROADMAP.md) |
+| **Minggu 16** | **Baseline Single-Agent + Bot Telegram** (`Local Bot API Server`) — **GATE 5** | **LULUS (Feature Freeze)** | [docs/PANDUAN_MINGGU16.md](docs/PANDUAN_MINGGU16.md) |
+| **Minggu 17–20** | Pengujian Skenario 1 (RAGAS), Skenario 2 (MAPE 5× run), Skenario 3 (Multi vs Single) | Berikutnya *(Skenario 1 RAGAS)* | [docs/PANDUAN_MINGGU17-18.md](docs/PANDUAN_MINGGU17-18.md) |
 
 ---
 

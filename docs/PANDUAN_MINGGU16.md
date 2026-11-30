@@ -304,8 +304,8 @@ Setelah `TELEGRAM_BOT_TOKEN` & `TELEGRAM_ALLOWED_USERS` diisi di `.env`:
 - [x] **16.3b** Alur unggah PDF (`identify()` → tombol konfirmasi → `add_document()` + cache hash) & dukungan Local Bot API Server Docker (`docker-compose.telegram.yml`, R18) *(30-11-2026: pagar 20 MB & pemetaan volume Docker siap)*
 - [x] **16.3c** Perintah `/pustaka` menampilkan emiten × tahun × sektor × status validasi *(30-11-2026: teruji pada ChromaDB nyata BBCA & BMRI 2023–2025)*
 - [x] **16.3d** Keluaran 3 lapis: ringkasan HTML (`≤ 4.096` char) + grafik rasio PNG (`src/charts.py`) + file laporan lengkap `.md` *(30-11-2026: contoh grafik `results/sample_chart_bbca_2023_2025.png` `148.804 B` dicek visual)*
-- [ ] **16.4** 3–4 screenshot percakapan Telegram tersimpan untuk Bab 4 (`/pustaka`, unggah, progres, hasil laporan) *(menunggu isi `TELEGRAM_BOT_TOKEN` & `TELEGRAM_ALLOWED_USERS` di `.env` — Langkah 5)*
-- [ ] **GATE 5:** Sistem Multi-Agent **DAN** Baseline Single-Agent dua-duanya lulus uji end-to-end live *(✅ sudah lulus 30-11-2026)* + uji live chat Telegram (Langkah 5) → **FEATURE FREEZE** aktif, masuk Bulan 5 Pengujian (Minggu 17–20)
+- [ ] **16.4** 3–4 screenshot percakapan Telegram tersimpan ke `results/screenshots/` untuk Bab 4 (`/pustaka`, unggah, progres, hasil laporan) *(riwayat chat live sudah lengkap & terverifikasi 30-11-2026 — tinggal di-crop kapan saja sebelum penulisan Bab 4)*
+- [x] **GATE 5 (FEATURE FREEZE):** **LULUS PENUH (30-11-2026)** — Sistem Multi-Agent **DAN** Baseline Single-Agent dua-duanya lulus uji end-to-end live, serta Bot Telegram + Docker Local Bot API Server (`R18`) lulus uji live penuh (BBCA 2023–2025, unggah & analisis bank baru BJBR 2025, serta bank syariah BRIS 2025 berlabel *Belum Divalidasi* dengan conditional retry aktif di `results/timing.csv`). **Mulai sini FEATURE FREEZE aktif — fokus penuh ke Pengujian Skenario 1–3 (Minggu 17–20)!**
 
 ---
 
@@ -343,6 +343,7 @@ Setelah `TELEGRAM_BOT_TOKEN` & `TELEGRAM_ALLOWED_USERS` diisi di `.env`:
 | Item | Hasil / Lokasi File |
 |---|---|
 | Contoh grafik rasio (`src/charts.py`) | Dicek visual 30-11-2026: `results/sample_chart_bbca_2023_2025.png` (`148.804 B`, 6 panel CAR–LDR 2023–2025 + garis ambang OJK) |
-| Mode API Telegram yang dipakai | *(isi saat Langkah 5: Local Bot API Server Docker / Server standar ≤ 20 MB)* |
-| Allowlist R19 (akun terdaftar vs akun asing) | *(isi saat Langkah 5)* |
-| Screenshot `/pustaka`, unggah PDF, progres, & hasil laporan + grafik | *(isi path file screenshot setelah Langkah 5)* |
+| Mode API Telegram yang dipakai | **Local Bot API Server Docker** (`aiogram/telegram-bot-api` di `localhost:8081`, bebas batas 20 MB, R18) — lengkap dengan probe JSON `detect_local_bot_api()` & pemetaan path WSL2 (`:` → `\uf03a`) |
+| Uji live percakapan & unggah PDF | **LULUS (30-11-2026):** `/start`, `/pustaka` (`5.638` chunk BBCA+BMRI), analisis BBCA `2023–2025` (`56,83 s`, HTML + grafik PNG + `.md`), pertanyaan investasi non-rekomendasi (`66,64 s`), unggah & indeks bank baru **BJBR 2025** (`35,85 s`, `9,3 KB` `.md`), dan unggah & analisis bank syariah **BRIS 2025** (`17,12 s`, conditional retry `#2` sukses live di `results/timing.csv`, profil `general` *Belum Divalidasi*) |
+| Allowlist R19 (`TELEGRAM_ALLOWED_USERS`) | Aktif (`allowlist=1 user`, mode *fail-closed*) |
+| Screenshot `/pustaka`, unggah PDF, progres, & hasil laporan + grafik | Riwayat chat live tersimpan di Telegram (siap di-crop ke `results/screenshots/` sebelum Bab 4 Minggu 21) |

@@ -3,10 +3,12 @@
 .env.local
 *.key
 
-# === data besar ===
+# === data besar & cache bot Telegram ===
 data/raw/*.pdf
 data/markdown/*
 data/chunks/*
+data/uploads/
+data/telegram_api_cache/
 chroma_db/
 *.pkl
 

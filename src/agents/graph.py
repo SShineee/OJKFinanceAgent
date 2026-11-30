@@ -182,6 +182,11 @@ def _default_resilient_extraction(state: AgentState) -> dict[str, Any]:
     # Opsional: ambil saldo pembanding tahun (min_year - 1) dari kolom pembanding laporan min_year
     # agar rasio rata-rata (ROA, ROE, NIM) tetap akurat meskipun hanya 1 tahun yang diminta (11.3).
     extracted = dict(out.get("extracted_data") or {})
+    doc_target_years = sorted(int(y) for y in extracted)
+    if state.get("year") is None and doc_target_years:
+        # Kunci tahun target dokumen asli sebelum menambahkan saldo pembanding internal (t-1)
+        # agar analyst_node & reporting_node tidak menampilkan tahun pembanding (mis. 2022) sebagai kolom rasio.
+        out["year"] = doc_target_years
     sector = str(out.get("sector") or state.get("sector") or "general").strip().lower()
     if (
         state.get("include_comparative_prev", True)

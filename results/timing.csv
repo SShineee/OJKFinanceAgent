@@ -6,3 +6,24 @@ ma_20261130_200123_704c70,multi_agent,bbca,2025,"Analisis kinerja keuangan, 6 ra
 ma_20261130_200123_704c70,multi_agent,bbca,2025,"Analisis kinerja keuangan, 6 rasio prudensial OJK, serta konteks pasar dan regulasi terkini untuk BBCA tahun 2025.",TOTAL_WALL,1,2026-11-30T20:01:23.350,2026-11-30T20:01:53.047,29.697,ok,10,60366
 sa_20261130_213205_7c1b41,single_agent,bbca,2025,"Analisis kinerja keuangan, 6 rasio prudensial OJK, serta konteks pasar dan regulasi terkini untuk BBCA tahun 2025.",single_agent,1,2026-11-30T21:32:05.950,2026-11-30T21:32:54.083,48.133,ok,9,62508
 sa_20261130_213205_7c1b41,single_agent,bbca,2025,"Analisis kinerja keuangan, 6 rasio prudensial OJK, serta konteks pasar dan regulasi terkini untuk BBCA tahun 2025.",TOTAL_WALL,1,2026-11-30T21:32:05.950,2026-11-30T21:32:54.083,48.133,ok,9,62508
+ma_20261130_220547_2a9d8d,multi_agent,bbca,"2023,2024,2025","analisis keuangan bca sejauh ini dari tahun 2023, 2024 dan 2025",extraction,1,2026-11-30T22:05:47.401,2026-11-30T22:06:38.360,50.959,ok,18,117997
+ma_20261130_220547_2a9d8d,multi_agent,bbca,"2023,2024,2025","analisis keuangan bca sejauh ini dari tahun 2023, 2024 dan 2025",market,1,2026-11-30T22:05:47.403,2026-11-30T22:05:57.659,10.256,ok,1,2807
+ma_20261130_220547_2a9d8d,multi_agent,bbca,"2023,2024,2025","analisis keuangan bca sejauh ini dari tahun 2023, 2024 dan 2025",analyst,1,2026-11-30T22:06:38.364,2026-11-30T22:06:38.381,0.016,ok,0,0
+ma_20261130_220547_2a9d8d,multi_agent,bbca,"2023,2024,2025","analisis keuangan bca sejauh ini dari tahun 2023, 2024 dan 2025",reporting,1,2026-11-30T22:06:38.382,2026-11-30T22:06:44.220,5.839,ok,1,8298
+ma_20261130_220547_2a9d8d,multi_agent,bbca,"2023,2024,2025","analisis keuangan bca sejauh ini dari tahun 2023, 2024 dan 2025",TOTAL_WALL,1,2026-11-30T22:05:47.393,2026-11-30T22:06:44.222,56.83,ok,20,129102
+ma_20261130_221003_668bd8,multi_agent,bbca,all,apakah kedepannya layak jika invest di bca?,extraction,1,2026-11-30T22:10:03.637,2026-11-30T22:11:04.387,60.75,ok,19,122573
+ma_20261130_221003_668bd8,multi_agent,bbca,all,apakah kedepannya layak jika invest di bca?,market,1,2026-11-30T22:10:03.641,2026-11-30T22:10:06.781,3.141,ok,1,2809
+ma_20261130_221003_668bd8,multi_agent,bbca,all,apakah kedepannya layak jika invest di bca?,analyst,1,2026-11-30T22:11:04.388,2026-11-30T22:11:04.404,0.016,ok,0,0
+ma_20261130_221003_668bd8,multi_agent,bbca,all,apakah kedepannya layak jika invest di bca?,reporting,1,2026-11-30T22:11:04.405,2026-11-30T22:11:10.267,5.862,ok,1,8699
+ma_20261130_221003_668bd8,multi_agent,bbca,all,apakah kedepannya layak jika invest di bca?,TOTAL_WALL,1,2026-11-30T22:10:03.633,2026-11-30T22:11:10.268,66.635,ok,21,134081
+ma_20261130_230032_b41e6e,multi_agent,bjbr,2025,bjbr 2025,extraction,1,2026-11-30T23:00:32.244,2026-11-30T23:01:04.523,32.279,ok,9,44398
+ma_20261130_230032_b41e6e,multi_agent,bjbr,2025,bjbr 2025,market,1,2026-11-30T23:00:32.248,2026-11-30T23:00:39.915,7.667,ok,1,2703
+ma_20261130_230032_b41e6e,multi_agent,bjbr,2025,bjbr 2025,analyst,1,2026-11-30T23:01:04.525,2026-11-30T23:01:04.526,0.001,no_ratios,0,0
+ma_20261130_230032_b41e6e,multi_agent,bjbr,2025,bjbr 2025,reporting,1,2026-11-30T23:01:04.527,2026-11-30T23:01:08.055,3.528,ok,1,4451
+ma_20261130_230032_b41e6e,multi_agent,bjbr,2025,bjbr 2025,TOTAL_WALL,1,2026-11-30T23:00:32.204,2026-11-30T23:01:08.056,35.851,ok,11,51552
+ma_20261130_232624_241176,multi_agent,bris,2025,analisis bris 2025 dan dari hasil analisis apakah bri worth it untuk di invest?,extraction,1,2026-11-30T23:26:24.150,2026-11-30T23:26:29.199,5.048,empty_or_failed,2,5989
+ma_20261130_232624_241176,multi_agent,bris,2025,analisis bris 2025 dan dari hasil analisis apakah bri worth it untuk di invest?,market,1,2026-11-30T23:26:24.156,2026-11-30T23:26:33.099,8.943,ok,1,2818
+ma_20261130_232624_241176,multi_agent,bris,2025,analisis bris 2025 dan dari hasil analisis apakah bri worth it untuk di invest?,extraction,2,2026-11-30T23:26:33.101,2026-11-30T23:26:36.881,3.78,ok,2,9852
+ma_20261130_232624_241176,multi_agent,bris,2025,analisis bris 2025 dan dari hasil analisis apakah bri worth it untuk di invest?,analyst,1,2026-11-30T23:26:36.882,2026-11-30T23:26:36.887,0.004,ok,0,0
+ma_20261130_232624_241176,multi_agent,bris,2025,analisis bris 2025 dan dari hasil analisis apakah bri worth it untuk di invest?,reporting,1,2026-11-30T23:26:36.887,2026-11-30T23:26:41.261,4.375,ok,1,4842
+ma_20261130_232624_241176,multi_agent,bris,2025,analisis bris 2025 dan dari hasil analisis apakah bri worth it untuk di invest?,TOTAL_WALL,1,2026-11-30T23:26:24.141,2026-11-30T23:26:41.264,17.122,ok,6,23501
