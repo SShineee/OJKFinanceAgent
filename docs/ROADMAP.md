@@ -702,7 +702,9 @@ Pertama kalinya data selain BCA disentuh. Langkah rinci unduhan & pemeriksaan ad
 
 ## Minggu 17–18 — Skenario 1: RAGAS
 
-- [ ] **17.1** Lengkapi 30 Q&A (harusnya sudah ~75% dari cicilan Minggu 8)
+**Langkah rinci, keputusan rancangan (17.A–17.D), dan daftar periksa: `docs/PANDUAN_MINGGU17-18.md`.**
+
+- [x] **17.1** Lengkapi 30 Q&A *(selesai 30/30 sejak Minggu 8 di `eval/datasets/ragas_qa.jsonl`, SHA-256 `fe67bb42…4723`)*
 - [ ] **17.2** Jalankan sistem untuk 30 pertanyaan, simpan `question, answer, contexts, reference`
 - [ ] **17.3** `eval/ragas_eval.py` — metrik: `faithfulness`, `answer_relevancy`, `context_precision`, `context_recall`
 - [ ] **17.4** Judge LLM: **`gemini-2.5-flash`** (sudah di `src/config.py`) — sengaja beda penyedia

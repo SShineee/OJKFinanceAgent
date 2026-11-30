@@ -229,7 +229,7 @@ python scripts\check_reporting.py --live
 - **Roadmap 24 Minggu & Daftar Risiko (R1–R19):** [docs/ROADMAP.md](docs/ROADMAP.md)
 - **Validasi Rasio OJK/SEOJK & Bahan Bimbingan:** [docs/catatan_validasi_rasio.md](docs/catatan_validasi_rasio.md)
 - **Panduan Implementasi per Fase:**
-  - [Minggu 1](docs/PANDUAN_MINGGU1.md) · [Minggu 2](docs/PANDUAN_MINGGU2.md) · [Minggu 3–4](docs/PANDUAN_MINGGU3.md) · [Minggu 5](docs/PANDUAN_MINGGU5.md) · [Minggu 6](docs/PANDUAN_MINGGU6.md) · [Minggu 7](docs/PANDUAN_MINGGU7.md) · [Minggu 8](docs/PANDUAN_MINGGU8.md) · [Minggu 9–10](docs/PANDUAN_MINGGU9-10.md) · [Minggu 11–12](docs/PANDUAN_MINGGU11-12.md) · [Minggu 13](docs/PANDUAN_MINGGU13.md) · [Minggu 14](docs/PANDUAN_MINGGU14.md) · [Minggu 15](docs/PANDUAN_MINGGU15.md) · [Minggu 16](docs/PANDUAN_MINGGU16.md)
+  - [Minggu 1](docs/PANDUAN_MINGGU1.md) · [Minggu 2](docs/PANDUAN_MINGGU2.md) · [Minggu 3–4](docs/PANDUAN_MINGGU3.md) · [Minggu 5](docs/PANDUAN_MINGGU5.md) · [Minggu 6](docs/PANDUAN_MINGGU6.md) · [Minggu 7](docs/PANDUAN_MINGGU7.md) · [Minggu 8](docs/PANDUAN_MINGGU8.md) · [Minggu 9–10](docs/PANDUAN_MINGGU9-10.md) · [Minggu 11–12](docs/PANDUAN_MINGGU11-12.md) · [Minggu 13](docs/PANDUAN_MINGGU13.md) · [Minggu 14](docs/PANDUAN_MINGGU14.md) · [Minggu 15](docs/PANDUAN_MINGGU15.md) · [Minggu 16](docs/PANDUAN_MINGGU16.md) · [Minggu 17–18](docs/PANDUAN_MINGGU17-18.md)
 
 ---
 
