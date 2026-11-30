@@ -10,6 +10,7 @@ Dipakai bersama oleh seluruh 4 agent (Minggu 9-15):
   - Reporting Agent (Minggu 14) mengisi `report`.
 """
 
+import operator
 from typing import Annotated, Any, Literal, TypedDict
 
 from langchain_core.messages import AnyMessage
@@ -197,6 +198,7 @@ class AgentState(TypedDict, total=False):
     extracted_data: dict[int, dict[str, dict[str, Any]]] # {year: {metric_key: NormalizedMetric.model_dump()}}
     retrieved_chunks: list[dict[str, Any]]               # jejak chunk untuk sitasi & RAGAS contexts (Minggu 17)
     extraction_errors: list[str]
+    extraction_attempts: int
     extraction_retries: int
     extraction_stats: dict[str, Any]                     # token, waktu, jumlah panggilan tool/LLM
     ratios: dict[str, Any]                               # diisi Financial Analyst Agent (Minggu 11)
@@ -204,6 +206,10 @@ class AgentState(TypedDict, total=False):
     market_errors: list[str]
     market_stats: dict[str, Any]
     report: str                                          # diisi Reporting Agent (Minggu 14)
+    telegram_summary: str                                # ringkasan HTML siap-Telegram (<= 4096 char, 16.3d)
     report_audit: dict[str, Any]                         # audit struktur 5 bagian, sitasi halaman, & anti-URL palsu
     report_stats: dict[str, Any]                         # token, waktu, panggilan LLM Reporting Agent
+    run_id: str                                          # ID eksekusi graph (instrumentasi timing.csv, 15.4)
+    include_comparative_prev: bool                       # True -> ekstrak saldo pembanding t-1 untuk rata-rata bank
+    node_timings: Annotated[list[dict[str, Any]], operator.add]  # aman untuk cabang paralel (15.1, 15.4)
     messages: Annotated[list[AnyMessage], add_messages]

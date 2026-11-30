@@ -1,0 +1,94 @@
+{
+  "timestamp": "2026-11-30T20:01:53",
+  "provider": "openrouter",
+  "model": "openai/gpt-oss-120b",
+  "ticker": "bbca",
+  "year": 2025,
+  "diagram": {
+    "png_path": "results/graph_architecture.png",
+    "mmd_path": "results/graph_architecture.mmd",
+    "png_bytes": 18426
+  },
+  "e2e_report_path": "results/e2e_report_bbca_2025.md",
+  "report_audit": {
+    "passed": true,
+    "all_sections_present": true,
+    "sections_present": {
+      "## 1. Ringkasan Eksekutif": true,
+      "## 2. Rasio Keuangan & Interpretasi": true,
+      "## 3. Tren Antar Tahun": true,
+      "## 4. Konteks Pasar & Regulasi": true,
+      "## 5. Kesimpulan": true
+    },
+    "profile_validated": true,
+    "has_unvalidated_label": true,
+    "page_citation_count": 44,
+    "verified_url_count": 5,
+    "stripped_urls": [
+      "https://www.bca.co.id/id/tentang-bca/media-riset/pressroom/2025/10/21/02/16/pertumbuhan-bisnis-yang-pruden-topang-kinerja-bca",
+      "https://www.bca.co.id/id/tentang-bca/media-riset/pressroom/2025/07/31/02/59/kinerja-solid-ditopang-penyaluran-kredit-yang-pruden"
+    ],
+    "unauthorized_urls_remaining": [],
+    "ratios_ok": 6,
+    "ratios_total": 6,
+    "is_failure_report": false,
+    "markdown_chars": 10657
+  },
+  "telegram_summary_chars": 2109,
+  "timing_summary": {
+    "run_id": "ma_20261130_200123_704c70",
+    "architecture": "multi_agent",
+    "parallel_market": true,
+    "wall_started_at": "2026-11-30T20:01:23.350",
+    "wall_ended_at": "2026-11-30T20:01:53.047",
+    "wall_seconds": 29.697,
+    "sum_node_seconds": 39.053,
+    "parallel_saved_seconds": 9.356,
+    "total_llm_calls": 10,
+    "total_tokens": 60366,
+    "overall_status": "ok",
+    "timing_csv": "C:\\TugasAkhir\\results\\timing.csv",
+    "nodes": [
+      {
+        "node": "extraction",
+        "attempt": 1,
+        "started_at": "2026-11-30T20:01:23.352",
+        "ended_at": "2026-11-30T20:01:48.733",
+        "duration_s": 25.381,
+        "status": "ok",
+        "llm_calls": 8,
+        "total_tokens": 52038
+      },
+      {
+        "node": "market",
+        "attempt": 1,
+        "started_at": "2026-11-30T20:01:23.358",
+        "ended_at": "2026-11-30T20:01:32.717",
+        "duration_s": 9.359,
+        "status": "ok",
+        "llm_calls": 1,
+        "total_tokens": 2845
+      },
+      {
+        "node": "analyst",
+        "attempt": 1,
+        "started_at": "2026-11-30T20:01:48.734",
+        "ended_at": "2026-11-30T20:01:48.737",
+        "duration_s": 0.003,
+        "status": "ok",
+        "llm_calls": 0,
+        "total_tokens": 0
+      },
+      {
+        "node": "reporting",
+        "attempt": 1,
+        "started_at": "2026-11-30T20:01:48.737",
+        "ended_at": "2026-11-30T20:01:53.047",
+        "duration_s": 4.31,
+        "status": "ok",
+        "llm_calls": 1,
+        "total_tokens": 5483
+      }
+    ]
+  }
+}

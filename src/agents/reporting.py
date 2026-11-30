@@ -1252,6 +1252,7 @@ def reporting_node(state: AgentState) -> dict[str, Any]:
     )
     return {
         "report": result["report"],
+        "telegram_summary": result["telegram_summary"],
         "report_audit": aud,
         "report_stats": st,
         "messages": [AIMessage(content=msg)],

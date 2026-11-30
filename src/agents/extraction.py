@@ -741,7 +741,7 @@ def extraction_node(state: AgentState) -> dict[str, Any]:
         "extracted_data": result["extracted_data"],
         "retrieved_chunks": result["retrieved_chunks"],
         "extraction_errors": result["extraction_errors"],
-        "extraction_retries": int(state.get("extraction_retries", 0)) + result["extraction_stats"]["followup_calls"],
+        "extraction_retries": int(state.get("extraction_retries", 0)),
         "extraction_stats": result["extraction_stats"],
         "messages": [AIMessage(content=summary)],
     }

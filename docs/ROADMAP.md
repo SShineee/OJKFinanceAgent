@@ -648,17 +648,19 @@ Pertama kalinya data selain BCA disentuh. Langkah rinci unduhan & pemeriksaan ad
 
 **Langkah rinci, keputusan rancangan (15.A–15.E), dan daftar periksa: `docs/PANDUAN_MINGGU15.md`.**
 
-- [ ] **15.1** `StateGraph(AgentState)`, 4 node, alur: `START → extraction → analyst → market → reporting → END`
-      *(Market Observer bisa paralel dengan extraction+analyst — nilai plus, dan memperkuat argumen "lebih cepat" di Skenario 3)*
-- [ ] **15.2** Conditional edge: kalau extraction gagal → retry sekali → kalau tetap gagal, lapor ke user (jangan lanjut menghitung dari data kosong)
-- [ ] **15.2b** Tangani error 400 `tool_use_failed` dari Groq (model memanggil tool yang tidak ada).
+- [x] **15.1** `StateGraph(AgentState)`, 4 node, alur: `START → extraction → analyst → market → reporting → END`
+      *(30-11-2026: paralel `START → (extraction → analyst) ∥ market → reporting (defer=True) → END` di `src/agents/graph.py` + reducer `node_timings` di `state.py`)*
+- [x] **15.2** Conditional edge: kalau extraction gagal → retry sekali → kalau tetap gagal, lapor ke user (jangan lanjut menghitung dari data kosong) *(30-11-2026: `make_extraction_router()` di `graph.py`, lolos uji retry 1× & skip `analyst` 0×)*
+- [x] **15.2b** Tangani error 400 `tool_use_failed` dari Groq (model memanggil tool yang tidak ada).
       Retry polos **tidak menolong** pada `temperature=0` — input sama, output sama. Yang
       menolong: semua nama tool bahasa Inggris (temuan 2.5b), dan kalau tetap terjadi, ulangi
-      dengan pesan tambahan yang menyebut nama tool yang benar.
-- [ ] **15.3** Tambah `recursion_limit` supaya tidak infinite loop
-- [ ] **15.4** Instrumentasi: catat timestamp masuk/keluar tiap node → `results/timing.csv`
-- [ ] **15.5** Export diagram graph (`graph.get_graph().draw_mermaid_png()`) → **gambar untuk Bab 4**
-- [ ] **15.6** End-to-end test: 1 query lengkap dari awal sampai laporan jadi
+      dengan pesan tambahan yang menyebut nama tool yang benar. *(30-11-2026: `is_tool_use_failed_error()` & `invoke_with_tool_recovery()` di `src/agents/tools.py`, teruji di `check_graph.py`)*
+- [x] **15.3** Tambah `recursion_limit` supaya tidak infinite loop *(30-11-2026: `config.RECURSION_LIMIT = 25` di `run_analysis()`, lulus uji negatif `GraphRecursionError`)*
+- [x] **15.4** Instrumentasi: catat timestamp masuk/keluar tiap node → `results/timing.csv` *(30-11-2026: `append_timing_csv()` mencatat 4 node + `TOTAL_WALL`, skema terpadu siap Baseline Single-Agent Minggu 16)*
+- [x] **15.5** Export diagram graph (`graph.get_graph().draw_mermaid_png()`) → **gambar untuk Bab 4** *(30-11-2026: `results/graph_architecture.png` `18.426 B` & `results/graph_architecture.mmd`, dicek visual)*
+- [x] **15.6** End-to-end test: 1 query lengkap dari awal sampai laporan jadi *(30-11-2026: `scripts/check_graph.py` `--offline` `0,26 s` & `--live` BBCA 2025 **LULUS** → `results/e2e_report_bbca_2025.md`, `6/6` rasio, `44` sitasi hal., `5` URL, `wall=29,70 s` vs `39,05 s` serial = **hemat paralel `9,36 s` / `24,0%`**)*
+
+> **Status Minggu 15 (30-11-2026):** ✅ **SELESAI 100%** (`15.1`–`15.6` — seluruh 4 agent terorkestrasi paralel di LangGraph & lulus E2E penuh). Siap masuk Minggu 16 (Baseline Single-Agent + Bot Telegram → **GATE 5**).
 
 ## Minggu 16 — Baseline Single-Agent + Bot Telegram
 

@@ -1,0 +1,6 @@
+run_id,architecture,ticker,years,query_preview,node,attempt,started_at,ended_at,duration_s,status,llm_calls,total_tokens
+ma_20261130_200123_704c70,multi_agent,bbca,2025,"Analisis kinerja keuangan, 6 rasio prudensial OJK, serta konteks pasar dan regulasi terkini untuk BBCA tahun 2025.",extraction,1,2026-11-30T20:01:23.352,2026-11-30T20:01:48.733,25.381,ok,8,52038
+ma_20261130_200123_704c70,multi_agent,bbca,2025,"Analisis kinerja keuangan, 6 rasio prudensial OJK, serta konteks pasar dan regulasi terkini untuk BBCA tahun 2025.",market,1,2026-11-30T20:01:23.358,2026-11-30T20:01:32.717,9.359,ok,1,2845
+ma_20261130_200123_704c70,multi_agent,bbca,2025,"Analisis kinerja keuangan, 6 rasio prudensial OJK, serta konteks pasar dan regulasi terkini untuk BBCA tahun 2025.",analyst,1,2026-11-30T20:01:48.734,2026-11-30T20:01:48.737,0.003,ok,0,0
+ma_20261130_200123_704c70,multi_agent,bbca,2025,"Analisis kinerja keuangan, 6 rasio prudensial OJK, serta konteks pasar dan regulasi terkini untuk BBCA tahun 2025.",reporting,1,2026-11-30T20:01:48.737,2026-11-30T20:01:53.047,4.31,ok,1,5483
+ma_20261130_200123_704c70,multi_agent,bbca,2025,"Analisis kinerja keuangan, 6 rasio prudensial OJK, serta konteks pasar dan regulasi terkini untuk BBCA tahun 2025.",TOTAL_WALL,1,2026-11-30T20:01:23.350,2026-11-30T20:01:53.047,29.697,ok,10,60366

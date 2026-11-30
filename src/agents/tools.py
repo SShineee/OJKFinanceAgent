@@ -298,3 +298,56 @@ def search_market_news(
             f"Ringkas: {it['content'][:350]}"
         )
     return "\n\n".join(lines)
+
+
+# ----------------------------------------------------------------- Pemulihan error 400 tool_use_failed (15.2b)
+
+ALL_AGENT_TOOLS = [search_annual_report, python_calculator, search_market_news]
+
+_TOOL_USE_FAILED_PATTERNS = (
+    "tool_use_failed",
+    "failed_generation",
+    "not in request.tools",
+    "attempted to call tool",
+    "unknown tool",
+)
+
+
+def is_tool_use_failed_error(exc: Exception) -> bool:
+    """Deteksi error HTTP 400 `tool_use_failed` dari Groq / penyedia OpenAI-compatible (15.2b)."""
+    msg = str(exc).lower()
+    return any(pat in msg for pat in _TOOL_USE_FAILED_PATTERNS)
+
+
+def invoke_with_tool_recovery(
+    llm_with_tools: Any,
+    messages: Sequence[Any],
+    valid_tool_names: Sequence[str] | None = None,
+    *,
+    max_retries: int = 1,
+) -> tuple[Any, int]:
+    """Panggil LLM bertenaga tool dengan pemulihan pesan korektif saat `tool_use_failed` (15.2b).
+
+    Retry polos tidak menolong pada `temperature=0` karena input identik menghasilkan output identik.
+    Saat error `tool_use_failed` terdeteksi, fungsi ini menyisipkan pesan korektif yang secara eksplisit
+    menyebut daftar nama tool bahasa Inggris yang sah lalu mengulang hingga `max_retries` kali.
+    """
+    from langchain_core.messages import HumanMessage
+
+    names = [str(n).strip() for n in (valid_tool_names or [t.name for t in ALL_AGENT_TOOLS]) if str(n).strip()]
+    convo = list(messages)
+    retries = 0
+    while True:
+        try:
+            return llm_with_tools.invoke(convo), retries
+        except Exception as exc:
+            if not is_tool_use_failed_error(exc) or retries >= max_retries:
+                raise
+            retries += 1
+            correction = (
+                "PERINGATAN SISTEM (koreksi pemanggilan tool): pemanggilan tool sebelumnya ditolak "
+                "karena nama atau format tool tidak valid. Gunakan HANYA nama tool bahasa Inggris yang "
+                f"terdaftar persis berikut ini: {', '.join(names)}. Jangan mengarang nama tool lain "
+                "atau menerjemahkan nama tool ke bahasa Indonesia."
+            )
+            convo = [*convo, HumanMessage(content=correction)]

@@ -305,13 +305,13 @@ dan mode `--live` (ekspor diagram PNG + uji end-to-end penuh BBCA):
 
 ## Gerbang (kriteria lolos Minggu 15)
 
-- [ ] **15.1** `StateGraph(AgentState)` 4 node aktif di `src/agents/graph.py` dengan eksekusi paralel (`extraction → analyst` ∥ `market`) dan fan-in tunggal `reporting (defer=True) → END`
-- [ ] **15.2** Conditional edge retry 1× saat ekstraksi gagal, lalu langsung ke `reporting` (melewati `analyst`) jika tetap gagal
-- [ ] **15.2b** Penanganan error `400 tool_use_failed` dengan pesan korektif daftar nama tool bahasa Inggris (`invoke_with_tool_recovery()`)
-- [ ] **15.3** `recursion_limit` (`config.RECURSION_LIMIT = 25`) diterapkan dan diverifikasi dengan uji negatif `GraphRecursionError`
-- [ ] **15.4** Instrumentasi timestamp masuk/keluar, durasi, & token per node tercatat ke `results/timing.csv`
-- [ ] **15.5** Diagram graph ter-ekspor ke `results/graph_architecture.png` (dan `.mmd`) untuk Bab 4
-- [ ] **15.6** Uji end-to-end live 1 query lengkap dari `START` sampai laporan Markdown valid jadi (`results/e2e_report_bbca_2025.md` & `results/check_graph.json`) **LULUS**
+- [x] **15.1** `StateGraph(AgentState)` 4 node aktif di `src/agents/graph.py` dengan eksekusi paralel (`extraction → analyst` ∥ `market`) dan fan-in tunggal `reporting (defer=True) → END` (30-11-2026)
+- [x] **15.2** Conditional edge retry 1× saat ekstraksi gagal, lalu langsung ke `reporting` (melewati `analyst`) jika tetap gagal (30-11-2026)
+- [x] **15.2b** Penanganan error `400 tool_use_failed` dengan pesan korektif daftar nama tool bahasa Inggris (`invoke_with_tool_recovery()` di `src/agents/tools.py`; 30-11-2026)
+- [x] **15.3** `recursion_limit` (`config.RECURSION_LIMIT = 25`) diterapkan dan diverifikasi dengan uji negatif `GraphRecursionError` (30-11-2026)
+- [x] **15.4** Instrumentasi timestamp masuk/keluar, durasi, & token per node tercatat ke `results/timing.csv` (skema terpadu siap Baseline Single-Agent Minggu 16; 30-11-2026)
+- [x] **15.5** Diagram graph ter-ekspor ke `results/graph_architecture.png` (`18.426 B`) dan `results/graph_architecture.mmd` untuk Bab 4 (dicek visual 30-11-2026)
+- [x] **15.6** Uji end-to-end live 1 query lengkap dari `START` sampai laporan Markdown valid jadi (`results/e2e_report_bbca_2025.md` & `results/check_graph.json`, `6/6` rasio, `44` sitasi halaman, `5` URL terverifikasi, hemat paralel `9,36 s` / `24,0%`) **LULUS** (30-11-2026)
 
 ---
 
@@ -332,19 +332,20 @@ dan mode `--live` (ekspor diagram PNG + uji end-to-end penuh BBCA):
 
 | Item | Hasil |
 |---|---|
-| `scripts/check_graph.py --offline` (paralelisme + fan-in 1×, `timing.csv`, Mermaid, 5 uji negatif) | *(isi setelah Langkah 3)* |
-| Regresi 4 agent + graph offline (`check_graph`, `check_reporting`, `check_market`, `check_analyst`, `check_extraction`) | *(isi setelah Langkah 5)* |
+| `scripts/check_graph.py --offline` (paralelisme + fan-in 1×, `timing.csv`, Mermaid, 5 uji negatif) | **LULUS** (30-11-2026, `0,26 s` — A: paralel `extraction ∥ market` & `reporting` `defer=True` tepat 1×; B: `timing.csv` lengkap 4 node + `TOTAL_WALL` & `on_stage` callback; C: Mermaid valid & 0 kebocoran emiten di `graph.py`; D: 5/5 uji negatif lulus — retry 1× sukses, gagal permanen skip `analyst` 0×, `400 tool_use_failed` pesan korektif tool Inggris, `recursion_limit=2` → `GraphRecursionError`, `ticker=""` → `ValueError`) |
+| Regresi 4 agent + graph offline (`check_graph`, `check_reporting`, `check_market`, `check_analyst`, `check_extraction`) | **LULUS** (30-11-2026 — seluruh 5 skrip uji offline lulus 100% tanpa regresi) |
 
 ### B. Uji live End-to-End & Ekspor Diagram (Langkah 3–4 — `results/check_graph.json`, `results/timing.csv`)
 
 | Skenario | Waktu `extraction` | Waktu `analyst` | Waktu `market` *(paralel)* | Waktu `reporting` | Total `TOTAL_WALL` | Total Token | Audit Laporan |
 |---|---:|---:|---:|---:|---:|---:|---|
-| **E2E BBCA 2025** | *(isi)* | *(isi)* | *(isi)* | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
+| **E2E BBCA 2025** (`run_id`: `ma_20261130_200123_704c70`) | `25,38 s` *(8 LLM call, termasuk pembanding 2024 & load BGE-M3)* | `0,003 s` *(0 LLM call, Python)* | `9,36 s` *(1 LLM call, paralel dengan `extraction`)* | `4,31 s` *(1 LLM call, `defer=True` 1×)* | **`29,70 s`** *(vs `39,05 s` serial → hemat **`9,36 s`** / `24,0%`)* | `60.366` *(10 LLM call)* | **LULUS** (`6/6` rasio, `44` sitasi `hal.`, `5` URL terverifikasi, `0` URL palsu lolos) |
 
 ### C. Catatan untuk Bab 4 (Langkah 4)
 
 | Item | Catatan |
 |---|---|
-| Diagram arsitektur (`results/graph_architecture.png`) | *(isi ukuran file & kelengkapan cabang)* |
-| Penghematan waktu paralel (`sum_nodes` vs `TOTAL_WALL`) | *(isi perbandingan durasi serial vs paralel)* |
-| Kesiapan integrasi ke Bot Telegram & Baseline (Minggu 16) | *(isi verifikasi `on_stage` callback & skema `timing.csv`)* |
+| Diagram arsitektur (`results/graph_architecture.png`) | Dicek visual: ukuran `18.426 B`, menampilkan percabangan paralel `__start__ → extraction` & `__start__ → market`, tiga conditional edge dari `extraction` (self-loop retry, `analyst`, dan skip-analyst ke `reporting`), serta fan-in tunggal `reporting (defer = True) → __end__`. |
+| Penghematan waktu paralel (`sum_nodes` vs `TOTAL_WALL`) | `extraction` (`20:01:23.352`) dan `market` (`20:01:23.358`) mulai dalam selisih `6 ms`; seluruh durasi `market` (`9,36 s`) tersembunyi penuh di balik `extraction` (`25,38 s`), memangkas *wall-clock* dari `39,05 s` menjadi `29,70 s` (**hemat 24,0%**). |
+| Bukti nyata pagar anti-halusinasi saat E2E live | Pada E2E BBCA 2025, LLM sempat memotong segmen `/siaran-pers/` pada 2 URL BCA di narasi Bagian 4; audit `sanitize_and_audit_urls()` otomatis menangkap & menghapus kedua tautan rusak tersebut (`unauthorized_urls_remaining = []`), sementara kelima tautan asli Tavily tetap utuh di Daftar Sumber. |
+| Kesiapan integrasi ke Bot Telegram & Baseline (Minggu 16) | Callback `on_stage(node, event, detail)` dan `state["telegram_summary"]` (`2.109` char ≤ `4.096`) terverifikasi aktif; `append_timing_csv()` siap menerima `architecture="single_agent"` dari Baseline Minggu 16. |
