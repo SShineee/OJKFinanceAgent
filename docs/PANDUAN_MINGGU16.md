@@ -297,15 +297,15 @@ Setelah `TELEGRAM_BOT_TOKEN` & `TELEGRAM_ALLOWED_USERS` diisi di `.env`:
 
 ## Gerbang — GATE 5 (Feature Freeze)
 
-- [ ] **16.1** `src/baseline/single_agent.py` memakai LLM, knowledge base, dan 3 tool (`ALL_AGENT_TOOLS`) yang sama persis dengan Multi-Agent + pemulihan `tool_use_failed`
-- [ ] **16.2** Instrumentasi waktu & token Baseline tercatat ke `results/timing.csv` (`architecture="single_agent"`) dengan skema identik Multi-Agent
-- [ ] **16.3** `src/telegram_bot.py` berjalan mode polling dengan allowlist user ID (*fail-closed*, R19)
-- [ ] **16.3a** Progres langkah agent & unggah mengedit 1 pesan ter-throttle (`≥ 1,2 s`)
-- [ ] **16.3b** Alur unggah PDF (`identify()` → tombol konfirmasi → `add_document()` + cache hash) & dukungan Local Bot API Server Docker (`docker-compose.telegram.yml`, R18)
-- [ ] **16.3c** Perintah `/pustaka` menampilkan emiten × tahun × sektor × status validasi
-- [ ] **16.3d** Keluaran 3 lapis: ringkasan HTML (`≤ 4.096` char) + grafik rasio PNG (`src/charts.py`) + file laporan lengkap `.md`
-- [ ] **16.4** 3–4 screenshot percakapan Telegram tersimpan untuk Bab 4 (`/pustaka`, unggah, progres, hasil laporan)
-- [ ] **GATE 5:** Sistem Multi-Agent **DAN** Baseline Single-Agent dua-duanya lulus uji end-to-end live → **FEATURE FREEZE** aktif, masuk Bulan 5 Pengujian (Minggu 17–20)
+- [x] **16.1** `src/baseline/single_agent.py` memakai LLM, knowledge base, dan 3 tool (`ALL_AGENT_TOOLS`) yang sama persis dengan Multi-Agent + pemulihan `tool_use_failed` *(30-11-2026: termasuk pola 502 `Model called python tool` & sintesis bersih bebas `ToolMessage`)*
+- [x] **16.2** Instrumentasi waktu & token Baseline tercatat ke `results/timing.csv` (`architecture="single_agent"`) dengan skema identik Multi-Agent *(30-11-2026: terverifikasi BBCA 2025 `48,13 s`, `62.508` tok)*
+- [x] **16.3** `src/telegram_bot.py` berjalan mode polling dengan allowlist user ID (*fail-closed*, R19) *(30-11-2026: lolos `check_telegram_bot.py --offline`)*
+- [x] **16.3a** Progres langkah agent & unggah mengedit 1 pesan ter-throttle (`≥ 1,2 s`) *(30-11-2026: `ThrottledStatusUpdater` teruji)*
+- [x] **16.3b** Alur unggah PDF (`identify()` → tombol konfirmasi → `add_document()` + cache hash) & dukungan Local Bot API Server Docker (`docker-compose.telegram.yml`, R18) *(30-11-2026: pagar 20 MB & pemetaan volume Docker siap)*
+- [x] **16.3c** Perintah `/pustaka` menampilkan emiten × tahun × sektor × status validasi *(30-11-2026: teruji pada ChromaDB nyata BBCA & BMRI 2023–2025)*
+- [x] **16.3d** Keluaran 3 lapis: ringkasan HTML (`≤ 4.096` char) + grafik rasio PNG (`src/charts.py`) + file laporan lengkap `.md` *(30-11-2026: contoh grafik `results/sample_chart_bbca_2023_2025.png` `148.804 B` dicek visual)*
+- [ ] **16.4** 3–4 screenshot percakapan Telegram tersimpan untuk Bab 4 (`/pustaka`, unggah, progres, hasil laporan) *(menunggu isi `TELEGRAM_BOT_TOKEN` & `TELEGRAM_ALLOWED_USERS` di `.env` — Langkah 5)*
+- [ ] **GATE 5:** Sistem Multi-Agent **DAN** Baseline Single-Agent dua-duanya lulus uji end-to-end live *(✅ sudah lulus 30-11-2026)* + uji live chat Telegram (Langkah 5) → **FEATURE FREEZE** aktif, masuk Bulan 5 Pengujian (Minggu 17–20)
 
 ---
 
@@ -327,21 +327,22 @@ Setelah `TELEGRAM_BOT_TOKEN` & `TELEGRAM_ALLOWED_USERS` diisi di `.env`:
 
 | Item | Hasil |
 |---|---|
-| `scripts/check_baseline.py --offline` (kesetaraan tool, `timing.csv`, 3 uji negatif) | *(isi setelah Langkah 2)* |
-| `scripts/check_telegram_bot.py --offline` (allowlist R19, `/pustaka`, query parser, batas 20 MB R18, grafik PNG) | *(isi setelah Langkah 4)* |
-| Regresi 7 skrip offline (`telegram_bot`, `baseline`, `graph`, `reporting`, `market`, `analyst`, `extraction`) | *(isi setelah Langkah 6)* |
+| `scripts/check_baseline.py --offline` (kesetaraan tool, `timing.csv`, 3 uji negatif) | **LULUS** (30-11-2026, `0,01 s` — A: `ALL_AGENT_TOOLS` sama & 0 kebocoran emiten; B: loop ReAct, pagar ticker R9, `timing.csv` `architecture="single_agent"`; C: 3/3 uji negatif ticker kosong / `400 tool_use_failed` / `max_steps` lulus) |
+| `scripts/check_telegram_bot.py --offline` (allowlist R19, `/pustaka`, query parser, batas 20 MB R18, grafik PNG) | **LULUS** (30-11-2026, `1,37 s` — A: allowlist *fail-closed*; B: `/pustaka` membaca ChromaDB nyata & 0 kebocoran emiten; C: parser query natural & kartu konfirmasi HTML; D: pagar 20 MB R18 & throttle editor; E: grafik PNG headless 1-thn, multi-thn, non-bank R17, & kosong) |
+| Regresi 7 skrip offline (`telegram_bot`, `baseline`, `graph`, `reporting`, `market`, `analyst`, `extraction`) | **LULUS** (30-11-2026 — seluruh 7 skrip uji offline lulus 100% tanpa regresi) |
 
 ### B. Pratinjau Perbandingan Live: Multi-Agent vs Baseline Single-Agent (BBCA 2025 — `results/timing.csv`)
 
 | Arsitektur | Waktu *Wall-Clock* | LLM Calls | Total Token | Rasio / Sitasi | Audit 5 Bagian & URL |
 |---|---:|---:|---:|---|---|
-| **Multi-Agent (`graph.py`)** | `29,70 s` *(paralel)* | `10` | `60.366` | `6/6` rasio · `44` hal. · `5` URL | **LULUS** (`0` URL palsu) |
-| **Baseline Single-Agent (`single_agent.py`)** | *(isi setelah Langkah 2)* | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
+| **Multi-Agent (`graph.py`)** | **`29,70 s`** *(paralel, 38,3% lebih cepat)* | `10` | **`60.366`** | `6/6` rasio deterministik Python + 15 komponen · `44` hal. · `5` URL | **LULUS** (`0` URL palsu, `10.657` ch) |
+| **Baseline Single-Agent (`single_agent.py`)** | `48,13 s` *(termasuk 2× `tool_error_retries`)* | `9` | `62.508` | `6/6` rasio dikutip dari teks (`0`× `python_calculator`) · `38` hal. · `3` URL | 5/5 bagian hadir (`4.576` ch, tanpa tabel komponen & tanpa dokumen OJK) |
 
 ### C. Verifikasi Live Bot Telegram & Screenshot Bab 4 (Langkah 5)
 
 | Item | Hasil / Lokasi File |
 |---|---|
-| Mode API Telegram yang dipakai | *(Local Bot API Server Docker / Server standar ≤ 20 MB)* |
-| Allowlist R19 (akun terdaftar vs akun asing) | *(isi)* |
-| Screenshot `/pustaka`, unggah PDF, progres, & hasil laporan + grafik | *(isi path file screenshot)* |
+| Contoh grafik rasio (`src/charts.py`) | Dicek visual 30-11-2026: `results/sample_chart_bbca_2023_2025.png` (`148.804 B`, 6 panel CAR–LDR 2023–2025 + garis ambang OJK) |
+| Mode API Telegram yang dipakai | *(isi saat Langkah 5: Local Bot API Server Docker / Server standar ≤ 20 MB)* |
+| Allowlist R19 (akun terdaftar vs akun asing) | *(isi saat Langkah 5)* |
+| Screenshot `/pustaka`, unggah PDF, progres, & hasil laporan + grafik | *(isi path file screenshot setelah Langkah 5)* |

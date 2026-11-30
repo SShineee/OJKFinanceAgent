@@ -64,7 +64,7 @@ flowchart LR
 | **Minggu 13** | **Agent 3 — Market Observer Agent** (Tavily dinamis + filter lapis-2 + degradasi mulus) | **Selesai** | [docs/PANDUAN_MINGGU13.md](docs/PANDUAN_MINGGU13.md) |
 | **Minggu 14** | **Agent 4 — Reporting Agent** (Markdown 5 bagian + audit URL + ringkasan Telegram) | **Selesai** | [docs/PANDUAN_MINGGU14.md](docs/PANDUAN_MINGGU14.md) |
 | **Minggu 15** | **Orkestrasi LangGraph** (`StateGraph` paralel, conditional retry, timing, diagram Bab 4, E2E) | **Selesai** | [docs/PANDUAN_MINGGU15.md](docs/PANDUAN_MINGGU15.md) |
-| **Minggu 16** | Baseline Single-Agent + Bot Telegram (`Local Bot API Server`) — **GATE 5** | Berikutnya | *(segera)* |
+| **Minggu 16** | **Baseline Single-Agent + Bot Telegram** (`Local Bot API Server`) — **GATE 5** | Kode selesai *(sisa screenshot live 16.4)* | [docs/PANDUAN_MINGGU16.md](docs/PANDUAN_MINGGU16.md) |
 | **Minggu 17–20** | Pengujian Skenario 1 (RAGAS), Skenario 2 (MAPE 5× run), Skenario 3 (Multi vs Single) | Terjadwal | [docs/ROADMAP.md](docs/ROADMAP.md) |
 
 ---
@@ -109,13 +109,17 @@ OJKFinanceAgent/
 │   ├── agents/
 │   │   ├── state.py               # `AgentState` LangGraph (termasuk reducer `node_timings`) & skema Pydantic 4 agent
 │   │   ├── parse_number.py        # Parser angka Indonesia (`U+202F`, normalisasi juta Rp, grounding check)
-│   │   ├── tools.py               # `@tool` Inggris + `invoke_with_tool_recovery()` (penanganan 400 `tool_use_failed`)
+│   │   ├── tools.py               # `@tool` Inggris + `invoke_with_tool_recovery()` (penanganan 400/502 `tool_use_failed`)
 │   │   ├── extraction.py          # Agent 1 — Extraction Agent + `extraction_node`
 │   │   ├── analyst.py             # Agent 2 — Financial Analyst Agent + `analyst_node`
 │   │   ├── market.py              # Agent 3 — Market Observer Agent + `market_node`
 │   │   ├── reporting.py           # Agent 4 — Reporting Agent + `reporting_node` + `format_telegram_summary`
 │   │   └── graph.py               # Orkestrator `StateGraph` paralel, retry kondisional, `timing.csv`, ekspor diagram
-│   └── baseline/                  # Baseline Single-Agent (Minggu 16, pembanding Skenario 3)
+│   ├── baseline/
+│   │   └── single_agent.py        # Baseline Single-Agent terkontrol (pembanding Skenario 3)
+│   ├── charts.py                  # Grafik rasio keuangan `matplotlib` headless (ambang OJK & R17)
+│   └── telegram_bot.py            # Antarmuka Bot Telegram (polling, allowlist R19, unggah PDF, Local API R18)
+├── docker-compose.telegram.yml    # Local Bot API Server Docker (menghapus batas unduh 20 MB, R18)
 ├── eval/
 │   ├── datasets/                  # Dataset evaluasi terkunci (`ragas_qa.jsonl` 30 pasang, `retrieval_queries*.jsonl`)
 │   ├── retrieval_eval.py          # Evaluasi Dense vs Sparse vs Hybrid + RRF
@@ -225,7 +229,7 @@ python scripts\check_reporting.py --live
 - **Roadmap 24 Minggu & Daftar Risiko (R1–R19):** [docs/ROADMAP.md](docs/ROADMAP.md)
 - **Validasi Rasio OJK/SEOJK & Bahan Bimbingan:** [docs/catatan_validasi_rasio.md](docs/catatan_validasi_rasio.md)
 - **Panduan Implementasi per Fase:**
-  - [Minggu 1](docs/PANDUAN_MINGGU1.md) · [Minggu 2](docs/PANDUAN_MINGGU2.md) · [Minggu 3–4](docs/PANDUAN_MINGGU3.md) · [Minggu 5](docs/PANDUAN_MINGGU5.md) · [Minggu 6](docs/PANDUAN_MINGGU6.md) · [Minggu 7](docs/PANDUAN_MINGGU7.md) · [Minggu 8](docs/PANDUAN_MINGGU8.md) · [Minggu 9–10](docs/PANDUAN_MINGGU9-10.md) · [Minggu 11–12](docs/PANDUAN_MINGGU11-12.md) · [Minggu 13](docs/PANDUAN_MINGGU13.md) · [Minggu 14](docs/PANDUAN_MINGGU14.md) · [Minggu 15](docs/PANDUAN_MINGGU15.md)
+  - [Minggu 1](docs/PANDUAN_MINGGU1.md) · [Minggu 2](docs/PANDUAN_MINGGU2.md) · [Minggu 3–4](docs/PANDUAN_MINGGU3.md) · [Minggu 5](docs/PANDUAN_MINGGU5.md) · [Minggu 6](docs/PANDUAN_MINGGU6.md) · [Minggu 7](docs/PANDUAN_MINGGU7.md) · [Minggu 8](docs/PANDUAN_MINGGU8.md) · [Minggu 9–10](docs/PANDUAN_MINGGU9-10.md) · [Minggu 11–12](docs/PANDUAN_MINGGU11-12.md) · [Minggu 13](docs/PANDUAN_MINGGU13.md) · [Minggu 14](docs/PANDUAN_MINGGU14.md) · [Minggu 15](docs/PANDUAN_MINGGU15.md) · [Minggu 16](docs/PANDUAN_MINGGU16.md)
 
 ---
 

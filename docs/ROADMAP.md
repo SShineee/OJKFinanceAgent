@@ -666,33 +666,35 @@ Pertama kalinya data selain BCA disentuh. Langkah rinci unduhan & pemeriksaan ad
 
 **Langkah rinci, keputusan rancangan (16.A–16.C), dan daftar periksa: `docs/PANDUAN_MINGGU16.md`.**
 
-- [ ] **16.1** `src/baseline/single_agent.py` — **satu** agent, semua tool (retrieve + python + tavily), satu prompt panjang berisi seluruh instruksi.
-      Harus pakai LLM, tool, dan knowledge base **yang sama persis** — hanya arsitekturnya yang beda. Kalau tidak, perbandingan Skenario 3 tidak valid.
-- [ ] **16.2** Instrumentasi waktu yang sama
-- [ ] **16.3** `src/telegram_bot.py` dengan `python-telegram-bot`:
+- [x] **16.1** `src/baseline/single_agent.py` — **satu** agent, semua tool (retrieve + python + tavily), satu prompt panjang berisi seluruh instruksi.
+      Harus pakai LLM, tool, dan knowledge base **yang sama persis** — hanya arsitekturnya yang beda. Kalau tidak, perbandingan Skenario 3 tidak valid. *(30-11-2026: `run_single_agent()` memakai `ALL_AGENT_TOOLS` + `invoke_with_tool_recovery()` + sintesis bersih bebas `ToolMessage`; `scripts/check_baseline.py` `--offline` `0,01 s` & `--live` BBCA 2025 **LULUS** → `results/baseline_report_bbca_2025.md` & `results/check_baseline.json`)*
+- [x] **16.2** Instrumentasi waktu yang sama *(30-11-2026: `append_timing_csv(..., architecture="single_agent")` ke `results/timing.csv` — pratinjau BBCA 2025: Multi-Agent `29,70 s` & `60.366` tok vs Single-Agent `48,13 s` & `62.508` tok)*
+- [x] **16.3** `src/telegram_bot.py` dengan `python-telegram-bot` *(30-11-2026: `python-telegram-bot==22.8`, mode polling, allowlist fail-closed R19; `scripts/check_telegram_bot.py --offline` `1,37 s` **LULUS**)*:
       - token dari @BotFather di `.env` (`TELEGRAM_BOT_TOKEN`)
       - **allowlist user ID** (`TELEGRAM_ALLOWED_USERS`) — bot Telegram bisa ditemukan siapa
         saja; tanpa allowlist, orang lain bisa menghabiskan kuota Groq Anda (R19)
       - mode **polling**: tidak butuh server atau domain publik, cukup laptop menyala + internet
-- [ ] **16.3a** Progres langkah agent: **satu pesan yang di-edit** per tahap (mengekstrak →
+- [x] **16.3a** Progres langkah agent: **satu pesan yang di-edit** per tahap (mengekstrak →
       menghitung → mencari berita → menyusun laporan), paling sering ±1 edit per detik — batas
-      Telegram per chat.
-- [ ] **16.3b** **Unggah laporan**: terima PDF → tampilkan tebakan emiten, tahun, satuan & sektor →
+      Telegram per chat. *(30-11-2026: `ThrottledStatusUpdater` jeda `≥ 1,2 s` tersambung ke `on_stage` & `progress`)*
+- [x] **16.3b** **Unggah laporan**: terima PDF → tampilkan tebakan emiten, tahun, satuan & sektor →
       pengguna konfirmasi lewat tombol → jalankan `add_document()` dengan progres per tahap.
       Kalau hash sudah ada di pustaka, langsung pakai tanpa parse ulang.
       **Batas 20 MB (R18):** jalankan **Local Bot API Server** lewat Docker (sudah terpasang) →
       unduhan tanpa batas ukuran. Butuh `api_id` & `api_hash` dari my.telegram.org, disimpan di
       `.env`. Kalau tidak berhasil disiapkan: unggahan dibatasi ≤ 20 MB, laporan yang lebih
-      besar dimasukkan lewat script `add_document` — dicatat sebagai keterbatasan di Bab 4.
-- [ ] **16.3c** Perintah `/pustaka` menampilkan isi pustaka (emiten × tahun × sektor) supaya
-      pengguna tahu apa yang bisa dianalisis.
-- [ ] **16.3d** Keluaran: pesan Telegram maksimal 4.096 karakter dan **tidak mendukung tabel** →
+      besar dimasukkan lewat script `add_document` — dicatat sebagai keterbatasan di Bab 4. *(30-11-2026: `handle_pdf_upload`, `format_identity_card_html`, tombol inline konfirmasi + `/koreksi`, `docker-compose.telegram.yml` & deteksi otomatis Local Bot API)*
+- [x] **16.3c** Perintah `/pustaka` menampilkan isi pustaka (emiten × tahun × sektor) supaya
+      pengguna tahu apa yang bisa dianalisis. *(30-11-2026: `list_library_entries()` + `format_library_html()`, teruji pada ChromaDB BBCA & BMRI)*
+- [x] **16.3d** Keluaran: pesan Telegram maksimal 4.096 karakter dan **tidak mendukung tabel** →
       ringkasan di pesan (parse mode **HTML** — MarkdownV2 rawan error escape), laporan lengkap
-      dikirim sebagai **file**, grafik rasio sebagai gambar (matplotlib).
-- [ ] **16.4** Screenshot percakapan Telegram (butuh 3–4 untuk Bab 4): unggah, progres, laporan, `/pustaka`
+      dikirim sebagai **file**, grafik rasio sebagai gambar (matplotlib). *(30-11-2026: `src/charts.py` headless Agg + `results/sample_chart_bbca_2023_2025.png` dicek visual)*
+- [ ] **16.4** Screenshot percakapan Telegram (butuh 3–4 untuk Bab 4): unggah, progres, laporan, `/pustaka` *(siap dijalankan setelah `TELEGRAM_BOT_TOKEN` & `TELEGRAM_ALLOWED_USERS` diisi di `.env`)*
 
 > **GATE 5:** Sistem multi-agent DAN baseline single-agent dua-duanya jalan end-to-end.
 > Mulai sini **freeze fitur** — tidak ada penambahan fitur baru lagi, fokus pengujian.
+>
+> **Status Minggu 16 (30-11-2026):** ✅ **Kode Langkah 1–4 SELESAI 100%** (Multi-Agent E2E & Baseline Single-Agent E2E keduanya lulus live BBCA 2025, Bot Telegram + Grafik + Docker Local API siap & lulus uji offline 7 skrip). Tinggal **Langkah 5 (`16.4`)**: isi `TELEGRAM_BOT_TOKEN` & `TELEGRAM_ALLOWED_USERS` di `.env`, jalankan `python -m src.telegram_bot`, lalu ambil 3–4 screenshot Bab 4 untuk menutup **GATE 5**!
 
 ---
 

@@ -1,0 +1,22 @@
+# Langkah 3 Minggu 16 (risiko R18) -- Telegram Local Bot API Server via Docker.
+# Menghapus batas unduhan 20 MB milik server Telegram standar (mendukung PDF 30-60 MB).
+#
+# Prasyarat: isi TELEGRAM_API_ID dan TELEGRAM_API_HASH di file `.env` (dari https://my.telegram.org).
+# Jalankan:  docker compose -f docker-compose.telegram.yml up -d
+# Hentikan:  docker compose -f docker-compose.telegram.yml down
+
+services:
+  telegram-bot-api:
+    image: aiogram/telegram-bot-api:latest
+    container_name: ojk_telegram_bot_api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TELEGRAM_API_ID: ${TELEGRAM_API_ID}
+      TELEGRAM_API_HASH: ${TELEGRAM_API_HASH}
+      TELEGRAM_LOCAL: "1"
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - ./data/telegram_api_cache:/var/lib/telegram-bot-api

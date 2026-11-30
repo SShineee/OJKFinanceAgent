@@ -310,11 +310,13 @@ _TOOL_USE_FAILED_PATTERNS = (
     "not in request.tools",
     "attempted to call tool",
     "unknown tool",
+    "not enabled for this request",
+    "called python tool",
 )
 
 
 def is_tool_use_failed_error(exc: Exception) -> bool:
-    """Deteksi error HTTP 400 `tool_use_failed` dari Groq / penyedia OpenAI-compatible (15.2b)."""
+    """Deteksi error HTTP 400/502 `tool_use_failed` / built-in tool tidak aktif dari Groq/OpenRouter (15.2b)."""
     msg = str(exc).lower()
     return any(pat in msg for pat in _TOOL_USE_FAILED_PATTERNS)
 
@@ -324,12 +326,13 @@ def invoke_with_tool_recovery(
     messages: Sequence[Any],
     valid_tool_names: Sequence[str] | None = None,
     *,
-    max_retries: int = 1,
+    max_retries: int = 2,
 ) -> tuple[Any, int]:
     """Panggil LLM bertenaga tool dengan pemulihan pesan korektif saat `tool_use_failed` (15.2b).
 
     Retry polos tidak menolong pada `temperature=0` karena input identik menghasilkan output identik.
-    Saat error `tool_use_failed` terdeteksi, fungsi ini menyisipkan pesan korektif yang secara eksplisit
+    Saat error `tool_use_failed` (termasuk Groq/OpenRouter 502 saat gpt-oss memanggil tool bawaan
+    `python` yang tidak aktif) terdeteksi, fungsi ini menyisipkan pesan korektif yang secara eksplisit
     menyebut daftar nama tool bahasa Inggris yang sah lalu mengulang hingga `max_retries` kali.
     """
     from langchain_core.messages import HumanMessage
@@ -346,8 +349,9 @@ def invoke_with_tool_recovery(
             retries += 1
             correction = (
                 "PERINGATAN SISTEM (koreksi pemanggilan tool): pemanggilan tool sebelumnya ditolak "
-                "karena nama atau format tool tidak valid. Gunakan HANYA nama tool bahasa Inggris yang "
-                f"terdaftar persis berikut ini: {', '.join(names)}. Jangan mengarang nama tool lain "
-                "atau menerjemahkan nama tool ke bahasa Indonesia."
+                "karena memanggil tool yang tidak terdaftar (mis. tool bawaan `python` tidak aktif). "
+                "Gunakan HANYA nama tool bahasa Inggris yang terdaftar persis berikut ini: "
+                f"{', '.join(names)}. Untuk menghitung rumus matematika, WAJIB panggil tool "
+                "`python_calculator(expression=...)` — jangan panggil `python`."
             )
             convo = [*convo, HumanMessage(content=correction)]
