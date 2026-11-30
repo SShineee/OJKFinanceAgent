@@ -664,6 +664,8 @@ Pertama kalinya data selain BCA disentuh. Langkah rinci unduhan & pemeriksaan ad
 
 ## Minggu 16 — Baseline Single-Agent + Bot Telegram
 
+**Langkah rinci, keputusan rancangan (16.A–16.C), dan daftar periksa: `docs/PANDUAN_MINGGU16.md`.**
+
 - [ ] **16.1** `src/baseline/single_agent.py` — **satu** agent, semua tool (retrieve + python + tavily), satu prompt panjang berisi seluruh instruksi.
       Harus pakai LLM, tool, dan knowledge base **yang sama persis** — hanya arsitekturnya yang beda. Kalau tidak, perbandingan Skenario 3 tidak valid.
 - [ ] **16.2** Instrumentasi waktu yang sama
