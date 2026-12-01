@@ -67,8 +67,11 @@ EMBED_DIM = 1024
 
 # LLM judge RAGAS -- SENGAJA beda penyedia dengan GROQ_MODEL untuk menghindari
 # bias self-preference. Jangan diganti ke model OpenAI tanpa alasan kuat.
-JUDGE_MODEL = "gemini-2.5-flash"
-JUDGE_EMBED_MODEL = "models/text-embedding-004"
+# Keputusan Minggu 17 (01-12-2026): Google menutup `gemini-2.5-flash` & `text-embedding-004`
+# (404 untuk akun baru) sementara `gemini-3.8-flash` mengalami 503; diganti ke penerus
+# stabilnya `gemini-3.5-flash-lite` (0,92 s) & `models/gemini-embedding-001` (dim=3072).
+JUDGE_MODEL = "gemini-3.5-flash-lite"
+JUDGE_EMBED_MODEL = "models/gemini-embedding-001"
 
 # ----------------------------------------------------------------- DATA
 YEARS = [2023, 2024, 2025]                   # keputusan Minggu 1 (tugas 1.1)

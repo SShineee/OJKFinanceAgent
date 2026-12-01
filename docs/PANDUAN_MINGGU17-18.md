@@ -242,12 +242,12 @@ evaluasi bebas bug sebelum menghabiskan kuota:
 ## Gerbang (kriteria lolos Minggu 17–18)
 
 - [x] **17.1** Dataset 30 pasang Q&A terverifikasi lengkap (`eval/datasets/ragas_qa.jsonl`, 20 BBCA + 10 BMRI, SHA-256 `fe67bb42…4723`)
-- [ ] **17.2** Seluruh 30/30 pertanyaan dijalankan & tersimpan (`question`, `answer`, `contexts`, `reference`) di `results/ragas_runs.jsonl`
-- [ ] **17.3** `eval/ragas_eval.py` menghitung 4 metrik RAGAS (`faithfulness`, `answer_relevancy`, `context_precision`, `context_recall`) dengan 0 nilai `NaN`
-- [ ] **17.4** Judge LLM beda penyedia (`gemini-2.5-flash` + embedding Google dibungkus `LangchainLLMWrapper` & `LangchainEmbeddingsWrapper`) terverifikasi
-- [ ] **17.5** Skor per-pertanyaan tersimpan di `results/ragas_scores.csv` & agregat (total, per tipe, BBCA vs BMRI) di `results/ragas_summary.json`
-- [ ] **17.6** Analisis error pertanyaan berskor rendah selesai terdokumentasi untuk Sub-bab 4.5
-- [ ] **17.7** Grafik bar chart 4 metrik + garis target `0,80` (`results/ragas_chart.png` & `results/ragas_breakdown_chart.png`) selesai & dicek visual
+- [x] **17.2** Seluruh 30/30 pertanyaan dijalankan & tersimpan (`question`, `answer`, `contexts`, `reference`) di `results/ragas_runs.jsonl` *(01-12-2026: 30/30 selesai, rata-rata `3,06 s`/soal, `ref_page_hit = 20/30`)*
+- [x] **17.3** `eval/ragas_eval.py` menghitung 4 metrik RAGAS (`faithfulness`, `answer_relevancy`, `context_precision`, `context_recall`) dengan 0 nilai `NaN` *(01-12-2026: `120/120` metrik valid, `0` `NaN`; uji offline `scripts/check_ragas_eval.py --offline` LULUS)*
+- [x] **17.4** Judge LLM beda penyedia (Google AI Studio langsung: `gemini-3.5-flash-lite` + `models/gemini-embedding-001` `dim=3072` dibungkus `LangchainLLMWrapper` & `LangchainEmbeddingsWrapper`) terverifikasi *(01-12-2026: menggantikan `gemini-2.5-flash` & `models/text-embedding-004` yang ditutup `404` untuk akun baru dan `gemini-3.8-flash` yang `503`)*
+- [x] **17.5** Skor per-pertanyaan tersimpan di `results/ragas_scores.csv` & agregat (total, per tipe, BBCA vs BMRI) di `results/ragas_summary.json`
+- [x] **17.6** Analisis error pertanyaan berskor rendah selesai terdokumentasi di `results/ragas_error_analysis.md` & Lembar Hasil di bawah (siap Sub-bab 4.5)
+- [x] **17.7** Grafik bar chart 4 metrik + garis target `0,80` (`results/ragas_chart.png` & `results/ragas_breakdown_chart.png`) selesai & dicek visual (300 DPI, bebas tumpang tindih legenda/label)
 
 ---
 
@@ -256,36 +256,41 @@ evaluasi bebas bug sebelum menghabiskan kuota:
 | Gejala | Penyebab | Perbaikan |
 |---|---|---|
 | `401/403 API key not valid` saat `--check-judge` | `GOOGLE_API_KEY` di `.env` bukan kunci Google AI Studio (`AIza...`) atau belum aktif untuk Generative Language API | Buat API key gratis di https://aistudio.google.com/apikey lalu ganti `GOOGLE_API_KEY` di `.env` |
-| `404 models/text-embedding-004 is not found` | Google mendeprekasi endpoint `text-embedding-004` pada beberapa wilayah/akun baru | Ganti `JUDGE_EMBED_MODEL` di `src/config.py` ke `"models/gemini-embedding-001"` (dicek otomatis di `--check-judge`) |
+| `404 models/text-embedding-004 is not found` atau `404 gemini-2.5-flash` | Google mendeprekasi endpoint lama pada akun baru (`404`) atau `503` pada model Flash terbaru | Gunakan penerus resmi aktif (`gemini-3.5-flash-lite` + `models/gemini-embedding-001`, terdeteksi otomatis di `--check-judge` dan tersimpan di `src/config.py`) |
 | `429 ResourceExhausted` saat menilai 30 pertanyaan | Batas RPM free tier Gemini terlampaui oleh worker paralel | Turunkan `max_workers=1` dan tambahkan jeda `2–4 s` antar pertanyaan; gunakan `--score` resumable agar hasil sebelumnya tidak hilang |
 | Beberapa baris menghasilkan `NaN` pada 1 metrik | Output JSON internal judge RAGAS sempat terpotong atau timeout | Jalankan `python -m eval.ragas_eval --retry-nan` untuk mengulang hanya baris yang `NaN` |
 | `import ragas` gagal setelah upgrade paket | Risiko R14: `langchain-community >= 0.4.2` menghapus modul `vertexai` | Pertahankan `langchain-community==0.4.1` sesuai `requirements.in` / `requirements.txt` |
 
 ---
 
-## Lembar hasil — isi sambil jalan
+## Lembar hasil — terisi lengkap (01-12-2026)
 
 ### A. Verifikasi Judge & Pemeriksaan Offline (Langkah 0 & 2)
 
 | Item | Hasil |
 |---|---|
-| `python -m eval.ragas_eval --check-judge` (model LLM & embedding judge aktif) | *(isi setelah Langkah 0)* |
-| `scripts/check_ragas_eval.py --offline` | *(isi setelah Langkah 2)* |
+| `python -m eval.ragas_eval --check-judge` | **LULUS** — Google AI Studio langsung: LLM **`gemini-3.5-flash-lite`** (`0,92 s`, menggantikan `gemini-2.5-flash` `404` & `gemini-3.8-flash` `503`) + Embeddings **`models/gemini-embedding-001`** (`dim=3072`, menggantikan `models/text-embedding-004` `404`) |
+| `python scripts/check_ragas_eval.py --offline` | **LULUS** (`10,94 s`, seluruh 4 pemeriksaan A–D: dataset 30 Q&A, isolasi retrieval BBCA/BMRI 0 kontaminasi, checkpoint JSONL/CSV + detektor NaN, agregasi JSON + 2 PNG 300 DPI) |
+| *Smoke test* `--smoke 3` & evaluasi penuh 30/30 | **LULUS** (`30/30` Q&A di `results/ragas_runs.jsonl` & `results/ragas_scores.csv`, **`0` nilai `NaN`**, `ref_page_hit = 20/30` / `66,7%`, rata-rata generasi `3,06 s` & `5.971` tok/soal) |
 
 ### B. Hasil Skenario 1 — Skor RAGAS 30 Q&A (`results/ragas_scores.csv`, `results/ragas_summary.json`)
 
 | Metrik RAGAS | Keseluruhan (30 Q&A) | BBCA (20 Q&A — Dev) | BMRI (10 Q&A — Uji) | Target `≥ 0,80` |
 |---|---:|---:|---:|---|
-| **Faithfulness** | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
-| **Answer Relevancy** | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
-| **Context Precision** | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
-| **Context Recall** | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
+| **Faithfulness** | **0,8453** (±0,2036) | 0,8541 | 0,8276 | ✅ **LOLOS** (`21/30` ≥ 0,80) |
+| **Answer Relevancy** | **0,8380** (±0,1619) | 0,8715 | 0,7712* | ✅ **LOLOS** (`27/30` ≥ 0,80) |
+| **Context Precision** | **0,3250** (±0,4014) | 0,4160 | 0,1428 | ⚠️ Di bawah target (`7/30` ≥ 0,80) |
+| **Context Recall** | **0,6833** (±0,3671) | 0,7583 | 0,5333 | ⚠️ Di bawah target (`15/30` ≥ 0,80) |
+
+*\*Tanpa 1 outlier `qa20` (`R=0,000` karena penalti noncommittal saat sistem jujur menyatakan 2/3 pos tidak ada di top-5 meski `Faithfulness=1,000`), `Answer Relevancy` mencapai **0,8669** (keseluruhan, `n=29`) dan **0,8569** (BMRI, `n=9`).*
 
 ### C. Breakdown per Tipe Pertanyaan & Analisis Error (Langkah 4 — Bahan Sub-bab 4.5)
 
-| Tipe Pertanyaan (`n`) | Faithfulness | Answer Relevancy | Context Precision | Context Recall | Catatan Error Utama |
+| Tipe Pertanyaan (`n`) | Faithfulness | Answer Relevancy | Context Precision | Context Recall | Catatan Error Utama (`results/ragas_error_analysis.md`) |
 |---|---:|---:|---:|---:|---|
-| Faktual 1-hop (`12`) | *(isi)* | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
-| Multi-hop (`8`) | *(isi)* | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
-| Komparatif (`6`) | *(isi)* | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
-| Kontekstual (`4`) | *(isi)* | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
+| Faktual 1-hop (`12`) | **0,9167** | 0,7907 *(0,8626 tanpa `qa20`)* | 0,5056 | 0,7083 | 1 outlier penalti *noncommittal* (`qa20`); retrieval miss parsial pada soal 2–3 akun sekaligus (`qa04`, `qa05`, `qa17`); paradoks `qa02` (`P=0,000` meski `C=1,000`, `F=1,000`). |
+| Multi-hop (`8`) | 0,7049 | **0,8766** | 0,1500 | 0,5417 | 1 kueri datar `k=5` kesulitan mengambil 3–4 tabel berbeda sekaligus (terutama BMRI 4.007 chunk: `qa24`, `qa25`), memicu klaim rumus umum buku teks (`qa09`, `qa22`, `qa24`). |
+| Komparatif (`6`) | **0,8623** | **0,8599** | 0,0942 | 0,6945 | Referensi komposit lintas 3 tahun (`9` chunk) dinilai sangat ketat per-chunk oleh `LLMContextPrecisionWithReference` (`qa12`, `qa13`, `qa26`: `C=1,000` namun `P=0,000–0,143`). |
+| Kontekstual (`4`) | **0,8865** | **0,8702** | 0,4792 | **0,8750** | Terkuat (3/4 metrik lolos `≥ 0,80`); hanya `qa29` kehilangan narasi penyebab beban penyisihan (`C=0,500`, `P=0,000`). |
+
+> **Status Minggu 17–18 (`17.1`–`17.7`):** ✅ **SELESAI (01-12-2026)** — Seluruh artefak Skenario 1 (`results/ragas_runs.jsonl`, `results/ragas_scores.csv`, `results/ragas_summary.json`, `results/ragas_error_analysis.md`, `results/ragas_chart.png`, `results/ragas_breakdown_chart.png`) lengkap dan siap dipakai di **Sub-bab 4.5**. Lanjut ke **Minggu 19 — Skenario 2: Akurasi Rasio (MAPE 5× run)**!

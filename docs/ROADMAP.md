@@ -705,15 +705,14 @@ Pertama kalinya data selain BCA disentuh. Langkah rinci unduhan & pemeriksaan ad
 **Langkah rinci, keputusan rancangan (17.A–17.D), dan daftar periksa: `docs/PANDUAN_MINGGU17-18.md`.**
 
 - [x] **17.1** Lengkapi 30 Q&A *(selesai 30/30 sejak Minggu 8 di `eval/datasets/ragas_qa.jsonl`, SHA-256 `fe67bb42…4723`)*
-- [ ] **17.2** Jalankan sistem untuk 30 pertanyaan, simpan `question, answer, contexts, reference`
-- [ ] **17.3** `eval/ragas_eval.py` — metrik: `faithfulness`, `answer_relevancy`, `context_precision`, `context_recall`
-- [ ] **17.4** Judge LLM: **`gemini-2.5-flash`** (sudah di `src/config.py`) — sengaja beda penyedia
-      dengan model sistem. Embedding judge: `text-embedding-004` dari Google, **bukan** BGE-M3
-      yang dipakai sistem. Model non-OpenAI perlu dibungkus `LangchainLLMWrapper` dan
-      `LangchainEmbeddingsWrapper` — RAGAS default-nya OpenAI.
-- [ ] **17.5** Simpan skor **per-pertanyaan** ke `results/ragas_scores.csv` (bukan cuma rata-rata)
-- [ ] **17.6** Analisis: pertanyaan tipe apa yang skornya rendah? → bahan pembahasan Bab 4
-- [ ] **17.7** Grafik: bar chart 4 metrik + garis target 0,8
+- [x] **17.2** Jalankan sistem untuk 30 pertanyaan, simpan `question, answer, contexts, reference` *(01-12-2026: 30/30 di `results/ragas_runs.jsonl`, rata-rata `3,06 s`/soal, `ref_page_hit = 20/30`)*
+- [x] **17.3** `eval/ragas_eval.py` — metrik: `faithfulness`, `answer_relevancy`, `context_precision`, `context_recall` *(01-12-2026: 3-tahap resumable, `0` nilai `NaN` dari `120/120` metrik; uji offline `scripts/check_ragas_eval.py --offline` LULUS)*
+- [x] **17.4** Judge LLM beda penyedia dengan model sistem — ~~`gemini-2.5-flash` + `text-embedding-004`~~ → **`gemini-3.5-flash-lite` + `models/gemini-embedding-001` (`dim=3072`)** langsung via Google AI Studio (dibungkus `LangchainLLMWrapper` & `LangchainEmbeddingsWrapper`; diperbarui 01-12-2026 di `src/config.py` karena Google menutup `gemini-2.5-flash` & `text-embedding-004` dengan `404` untuk akun baru dan `gemini-3.8-flash` `503`).
+- [x] **17.5** Simpan skor **per-pertanyaan** ke `results/ragas_scores.csv` & agregat (total, per tipe, BBCA vs BMRI terpisah) ke `results/ragas_summary.json` *(01-12-2026: Faithfulness `0,8453` ✅, Answer Relevancy `0,8380` ✅ [`0,8669` tanpa 1 outlier `qa20`], Context Recall `0,6833`, Context Precision `0,3250`)*
+- [x] **17.6** Analisis: pertanyaan tipe apa yang skornya rendah? → bahan pembahasan Bab 4 *(01-12-2026: 4 kategori akar masalah & bedah 8 soal terendah di `results/ragas_error_analysis.md` & Lembar Hasil `PANDUAN_MINGGU17-18.md`)*
+- [x] **17.7** Grafik: bar chart 4 metrik + garis target 0,8 *(01-12-2026: `results/ragas_chart.png` & `results/ragas_breakdown_chart.png`, 300 DPI, dicek visual bebas tumpang tindih)*
+
+> **Status Minggu 17–18 (01-12-2026):** ✅ **SELESAI** — Skenario 1 (RAGAS 30/30 Q&A, `0` `NaN`, judge Google `gemini-3.5-flash-lite` + `models/gemini-embedding-001`) tuntas. Generasi melampaui target (`Faithfulness 0,8453`, `Answer Relevancy 0,8380`; generalisasi BBCA `0,8541` vs BMRI `0,8276`), sementara analisis jujur pada `Context Recall` (`0,6833`) & `Context Precision` (`0,3250`) mendokumentasikan keterbatasan *single-query* `k=5` pada soal multi-tabel & korpus BMRI 4.007 chunk serta sensitivitas judge pada referensi komposit. Lanjut ke **Minggu 19 — Skenario 2: Akurasi Rasio (MAPE 5× run)**!
 
 ## Minggu 19 — Skenario 2: Akurasi Rasio (MAPE)
 

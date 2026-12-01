@@ -1,0 +1,298 @@
+id,ticker,years,type,question,answer,reference,ref_page,retrieved_pages,ref_page_hit,n_contexts,faithfulness,answer_relevancy,context_precision,context_recall,system_seconds,system_tokens,judge_model,judge_embed_model
+qa01,bbca,2024,faktual,Berapa laba bersih BCA tahun 2024?,"Laba bersih BCA tahun 2024 tercatat sebesar **Rp 54,8 triliun**【hal. 259】【hal. 267】.","Laba bersih konsolidasian BCA tahun 2024 sebesar Rp 54.851 miliar (atau Rp 54.851.274 juta pada Laporan Laba Rugi Konsolidasian), dengan laba bersih yang dapat diatribusikan kepada pemilik entitas induk sebesar Rp 54.836 miliar.","20,542","259,267,268,269,272",False,5,1.0000,0.9056,0.8667,1.0000,5.557,3903,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa02,bbca,2025,faktual,Berapa total aset dan dana pihak ketiga (DPK) konsolidasian BCA tahun 2025?,"Total aset konsolidasian BCA pada tahun 2025 sebesar **Rp 1.586,8 triliun** (1.586.829 miliar Rupiah) (hal. 202).  
+
+Total dana pihak ketiga (DPK) konsolidasian BCA pada tahun 2025 sebesar **Rp 1.249,0 triliun** (1.249.044 miliar Rupiah) (hal. 207).","Pada tahun 2025, total aset konsolidasian BCA tercatat sebesar Rp 1.586.829 miliar dan dana pihak ketiga (DPK) konsolidasian sebesar Rp 1.249.044 miliar, yang terdiri dari CASA sebesar Rp 1.045.239 miliar (Giro Rp 434.453 miliar dan Tabungan Rp 610.786 miliar) serta Deposito sebesar Rp 203.805 miliar.",15,"200,201,202,207",False,5,1.0000,0.8991,0.0000,1.0000,1.088,4461,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa03,bbca,2023,faktual,Berapa total ATMR dan total modal entitas induk (bank) BCA tahun 2023 menurut Catatan KPMM?,"**Total ATMR (Entitas Induk / Bank) 2023:** 769.200.928 juta IDR  
+**Total Modal (Entitas Induk / Bank) 2023:** 226.426.139 juta IDR  
+
+Sumber: Catatan KPMM, tabel “Total ATMR” dan “Total Modal” (hal. 727).","Berdasarkan Catatan KPMM tahun 2023 kolom Bank (entitas induk), total aset tertimbang menurut risiko (ATMR) BCA sebesar Rp 769.200.928 juta (Rp 769.200,928 miliar) dan total modal sebesar Rp 226.426.139 juta (Rp 226.426,139 miliar), dengan modal inti (Tier 1) sebesar Rp 217.686.126 juta.",727,"138,144,166,277,727",True,5,1.0000,0.7929,1.0000,1.0000,1.062,3642,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa04,bbca,2024,faktual,Berapa total kredit yang diberikan dan total ekuitas konsolidasian BCA tahun 2024?,"**Total kredit yang diberikan (2024)**: Rp 901.310.853 juta (IDR) (hal. 609)
+
+**Total ekuitas konsolidasian (2024)**: Tidak tercantum dalam potongan laporan tahunan yang diberikan.","Pada tahun 2024, total kredit konsolidasian BCA (termasuk aset transaksi syariah, piutang pembiayaan konsumen, dan piutang sewa pembiayaan) mencapai Rp 921.878 miliar, sedangkan total ekuitas konsolidasian tercatat sebesar Rp 262.835 miliar.",20,"258,259,261,562,609",False,5,1.0000,0.8724,0.0000,0.5000,5.381,5421,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa05,bmri,2025,faktual,Berapa total aset dan total kredit konsolidasian Bank Mandiri tahun 2025?,"- **Total aset konsolidasian 2025**: Rp 2.829.948.026 juta (hal. 331)  
+- **Total kredit konsolidasian 2025**: Rp 636.602 juta (hal. 290‑291)","Pada tahun 2025, total aset konsolidasian Bank Mandiri mencapai Rp 2.829.948.026 juta (Rp 2.829.948,026 miliar), sedangkan kredit yang diberikan dan piutang/pembiayaan syariah konsolidasian sebesar Rp 1.849.967.956 juta (Rp 1.849.967,956 miliar).",36,"290,291,331,351,361,1151",False,5,0.5000,0.8491,0.0000,0.0000,1.193,4125,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa06,bmri,2024,faktual,Berapa laba tahun berjalan dan laba bersih yang dapat diatribusikan kepada pemilik entitas induk Bank Mandiri tahun 2024?,"- **Laba tahun berjalan yang dapat diatribusikan kepada pemilik entitas induk**: **55.782.742 juta IDR** (hal. 33)  
+- **Laba bersih (total penghasilan komprehensif tahun berjalan) yang dapat diatribusikan kepada pemilik entitas induk**: **55.740.401 juta IDR** (hal. 33 atau hal. 420)","Pada tahun 2024, laba tahun berjalan konsolidasian Bank Mandiri tercatat sebesar Rp 61.165.121 juta (Rp 61.165,121 miliar), dengan laba tahun berjalan yang dapat diatribusikan kepada pemilik entitas induk sebesar Rp 55.782.742 juta (Rp 55.782,742 miliar) dan kepentingan nonpengendali sebesar Rp 5.382.379 juta.",33,"33,419,420,425,1720",True,5,1.0000,0.7634,0.5000,1.0000,1.622,4444,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa07,bbca,2024,multi_hop,Berapa rasio CAR (KPMM) bank BCA tahun 2024 dan apa saja komponen modal serta ATMR yang membentuknya?,"**Rasio CAR (KPMM) BCA tahun 2024**  
+- **Bank (non‑konsolidasi): 29,36 %** (hal. 703)  
+
+**Komponen modal yang membentuk CAR (KPMM) BCA (bank)**  
+
+| Komponen | Nilai (juta IDR) |
+|----------|-----------------|
+| Modal Inti (Tier 1) | 239.468.855 |
+| Modal Pelengkap (Tier 2) | 9.587.567 |
+| **Total Modal** | **249.056.422** |
+
+**Aset Tertimbang Menurut Risiko (ATMR) yang menjadi denominator CAR**  
+
+| Komponen ATMR | Nilai (juta IDR) |
+|---------------|-----------------|
+| Risiko Kredit | 787.719.400 |
+| Risiko Pasar | 8.559.151 |
+| Risiko Operasional | 51.903.001 |
+| **Total ATMR** | **848.181.552** |
+
+Rasio CAR (KPMM) dihitung sebagai **Total Modal ÷ Total ATMR = 29,36 %** (nilai sudah disajikan dalam tabel).  
+
+*Catatan:* Rasio CAR konsolidasi tercatat 29,1 % (hal. 143), namun pertanyaan meminta rasio bank (non‑konsolidasi) yang sebesar 29,36 %.","Rasio CAR (KPMM) resmi bank BCA tahun 2024 sebesar 29,36% (dibulatkan 29,4% pada Ikhtisar). Berdasarkan Catatan KPMM kolom Bank, rasio ini dibentuk dari total modal bank sebesar Rp 249.056.422 juta (termasuk modal inti Tier 1 sebesar Rp 239.468.855 juta) dibagi total ATMR bank sebesar Rp 848.181.552 juta (249.056.422 / 848.181.552 x 100% = 29,36%).","21,703","140,143,164,689,703",True,5,0.9091,0.8899,1.0000,1.0000,2.449,4652,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa08,bbca,2025,multi_hop,Berapa rasio NPL bruto BCA tahun 2025 beserta komponen kredit bermasalah dan kredit bruto entitas induknya?,"**Rasio NPL bruto BCA 2025**  
+- **1,7 %** (ditunjukkan pada tabel Ikhtisar Data Keuangan hal. 16 dan pada Ringkasan Rasio Keuangan Entitas Induk hal. 213).
+
+**Komponen kredit bermasalah (cadangan kerugian penurunan nilai – CKPN)**  
+- **Rp 32 triliun** tercatat sebagai total CKPN pada akhir 2025 (hal. 95).
+
+**Kredit bruto entitas induk BCA**  
+- **Rp 992,9 triliun** kredit yang disalurkan pada Desember 2025 (hal. 200‑201).","Rasio NPL bruto resmi BCA (induk saja) tahun 2025 sebesar 1,71% (dibulatkan 1,7% pada Ikhtisar). Pada Laporan Keuangan Entitas Induk dan Catatan NPL, nominal kredit bermasalah (KL+D+M) sebesar Rp 15.965.436 juta, sedangkan kredit yang diberikan bruto sebesar Rp 961.903.505 juta (kredit neto Rp 932.513.007 juta ditambah CKPN kredit Rp 29.390.498 juta), menghasilkan rasio hitung 1,66%.","16,590,595","16,95,200,201,213,590",True,5,1.0000,0.8920,0.2000,0.5000,1.463,4020,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa09,bbca,2024,multi_hop,"Berapa ROE BCA tahun 2024 dan mengapa perhitungannya menggunakan rata-rata Modal Tier 1, bukan total ekuitas konsolidasian?","**ROE BCA tahun 2024:** 24,6 % (hal. 269; hal. 21)  
+
+**Alasan penggunaan rata‑rata Modal Tier 1:** Dalam potongan laporan tahunan yang disediakan tidak terdapat penjelasan mengenai mengapa perhitungan ROE menggunakan rata‑rata Modal Tier 1 dan bukan total ekuitas konsolidasian. Dokumen hanya menyajikan nilai ROE dan rasio‑rasio modal (CAR, CAR Tier 1, dsb.) tanpa menguraikan metodologi perhitungan ROE tersebut. Oleh karena itu, alasan tersebut tidak tercantum dalam konteks dokumen yang diberikan.","ROE resmi BCA (induk saja) tahun 2024 sebesar 24,6%. Sesuai catatan kaki 10 tabel Rasio Keuangan (SEOJK No.9/SEOJK.03/2020), ROE dihitung dari laba setelah pajak dibagi rata-rata modal inti (Tier 1) bank, bukan total ekuitas konsolidasian. Dengan laba bersih Rp 54.851 miliar dan rata-rata modal Tier 1 bank 2023-2024 sebesar Rp 228.577,491 miliar ((Rp 217.686,126 miliar + Rp 239.468,855 miliar) / 2), hasil hitungan mencapai 24,00%, jauh lebih mendekati angka resmi dibanding membagi ekuitas akhir Rp 262.835 miliar (20,86%).","20,21,703","21,28,259,269,562",True,5,0.2500,0.8706,0.0000,0.3333,1.168,4293,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa10,bmri,2024,multi_hop,Berapa rasio CAR (KPMM) dan LDR bank-only Bank Mandiri tahun 2024 serta komponen penyusunnya?,"**Rasio CAR (KPMM) – Bank‑only 2024**  
+- **Nilai:** **20,10 %** (KPMM/Capital Adequacy Ratio) — angka yang tercantum pada tabel “Kewajiban Penyediaan Modal Minimum (KPMM)” untuk Bank Mandiri (bank‑only) (hal. 34; hal. 287)【KONTEKS 4】【KONTEKS 1】.  
+
+- **Komponen penyusunnya (per 31 Des 2024):**  
+
+| Komponen | Nilai (juta IDR) |
+|----------|-----------------|
+| Modal inti | 229.932.670 |
+| Modal pelengkap | 14.325.962 |
+| **Total modal** (inti + pelengkap) | **244.258.632** |
+| ATMR kredit | 1.132.192.033 |
+| ATMR operasional | 62.675.961 |
+| ATMR pasar | 20.289.449 |
+| **Total ATMR** (kredit + operasional + pasar) | **1.215.157.443** |
+
+Rasio CAR dihitung sebagai **Total modal ÷ Total ATMR** = 20,10 % (dengan rincian CAR untuk modal inti 18,92 % dan CAR untuk risiko kredit‑operasional‑pasar 20,10 %) (hal. 1701)【KONTEKS 2】.
+
+---
+
+**Rasio LDR – Bank‑only 2024**  
+- **Nilai:** **98,04 %** (Loan‑to‑Deposit Ratio) — ditampilkan pada tabel perbandingan rasio keuangan Bank Mandiri (bank‑only) (hal. 287)【KONTEKS 1】.  
+
+- **Komponen penyusunnya:** LDR merupakan **Total Kredit ÷ Total Deposito**.  Nilai numerik masing‑masing (jumlah kredit dan jumlah deposito) tidak disajikan dalam potongan dokumen yang diberikan, sehingga tidak dapat dirinci lebih lanjut.  
+
+---
+
+**Ringkasan**  
+- CAR (KPMM) = 20,10 % (dengan modal inti = 229.932.670 jt, modal pelengkap = 14.325.962 jt; total ATMR = 1.215.157.443 jt).  
+- LDR = 98,04 % (komponen: total kredit vs total deposito; nilai detail tidak tercantum).","Rasio keuangan resmi Bank Mandiri (Bank Only) tahun 2024 mencatat CAR (KPMM) sebesar 20,10% dan LDR sebesar 98,04%. Pada Catatan 65c KPMM (Bank Mandiri saja), CAR dibentuk dari total modal bank Rp 244.258.632 juta dibagi total ATMR bank Rp 1.215.157.443 juta (= 20,10%). Pada Laporan Posisi Keuangan Entitas Induk, komponen LDR meliputi kredit yang diberikan bruto bank sebesar Rp 1.310.779.402 juta dan total simpanan nasabah (DPK) bank sebesar Rp 1.326.887.854 juta (rasio hitung 98,79%).","34,35,1701,1714,1715","34,287,427,430,1701",True,5,0.9565,0.8848,0.0000,0.6667,2.903,4653,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa11,bbca,"2023,2024,2025",komparatif,Bagaimana tren laba bersih dan pendapatan bunga bersih konsolidasian BCA pada periode 2023-2025?,"**Tren Laba Bersih (Net Profit)**  
+- **2023:** Rp 48,658 triliun (kenaikan 19,4% YoY) (hal. 268‑269).  
+- **2024:** Rp 54,8 triliun (kenaikan ≈ 12,6% YoY) (hal. 259).  
+- **2025:** Nilai laba bersih belum disajikan dalam dokumen yang tersedia, sehingga tren hanya dapat dilihat hingga 2024.  
+
+**Tren Pendapatan Bunga Bersih (Net Interest Income)**  
+- **2023:** Rp 75,129 triliun (kenaikan 17,4% YoY) (hal. 269).  
+- **2024:** Rp 82,264 triliun (kenaikan ≈ 9,6% YoY) (hal. 269).  
+- **2025:** Rp 85,548 triliun (kenaikan 4,0% YoY) (hal. 210).  
+
+**Kesimpulan:**  
+- Laba bersih BCA menunjukkan peningkatan yang konsisten dari 2023 ke 2024.  
+- Pendapatan bunga bersih juga terus naik selama tiga tahun, meskipun laju pertumbuhan melambat dari 9,6% (2023‑2024) menjadi 4,0% (2024‑2025).","Laba bersih konsolidasian BCA tumbuh konsisten sepanjang 2023-2025: dari Rp 48.658 miliar (2023) naik 12,7% menjadi Rp 54.851 miliar (2024), lalu naik 4,9% menjadi Rp 57.563 miliar (2025). Sejalan dengan itu, pendapatan bunga dan syariah bersih (basis penyajian komparatif 2024-2025) meningkat dari Rp 74.938 miliar (2023) menjadi Rp 82.264 miliar (2024, +9,8%) dan mencapai Rp 85.548 miliar pada 2025 (+4,0%).","15,18,20","26,202,210,213,259,268,269,586",False,9,0.7143,0.8422,0.0000,0.5000,7.349,18160,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa12,bbca,"2023,2024,2025",komparatif,Bagaimana tren rasio NPL bruto dan LDR BCA selama periode 2023-2025?,"**Rasio NPL bruto (Non‑Performing Loans – bruto)**  
+- 2023: **1,9 %** (hal. 19)  
+- 2024: **1,8 %** (hal. 21)  
+- 2025: **1,7 %** (hal. 16)  
+
+*Tren:* NPL bruto menurun secara berurutan selama tiga tahun, dari 1,9 % pada 2023 menjadi 1,8 % pada 2024, dan turun lagi menjadi 1,7 % pada 2025.
+
+**Loan‑to‑Deposit Ratio (LDR)**  
+- 2023: **70,2 %** (hal. 19)  
+- 2024: **78,4 %** (hal. 21)  
+- 2025: **76,8 %** (hal. 16)  
+
+*Tren:* LDR meningkat tajam dari 70,2 % pada 2023 ke 78,4 % pada 2024, kemudian sedikit menurun menjadi 76,8 % pada 2025.  
+
+Secara keseluruhan, selama periode 2023‑2025 BCA menunjukkan perbaikan kualitas aset (penurunan NPL bruto) sekaligus peningkatan (dan kemudian penyesuaian) pada penggunaan dana pihak ketiga (LDR).","Kualitas kredit BCA membaik pada 2023-2025, tercermin dari rasio NPL bruto resmi (induk saja) yang turun bertahap dari 1,86% (1,9% di Ikhtisar) pada 2023 menjadi 1,78% (1,8%) pada 2024 dan 1,71% (1,7%) pada 2025. Sementara itu, rasio LDR meningkat dari 70,2% pada 2023 menjadi 78,4% pada 2024 seiring ekspansi kredit, lalu sedikit melandai menjadi 76,8% pada 2025.","16,19,21","16,19,21,95,138,140,200,201,258,259,265",True,9,1.0000,0.8881,0.1429,1.0000,2.314,8437,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa13,bmri,"2023,2024,2025",komparatif,"Bagaimana tren rasio ROA, ROE, dan LDR Bank Mandiri pada periode 2023-2025?","**Tren Rasio Bank Mandiri (2023‑2025)**  
+
+| Tahun | ROA | ROE | LDR |
+|-------|-----|-----|-----|
+| 2023 | 4,03 % (hal. 400) | 27,31 % (hal. 400) | 86,75 % (hal. 40) |
+| 2024 | 3,59 % (hal. 427) | 24,19 % (hal. 427) | 98,04 % (hal. 287) |
+| 2025 | 3,19 % (hal. 353) | 23,15 % (hal. 353) | 88,92 % (hal. 258) |
+
+**Interpretasi tren**
+
+1. **ROA (Return on Assets)** – Menurun secara berurutan: 4,03 % → 3,59 % → 3,19 %. Penurunan ini menunjukkan penurunan efisiensi aset dalam menghasilkan laba selama tiga tahun berturut‑turut.  
+
+2. **ROE (Return on Equity)** – Juga menurun: 27,31 % → 24,19 % → 23,15 %. Meskipun masih berada pada level yang tinggi, penurunan ROE mengindikasikan laba bersih relatif lebih kecil dibandingkan ekuitas pemegang saham dibandingkan tahun‑tahun sebelumnya.  
+
+3. **LDR (Loan‑to‑Deposit Ratio)** – Naik tajam pada 2024 (86,75 % → 98,04 %) kemudian turun kembali pada 2025 (88,92 %). Pada 2024 LDR hampir mencapai batas atas yang biasanya dianggap aman, menandakan agresivitas penyaluran kredit; penurunan pada 2025 tetap lebih tinggi daripada 2023, menunjukkan penyesuaian kembali terhadap likuiditas.  
+
+Secara keseluruhan, selama 2023‑2025 Bank Mandiri mengalami penurunan bertahap pada rasio profitabilitas (ROA, ROE) sementara LDR menunjukkan volatilitas dengan puncak pada 2024 dan penurunan moderat pada 2025.","Berdasarkan tabel Rasio Keuangan (Bank Only) Bank Mandiri periode 2023-2025, profitabilitas melandai dengan ROA (basis laba sebelum pajak sesuai SEOJK) turun dari 4,03% (2023) menjadi 3,59% (2024) dan 3,19% (2025), serta ROE (basis rata-rata Tier 1) turun dari 27,31% (2023) menjadi 24,19% (2024) dan 23,15% (2025). Sementara itu, LDR sempat meningkat tajam dari 86,75% (2023) menjadi 98,04% (2024) sebelum kembali turun ke 88,92% pada 2025.","35,37,40","40,258,259,271,277,287,353,354,400,427,428",True,9,0.6818,0.8767,0.1111,1.0000,4.57,6891,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa14,bbca,2024,kontekstual,Apa penyebab utama kenaikan pendapatan bunga bersih dan NIM BCA pada tahun 2024?,"Kenaikan pendapatan bunga bersih BCA pada 2024 dipicu oleh tiga faktor utama:
+
+1. **Peningkatan volume kredit yang signifikan** – kredit yang diberikan naik 16,5 % menjadi Rp 63,1 triliun, sehingga pendapatan bunga dari kredit meningkat 16,5 % (hal. 266).  
+2. **Optimalisasi komposisi aset produktif** – proporsi kredit dalam aset produktif naik menjadi 68,1 % (dari 64,0 % tahun sebelumnya), sehingga “asset‑mix yield” menjadi lebih tinggi (hal. 266).  
+3. **Stabilitas cost of fund dan kenaikan suku‑bunga acuan** – cost of fund tetap sekitar 1,0 % (hal. 266) dan imbal hasil kredit naik 3 bps karena benchmark rate (JIBOR/SOFR) naik, sehingga margin bunga bersih membesar (hal. 266).
+
+Kenaikan NIM (Net Interest Margin) sebesar 29 bps menjadi 5,8 % juga didorong oleh faktor‑faktor yang sama: pertumbuhan kredit, optimalisasi komposisi aset produktif, serta cost of fund yang relatif stabil (hal. 266‑267).  
+
+Dengan demikian, **pertumbuhan kredit, pergeseran aset ke kredit yang lebih menguntungkan, dan cost of fund yang tetap rendah** menjadi penyebab utama peningkatan pendapatan bunga bersih dan NIM BCA pada tahun 2024.","Pada tahun 2024, pendapatan bunga dan syariah bersih BCA naik 9,8% menjadi Rp 82.264 miliar (Rp 82,3 triliun) dengan NIM meningkat 29 bps menjadi 5,8%. Kenaikan ini terutama didorong oleh pertumbuhan volume kredit yang solid (pendapatan bunga kredit naik 16,5% menjadi Rp 63.093 miliar) yang mengoptimalkan komposisi aset produktif (porsi kredit naik dari 64,0% menjadi 68,1%), kenaikan suku bunga acuan (JIBOR dan SOFR) pada kredit mengambang, imbal hasil penempatan SRBI yang lebih tinggi, serta tingkat cost of funds yang stabil di 1,0% sehingga beban bunga dan syariah hanya naik 2,1% (beban bunga deposito turun 4,2%).",266,"28,266,267,269,272",True,5,1.0000,0.8977,0.5000,1.0000,1.584,4036,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa15,bmri,2024,kontekstual,Apa pendorong utama pertumbuhan pendapatan bunga dan syariah neto Bank Mandiri pada tahun 2024?,"Pertumbuhan pendapatan bunga dan syariah – neto Bank Mandiri pada tahun 2024 didorong utama oleh:
+
+1. **Ekspansi penyaluran kredit** – kredit yang diberikan tumbuh 19,37 % (ytd), sehingga pendapatan bunga dari kredit naik 18,70 % yoy menjadi Rp100,11 triliun (dari Rp84,34 triliun) dan total pendapatan bunga naik 13,97 % yoy (hal. 421)【KONTEKS 4】.  
+2. **Peningkatan keuntungan bagi hasil Musyarakah** – bagi hasil Musyarakah naik 33,96 % yoy menjadi Rp7,84 triliun, yang menjadi kontributor utama kenaikan pendapatan syariah sebesar 14,90 % yoy (hal. 421)【KONTEKS 5】.  
+3. **Kendali beban bunga dan syariah** – Bank Mandiri berhasil mengendalikan kenaikan beban bunga dan syariah, sehingga pertumbuhan bersih pendapatan bunga‑syariah tercapai 6,12 % yoy (hal. 422)【KONTEKS 1】.  
+
+Secara keseluruhan, peningkatan penyaluran kredit dan peningkatan bagi hasil Musyarakah, didukung oleh pengendalian beban bunga/syariah, menjadi pendorong utama pertumbuhan pendapatan bunga dan syariah – neto pada 2024.","Pada tahun 2024, pendapatan bunga dan syariah neto Bank Mandiri tumbuh 6,12% (yoy) dari Rp 95.886.574 juta (Rp 95,89 triliun) menjadi Rp 101.756.920 juta (Rp 101,76 triliun). Pertumbuhan ini terutama didorong oleh ekspansi penyaluran kredit sebesar 19,37% (ytd) yang menaikkan pendapatan bunga sebesar 13,97% menjadi Rp 129,64 triliun (pendapatan bunga kredit naik 18,70% menjadi Rp 100,11 triliun) serta kenaikan pendapatan syariah 14,90% menjadi Rp 21,60 triliun (didorong bagi hasil Musyarakah yang naik 33,96%), diimbangi pengendalian beban bunga dan beban syariah serta pengelolaan aset produktif yang lebih baik.","420,421,422","420,421,422",True,5,0.9000,0.8999,0.4167,1.0000,2.947,2714,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa16,bbca,2023,faktual,Berapa dana pihak ketiga (DPK) konsolidasian dan rasio CASA terhadap DPK BCA tahun 2023?,"**Dana Pihak Ketiga (DPK) konsolidasian BCA 2023**  
+- Rp 1.101,673 miliar (≈ Rp 1.101,7 triliun) — *(hal. 18)*  
+
+**Rasio CASA terhadap DPK 2023**  
+- CASA = Rp 884,641 miliar  
+- Rasio = (884,641 / 1,101,673) × 100 ≈ 80,30 % — perhitungan dengan tool Python (hasil 80 299,78 %).  
+- Nilai yang dilaporkan dalam laporan: **80,3 %** — *(hal. 138; hal. 267)*  
+
+Jadi, pada akhir tahun 2023 BCA memiliki DPK konsolidasian sebesar **Rp 1.101,673 miliar**, dan **CASA menyumbang sekitar 80,3 %** dari total DPK.","Pada tahun 2023, dana pihak ketiga (DPK) konsolidasian BCA tercatat sebesar Rp 1.101.673 miliar, yang terdiri atas CASA sebesar Rp 884.641 miliar (Giro Rp 348.457 miliar dan Tabungan Rp 536.184 miliar) serta Deposito sebesar Rp 217.032 miliar, dengan rasio CASA terhadap DPK konsolidasian sebesar 80,3%.","18,19","18,138,266,267,659",True,5,1.0000,0.8957,1.0000,1.0000,2.265,8745,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa17,bbca,2024,faktual,Berapa nominal kredit bermasalah (NPL) dan CKPN kredit entitas induk BCA tahun 2024?,"- **Nominal Kredit Bermasalah (NPL) entitas induk BCA tahun 2024:** **16,027 miliar Rupiah** (≈ Rp 16,0 triliun) — (hal. 262‑263).  
+
+- **Cadangan Kerugian Penurunan Nilai (CKPN) untuk NPL entitas induk BCA tahun 2024:**  
+  Cadangan = NPL × Cadangan / NPL = 16,027 × 2,085 = **33,416 miliar Rupiah** (≈ Rp 33,4 triliun) — (hal. 262‑263).  
+
+Jadi, pada tahun 2024 BCA mencatat NPL sebesar 16,027 miliar Rupiah dengan CKPN sebesar 33,416 miliar Rupiah.","Berdasarkan Catatan 51d dan Laporan Posisi Keuangan Entitas Induk BCA per 31 Desember 2024, nominal kredit non-performing (NPL, kategori kurang lancar, diragukan, dan macet) bank sebesar Rp 15.498.016 juta (Rp 15.498,016 miliar; rasio NPL bruto 1,78% dan NPL neto 0,59%), sedangkan cadangan kerugian penurunan nilai (CKPN) atas kredit yang diberikan entitas induk sebesar Rp 32.382.006 juta (Rp 32.382,006 miliar).","701,704","199,262,263",False,5,0.5000,0.9081,0.5000,0.0000,2.626,9166,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa18,bbca,2025,faktual,"Berapa pendapatan bunga dan syariah bersih, beban operasional, dan laba sebelum pajak konsolidasian BCA tahun 2025?","- **Pendapatan bunga dan syariah bersih (2025)**: 85 548 157 juta IDR (hal. 557)  
+- **Beban operasional (2025)**: (36 734 403) juta IDR (hal. 463)  
+- **Laba sebelum pajak konsolidasian (2025)**: 71 260 876 juta IDR (hal. 463)","Berdasarkan Ikhtisar Data Keuangan BCA tahun 2025, pendapatan bunga dan syariah bersih konsolidasian mencapai Rp 85.548 miliar, beban operasional sebesar Rp 36.734 miliar, dan laba sebelum pajak penghasilan sebesar Rp 71.261 miliar (dengan laba bersih konsolidasian sebesar Rp 57.563 miliar).",15,"212,213,463,557,602",False,5,1.0000,0.8452,1.0000,1.0000,7.171,11454,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa19,bbca,2025,faktual,"Berapa modal inti (Tier 1), total modal, dan total ATMR bank (entitas induk) BCA tahun 2025 menurut Catatan KPMM?","Menurut Catatan KPMM (hal. 594), untuk tahun 2025 pada entitas induk BCA:
+
+- **Modal Inti (Tier 1)**: 258.057.396 juta IDR  
+- **Total Modal**: 268.244.808 juta IDR  
+- **Total Aset Tertimbang Menurut Risiko (ATMR)**: 901.270.630 juta IDR","Berdasarkan Catatan 49f Rasio KPMM kolom Bank tahun 2025, modal inti (Tier 1) bank BCA sebesar Rp 258.057.396 juta, modal pelengkap (Tier 2) sebesar Rp 10.187.412 juta, total modal bank sebesar Rp 268.244.808 juta, dan total ATMR bank sebesar Rp 901.270.630 juta, dengan rasio KPMM (CAR) bank sebesar 29,76%.",594,"98,116,578,594",True,5,1.0000,0.9040,1.0000,1.0000,2.113,3972,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa20,bmri,2023,faktual,"Berapa total simpanan nasabah (DPK), kredit yang diberikan bruto, dan CKPN kredit entitas induk Bank Mandiri tahun 2023?","**Total simpanan nasabah (DPK) entitas induk Bank Mandiri 2023**  
+- 1.242.145.598 juta IDR (hal. 1503)
+
+**Kredit yang diberikan bruto (entitas induk) 2023**  
+- Tidak tercantum dalam potongan laporan yang diberikan.
+
+**CKPN (Cadangan Kerugian Penurunan Nilai) kredit (entitas induk) 2023**  
+- Tidak tercantum dalam potongan laporan yang diberikan.","Pada Laporan Posisi Keuangan Entitas Induk Bank Mandiri per 31 Desember 2023, total simpanan nasabah (DPK) bank tercatat sebesar Rp 1.242.145.598 juta (Rp 1.242.145,598 miliar), kredit yang diberikan bruto sebesar Rp 1.085.787.427 juta (Rp 1.085.787,427 miliar), dan cadangan kerugian penurunan nilai (CKPN) kredit sebesar Rp 42.323.522 juta sehingga kredit neto sebesar Rp 1.043.463.905 juta.","1502,1503","1070,1073,1420,1501,1503",True,5,1.0000,0.0000,0.0000,0.0000,3.799,5632,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa21,bmri,2025,faktual,Berapa pendapatan bunga dan syariah neto serta laba tahun berjalan konsolidasian Bank Mandiri tahun 2025?,"**Pendapatan Bunga dan Syariah – Neto (2025)**  
+- **Rp 106.210.035 juta** (= Rp 106,21 triliun) (hal. 959‑960; hal. 347)
+
+**Laba Tahun Berjalan Konsolidasian (2025)**  
+- **Rp 61.346.133 juta** (= Rp 61,35 triliun) (hal. 347)","Pada tahun 2025, pendapatan bunga dan syariah neto konsolidasian Bank Mandiri mencapai Rp 106.210.035 juta (Rp 106.210,035 miliar), laba sebelum pajak sebesar Rp 76.417.563 juta, dan laba tahun berjalan konsolidasian sebesar Rp 61.346.133 juta (Rp 61.346,133 miliar), dengan laba yang dapat diatribusikan kepada pemilik entitas induk sebesar Rp 56.293.950 juta.",38,"317,347,349,959,960",False,5,1.0000,0.8529,0.2000,1.0000,1.878,3763,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa22,bbca,2023,multi_hop,Berapa rasio LDR BCA tahun 2023 dan bagaimana perhitungannya dari kredit bruto serta DPK entitas induk?,"**Rasio LDR BCA tahun 2023:** **70,2 %**  (hal. 138; hal. 273; hal. 276; hal. 19)
+
+**Cara perhitungannya (rumus standar):**  
+
+\[
+\text{LDR} = \frac{\text{Kredit Bruto}}{\text{DPK (Dana Pihak Ketiga)}} \times 100\%
+\]
+
+- **DPK entitas induk (2023)** tercatat sebesar **1 101 673 miliar IDR** (hal. 273).  
+- **Kredit Bruto** tidak disajikan dalam potongan laporan yang diberikan, sehingga nilai numerik perhitungan tidak dapat diturunkan dari data yang ada.
+
+Dengan demikian, rasio LDR yang dilaporkan adalah 70,2 %, yang merupakan hasil pembagian kredit bruto dengan DPK (yang tidak terungkap secara eksplisit) dan kemudian dikalikan 100 %.","Rasio LDR resmi BCA (induk saja) tahun 2023 sebesar 70,2%. Pada Laporan Posisi Keuangan Entitas Induk, kredit yang diberikan bruto bank sebesar Rp 787.499.389 juta (kredit neto pihak berelasi Rp 8.803.131 juta ditambah pihak ketiga Rp 745.527.767 juta = Rp 754.330.898 juta, ditambah CKPN kredit Rp 33.168.491 juta), sedangkan simpanan dari nasabah (DPK) bank sebesar Rp 1.081.852.159 juta (pihak berelasi Rp 2.700.327 juta + pihak ketiga Rp 1.079.151.832 juta), menghasilkan rasio hitung 72,79%.","19,738,739","19,138,266,273,276",True,5,0.5714,0.8508,0.0000,0.5000,4.302,4539,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa23,bbca,2025,multi_hop,Berapa ROA BCA tahun 2025 dan bagaimana perhitungannya sesuai catatan kaki 9 tabel Rasio Keuangan?,"**ROA BCA tahun 2025 = 3,9 %** (hal. 213)【bbca_2025_0175】  
+
+**Cara perhitungannya (catatan kaki 9 tabel Rasio Keuangan):**  
+ROA dihitung dengan membagi **laba (rugi) setelah pajak** dengan **rata‑rata total aset** selama tahun bersangkutan, kemudian hasilnya dikalikan 100 % → `ROA = (Laba bersih setelah pajak ÷ Rata‑rata total aset) × 100 %`【bbca_2025_0175】.  
+
+Catatan: nilai numerik laba bersih dan total aset tidak disajikan dalam potongan dokumen, sehingga hanya dapat menyebutkan nilai ROA yang dilaporkan (3,9 %) serta rumus perhitungannya sebagaimana tercantum dalam catatan kaki.","ROA resmi BCA (induk saja) tahun 2025 sebesar 3,9%. Sesuai catatan kaki 9 tabel Rasio Keuangan, BCA menghitung ROA dari laba setelah pajak dibagi rata-rata total aset. Menggunakan laba bersih konsolidasian 2025 sebesar Rp 57.563 miliar dan rata-rata total aset 2024-2025 sebesar Rp 1.518.065 miliar ((Rp 1.449.301 miliar + Rp 1.586.829 miliar) / 2), diperoleh hasil hitungan sebesar 3,79%.","15,16","22,200,201,213,216",False,5,0.7143,0.8807,0.0000,0.6667,1.578,3287,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa24,bmri,2025,multi_hop,Berapa rasio ROA dan ROE (Bank Only) Bank Mandiri tahun 2025 beserta komponen pembilang dan penyebutnya dari Laporan Keuangan Entitas Induk dan Catatan KPMM?,"**Rasio ROA (Return on Assets) Bank Mandiri 2025**  
+- Nilai ROA = 3,19 % (hal. 353‑354)  
+
+**Rasio ROE (Return on Equity) Bank Mandiri 2025**  
+- Nilai ROE = 23,15 % (hal. 353‑354)  
+
+**Komponen pembilang dan penyebut**  
+- ROA biasanya dihitung sebagai **Laba Bersih ÷ Total Aset**.  
+- ROE biasanya dihitung sebagai **Laba Bersih ÷ Ekuitas Pemegang Saham**.  
+
+Namun, dalam potongan laporan yang disediakan tidak tercantum angka Laba Bersih, Total Aset, maupun Ekuitas yang diperlukan untuk menuliskan nilai pembilang dan penyebut secara spesifik. Oleh karena itu, komponen numerik tersebut **tidak tercantum pada dokumen yang diberikan**.","Rasio Keuangan (Bank Only) Bank Mandiri tahun 2025 mencatat ROA sebesar 3,19% dan ROE sebesar 23,15%. Sesuai SEOJK, ROA dihitung dari laba sebelum pajak entitas induk (Rp 63.464.981 juta) dibagi rata-rata total aset entitas induk 2024-2025 sebesar Rp 2.052.709.154 juta ((Rp 1.877.321.726 juta + Rp 2.228.096.582 juta) / 2), menghasilkan 3,09%. ROE dihitung dari laba tahun berjalan entitas induk (Rp 51.539.726 juta) dibagi rata-rata modal inti Tier 1 bank 2024-2025 sebesar Rp 234.007.353 juta ((Rp 229.932.670 juta + Rp 238.082.036 juta) / 2), menghasilkan 22,02%.","40,1432,1456,1460","39,258,259,353,354,1432,1433",True,5,0.6667,0.8727,0.0000,0.3333,2.515,4711,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa25,bmri,2025,multi_hop,"Berapa rasio NPL gross dan NIM (Bank Only) Bank Mandiri tahun 2025 beserta komponen nominal kredit bermasalah, kredit bruto, dan pendapatan bunga neto entitas induknya?","**Bank Mandiri (Bank Only) – Tahun 2025**
+
+| Item | Nilai | Sumber |
+|------|-------|--------|
+| **NPL Gross** | **0,96 %** | (hal. 258‑259) |
+| **NIM** | **4,59 %** | (hal. 258‑259) & (hal. 353‑354) |
+| **Kredit Bruto** (total kredit, tidak termasuk kredit ke bank lain) | **Rp 6.243.669 juta** | (hal. 1442) |
+| **Kredit Bermasalah (nominal)** | **Rp 59.939 juta** ≈ 0,96 % × Rp 6.243.669 juta | perhitungan: `0.0096 * 6,243,669 = 59,939.2224` (dibulatkan) |
+| **Pendapatan Bunga Neto Entitas Induk** | **Tidak tercantum dalam potongan laporan yang diberikan** | — |
+
+**Catatan perhitungan**  
+Nominal kredit bermasalah dihitung dengan mengalikan rasio NPL Gross (0,96 %) dengan nilai kredit bruto (Rp 6.243.669 juta).  
+
+Jika diperlukan nilai pendapatan bunga neto, dokumen yang disediakan tidak memuat angka tersebut.","Rasio Keuangan (Bank Only) Bank Mandiri tahun 2025 mencatat NPL gross sebesar 0,96% dan NIM sebesar 4,59%. Pada tabel Kolektibilitas Piutang Bank dan Neraca Entitas Induk, nominal NPL gross bank sebesar Rp 14.367.697 juta dibagi kredit yang diberikan bruto bank Rp 1.497.108.664 juta menghasilkan rasio hitung 0,96%. Sementara itu, NIM dibentuk dari pendapatan bunga neto entitas induk sebesar Rp 78.300.753 juta dibagi rata-rata aset produktif bank (dengan rata-rata aset produktif inti 2024-2025 menghasilkan 4,57%).","39,40,354,1456,1460","258,259,353,354,1441,1442,1446",True,5,0.5714,0.8713,0.0000,0.3333,5.061,8007,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa26,bbca,"2023,2024,2025",komparatif,"Bagaimana perkembangan total aset, total kredit, dan DPK konsolidasian BCA pada periode 2023-2025?","**Perkembangan Total Aset, Total Kredit, dan DPK Konsolidasian BCA (2023‑2025)**  
+
+| Tahun | Total Aset | Total Kredit | DPK Konsolidasian |
+|-------|------------|--------------|-------------------|
+| 2023 | – (tidak tercantum dalam potongan laporan) | – (tidak tercantum dalam potongan laporan) | **Rp 1.101,7 triliun** (Total Dana Pihak Ketiga) (hal. 266) |
+| 2024 | **Rp 1.449,3 triliun** (tumbuh 2,9 % dari 2023) (hal. 259) | **Rp 921,9 triliun** (tumbuh 13,8 % dari 2023) (hal. 259) | **Rp 1.133,6 triliun** (tumbuh 2,9 % secara tahunan) (hal. 259) |
+| 2025 | **Rp 1.586,8 triliun** (tumbuh 9,5 % dari 2024) (hal. 202) | **Rp 992,9 triliun** (tumbuh 7,7 % dari 2024) (hal. 202) | **Rp 1.249,0 triliun** (tumbuh 10,2 % secara tahunan) (hal. 201) |
+
+**Ringkasan perkembangan**
+
+- **DPK (Dana Pihak Ketiga)** meningkat secara konsisten:  
+  - 2023 → 2024: + 2,9 % (dari 1.101,7 triliun ke 1.133,6 triliun).  
+  - 2024 → 2025: + 10,2 % (menjadi 1.249,0 triliun).  
+
+- **Total Aset** tersedia untuk 2024 dan 2025:  
+  - 2024 → 2025: + 9,5 % (dari 1.449,3 triliun ke 1.586,8 triliun).  
+
+- **Total Kredit** (portofolio kredit) tersedia untuk 2024 dan 2025:  
+  - 2024 → 2025: + 7,7 % (dari 921,9 triliun ke 992,9 triliun).  
+
+*Catatan:* Data total aset dan total kredit untuk tahun 2023 tidak terdapat dalam potongan dokumen yang diberikan, sehingga tidak dapat disajikan. Semua angka di atas diambil persis sebagaimana tercantum dalam laporan tahunan BCA dengan satuan triliun Rupiah.","Neraca konsolidasian BCA tumbuh konsisten selama 2023-2025: total aset meningkat dari Rp 1.408.107 miliar (2023) menjadi Rp 1.449.301 miliar (2024, +2,9%) dan Rp 1.586.829 miliar (2025, +9,5%); total kredit naik dari Rp 810.392 miliar (2023) menjadi Rp 921.878 miliar (2024, +13,8%) dan Rp 992.901 miliar (2025, +7,7%); serta DPK tumbuh dari Rp 1.101.673 miliar (2023) menjadi Rp 1.133.612 miliar (2024, +2,9%) dan Rp 1.249.044 miliar (2025, +10,2%).","15,18,20","200,201,202,258,259,264,266,267,279",False,9,0.8333,0.8911,0.0000,1.0000,3.501,8391,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa27,bbca,"2023,2024,2025",komparatif,"Bagaimana tren rasio CAR, ROA, ROE, dan NIM BCA sepanjang periode 2023-2025?","**Tren Rasio Keuangan BCA (2023‑2025)**  
+
+| Rasio | 2023 | 2024 | 2025 | Tren |
+|-------|------|------|------|------|
+| **CAR** | 29,4 % (hal. 19) | 29,4 % (hal. 21) | 29,8 % (hal. 213) | Stabil pada 29,4 % antara 2023‑2024, kemudian naik sedikit menjadi 29,8 % pada 2025. |
+| **ROA** | 3,6 % (hal. 19) | 3,9 % (hal. 21) | 3,9 % (hal. 213) | Meningkat dari 3,6 % ke 3,9 % pada 2024, kemudian tetap pada 3,9 % di 2025. |
+| **ROE** | 23,5 % (hal. 19) | 24,6 % (hal. 21) | 23,3 % (hal. 213) | Naik dari 23,5 % ke 24,6 % pada 2024, lalu turun menjadi 23,3 % pada 2025. |
+| **NIM** | 5,5 % (hal. 19) | 5,8 % (hal. 21) | 5,7 % (hal. 213) | Meningkat menjadi 5,8 % pada 2024, kemudian sedikit menurun menjadi 5,7 % pada 2025. |
+
+**Ringkasan tren**
+
+- **CAR** tetap kuat dan sedikit meningkat pada 2025.  
+- **ROA** menunjukkan perbaikan pada 2024 dan mempertahankan level yang lebih tinggi dibandingkan 2023.  
+- **ROE** mengalami kenaikan pada 2024 namun kembali turun pada 2025, meskipun masih di atas level 2023.  
+- **NIM** naik pada 2024 dan sedikit melambat pada 2025, tetap berada di atas nilai 2023.  
+
+Semua angka di atas diambil langsung dari laporan tahunan BCA yang tercantum pada halaman‑halaman yang disebutkan.","Berdasarkan tabel Rasio Keuangan (induk saja) BCA periode 2023-2025, permodalan CAR tetap sangat kuat di 29,4% (2023; detail Catatan 29,44%), 29,4% (2024; 29,36%), dan naik ke 29,8% (2025; 29,76%). ROA meningkat dari 3,6% (2023) menjadi 3,9% (2024) dan bertahan di 3,9% (2025). Sementara itu, ROE naik dari 23,5% (2023) ke 24,6% (2024) lalu melandai ke 23,3% (2025), sejalan dengan NIM yang naik dari 5,5% (2023) ke 5,8% (2024) lalu sedikit turun ke 5,7% (2025).","16,19,21","16,19,21,22,26,28,213,272,276",True,9,0.9444,0.8202,0.1111,0.6667,2.286,6556,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa28,bmri,"2023,2024,2025",komparatif,"Bagaimana tren pendapatan bunga dan syariah neto, laba sebelum pajak, dan laba tahun berjalan konsolidasian Bank Mandiri pada periode 2023-2025?","**Tren Pendapatan Bunga & Syariah Neto (konso­lidasi)**  
+- 2023 : 95 886 574 juta IDR ≈ 95,89 triliun IDR (hal. 1078, 1331)  
+- 2024 : 101 756 920 juta IDR ≈ 101,76 triliun IDR (hal. 33, 422) – naik ≈ 6,1 % YoY  
+- 2025 : 106 210 035 juta IDR ≈ 106,21 triliun IDR (hal. 959‑960) – naik ≈ 4,4 % YoY  
+
+**Laba Sebelum Pajak dan Kepentingan Non‑Pengendali (konso­lidasi)**  
+- 2023 : 74 684 881 juta IDR ≈ 74,68 triliun IDR (hal. 1331, 33)  
+- 2024 : 76 403 486 juta IDR ≈ 76,40 triliun IDR (hal. 33)  
+- 2025 : Tidak tercantum dalam potongan laporan yang diberikan.  
+
+**Laba Tahun Berjalan (konsolidasi)**  
+- 2023 : 60 051 870 juta IDR ≈ 60,05 triliun IDR (hal. 33)  
+- 2024 : 61 165 121 juta IDR ≈ 61,16 triliun IDR (hal. 33)  
+- 2025 : 61,35 triliun IDR (≈ 61 350 000 juta IDR) (hal. 347)  
+
+**Ringkasan tren**  
+Pendapatan bunga & syariah neto terus meningkat selama 2023‑2025, dengan pertumbuhan 6,1 % pada 2024 dan 4,4 % pada 2025. Laba sebelum pajak naik dari 2023 ke 2024, namun data untuk 2025 tidak tersedia dalam dokumen yang disediakan. Laba tahun berjalan menunjukkan kenaikan berkelanjutan: 60,05 triliun (2023) → 61,16 triliun (2024) → 61,35 triliun (2025).","Sepanjang 2023-2025, kinerja laba rugi konsolidasian Bank Mandiri terus meningkat meski laju pertumbuhan melandai: pendapatan bunga dan syariah neto naik dari Rp 95.886.574 juta (2023) menjadi Rp 101.756.920 juta (2024, +6,12%) dan Rp 106.210.035 juta (2025, +4,38%); laba sebelum pajak meningkat dari Rp 74.684.881 juta (2023) menjadi Rp 76.403.486 juta (2024, +2,30%) dan Rp 76.417.563 juta (2025, +0,02%); serta laba tahun berjalan naik dari Rp 60.051.870 juta (2023) menjadi Rp 61.165.121 juta (2024, +1,85%) dan Rp 61.346.133 juta (2025, +0,30%).","33,35,38","33,317,347,420,422,959,960,1078,1331,1423",True,9,1.0000,0.8410,0.2000,0.0000,4.559,8003,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa29,bbca,2024,kontekstual,Apa faktor utama yang memengaruhi perubahan beban operasional dan beban penyisihan kerugian penurunan nilai aset BCA pada tahun 2024?,"**Perubahan Beban Operasional (2024 vs. 2023)**  
+
+- **Beban Umum dan Administrasi** turun 2,5 % (− 431 miliar rupiah) karena efisiensi biaya, meskipun **biaya IT dan cybersecurity** naik 12,8 % seiring dengan program digitalisasi.  
+- **Beban Karyawan** naik 7,7 % (+ 1.246 miliar rupiah) yang mencerminkan kenaikan gaji/insentif serta penambahan tenaga kerja untuk mendukung pertumbuhan volume transaksi.  
+- **Beban Lainnya** sedikit turun 1,1 % (− 41 miliar rupiah).  
+- Secara keseluruhan, beban operasional naik 2,1 % (+ 774 miliar rupiah) karena kenaikan beban karyawan dan biaya TI yang lebih tinggi, meskipun beban umum‑administrasi berhasil ditekan melalui program efisiensi.  (hal. 267)
+
+**Perubahan Beban Penyisihan Kerugian Penurunan Nilai Aset (2024 vs. 2023)**  
+
+- Beban penyisihan kerugian penurunan nilai aset meningkat dari 766.426 juta rupiah (2023) menjadi 1.273.883 juta rupiah (2024), naik ≈ 66 % (+ 507.457 juta rupiah).  
+- Dokumen hanya melaporkan besarnya peningkatan tanpa menjelaskan penyebab spesifik; sehingga faktor utama yang memengaruhi kenaikan ini tidak diuraikan dalam potongan laporan yang tersedia.  (hal. 706)
+
+**Ringkasan**  
+- **Beban operasional** dipengaruhi utama oleh kenaikan beban karyawan dan biaya TI/cybersecurity, serta penurunan beban umum‑administrasi melalui efisiensi.  
+- **Beban penyisihan kerugian penurunan nilai aset** mengalami kenaikan signifikan, namun alasan atau faktor penyebabnya tidak tercantum dalam potongan laporan yang diberikan.","Pada tahun 2024, total beban operasional BCA naik terkendali 2,1% menjadi Rp 38.054 miliar, didorong kenaikan beban karyawan sebesar 7,7% (Rp 17.444 miliar), sementara beban umum dan administrasi turun 2,5% (Rp 16.874 miliar) meskipun biaya IT dan cybersecurity meningkat 12,8% sejalan digitalisasi dan investasi data center keempat, sehingga Cost to Income Ratio membaik 266 bps menjadi 31,5%. Di sisi lain, beban penyisihan kerugian penurunan nilai aset naik 92,6% menjadi Rp 2,0 triliun (Rp 2.034 miliar) demi menjaga pencadangan memadai menghadapi ketidakpastian kondisi ekonomi dan bisnis debitur ke depan, dengan rasio Cost of Credit membaik 3 bps menjadi 0,28%.",267,"28,267,269,699,706",True,5,0.8000,0.8353,0.0000,0.5000,2.173,4114,gemini-3.5-flash-lite,models/gemini-embedding-001
+qa30,bbca,2025,kontekstual,Mengapa NIM BCA sedikit menurun pada tahun 2025 namun pendapatan bunga bersih tetap tumbuh?,"NIM BCA memang turun sedikit menjadi **5,7 %** dari **5,8 %** tahun sebelumnya (hal. 213) — penurunan ini disebabkan oleh **penurunan imbal hasil total aset produktif** sebesar 8 basis poin, yang dipengaruhi oleh penurunan suku bunga acuan BI (hal. 210).  
+
+Namun **pendapatan bunga bersih tetap tumbuh** sebesar **4,0 %** menjadi Rp 85,5 triliun (hal. 210). Pertumbuhan ini didorong oleh:
+
+* **Peningkatan volume kredit** yang solid, naik **6,9 %** secara nominal (dari Rp 63.093 miliar ke Rp 67.446 miliar) (hal. 210).  
+* **Pertumbuhan CASA (giro dan tabungan)** yang kuat: giro naik **31,9 %** dan tabungan naik **26,1 %** (hal. 210).  
+* Kenaikan pendapatan bunga dan syariah sebesar **4,3 %** (hal. 210), meskipun imbal hasil per aset menurun, volume aset produktif yang lebih besar (terutama kredit) menutupi penurunan margin.
+
+Jadi, **NIM menurun karena penurunan imbal hasil per aset**, sementara **pendapatan bunga bersih tetap naik karena peningkatan volume kredit dan dana CASA yang menambah basis pendapatan bunga**.","Pada tahun 2025, NIM BCA turun tipis dari 5,8% menjadi 5,7% dan tingkat imbal hasil total aset produktif turun 8 bps ke 6,6% karena penurunan imbal hasil kredit dan penempatan pada Bank Indonesia sejalan tren penurunan suku bunga acuan BI, sementara beban bunga dan syariah naik 6,6% (Rp 13.365 miliar) mengikuti pertumbuhan volume CASA 13,1% (biaya dana keseluruhan stabil di 1,1%). Meskipun demikian, pendapatan bunga dan syariah bersih tetap tumbuh 4,0% menjadi Rp 85.548 miliar (Rp 85,5 triliun) karena penurunan imbal hasil diimbangi ekspansi volume aset produktif (kredit tumbuh 7,7% menjadi Rp 992,9 triliun dan efek-efek) serta pendanaan murah CASA yang mencapai 83,7% dari total DPK.","201,210","16,200,201,210,213",True,5,0.8462,0.8478,1.0000,1.0000,3.28,4949,gemini-3.5-flash-lite,models/gemini-embedding-001

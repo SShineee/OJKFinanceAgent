@@ -1,0 +1,419 @@
+{
+  "timestamp": "2026-12-01T01:18:21",
+  "dataset_sha256": "fe67bb424f5ca0fa00147304e22c9be6b56fd3fc2e9fcaade5a4b71cfc334723",
+  "system_model": "openai/gpt-oss-120b",
+  "system_embed_model": "BAAI/bge-m3",
+  "judge_models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "judge_embed_models": [
+    "models/gemini-embedding-001"
+  ],
+  "target_threshold": 0.8,
+  "n_questions": 30,
+  "ref_page_hit_count": 20,
+  "ref_page_hit_rate": 0.6667,
+  "overall": {
+    "n": 30,
+    "faithfulness": {
+      "n_valid": 30,
+      "n_nan": 0,
+      "mean": 0.8453,
+      "std": 0.2036,
+      "min": 0.25,
+      "max": 1.0,
+      "pct_ge_target": 70.0,
+      "passed_target": true
+    },
+    "answer_relevancy": {
+      "n_valid": 30,
+      "n_nan": 0,
+      "mean": 0.838,
+      "std": 0.1619,
+      "min": 0.0,
+      "max": 0.9081,
+      "pct_ge_target": 90.0,
+      "passed_target": true
+    },
+    "context_precision": {
+      "n_valid": 30,
+      "n_nan": 0,
+      "mean": 0.325,
+      "std": 0.4014,
+      "min": 0.0,
+      "max": 1.0,
+      "pct_ge_target": 23.3,
+      "passed_target": false
+    },
+    "context_recall": {
+      "n_valid": 30,
+      "n_nan": 0,
+      "mean": 0.6833,
+      "std": 0.3671,
+      "min": 0.0,
+      "max": 1.0,
+      "pct_ge_target": 50.0,
+      "passed_target": false
+    }
+  },
+  "by_type": {
+    "faktual": {
+      "n": 12,
+      "faithfulness": {
+        "n_valid": 12,
+        "n_nan": 0,
+        "mean": 0.9167,
+        "std": 0.1946,
+        "min": 0.5,
+        "max": 1.0,
+        "pct_ge_target": 83.3,
+        "passed_target": true
+      },
+      "answer_relevancy": {
+        "n_valid": 12,
+        "n_nan": 0,
+        "mean": 0.7907,
+        "std": 0.2532,
+        "min": 0.0,
+        "max": 0.9081,
+        "pct_ge_target": 75.0,
+        "passed_target": false
+      },
+      "context_precision": {
+        "n_valid": 12,
+        "n_nan": 0,
+        "mean": 0.5056,
+        "std": 0.4497,
+        "min": 0.0,
+        "max": 1.0,
+        "pct_ge_target": 41.7,
+        "passed_target": false
+      },
+      "context_recall": {
+        "n_valid": 12,
+        "n_nan": 0,
+        "mean": 0.7083,
+        "std": 0.4502,
+        "min": 0.0,
+        "max": 1.0,
+        "pct_ge_target": 66.7,
+        "passed_target": false
+      }
+    },
+    "komparatif": {
+      "n": 6,
+      "faithfulness": {
+        "n_valid": 6,
+        "n_nan": 0,
+        "mean": 0.8623,
+        "std": 0.1414,
+        "min": 0.6818,
+        "max": 1.0,
+        "pct_ge_target": 66.7,
+        "passed_target": true
+      },
+      "answer_relevancy": {
+        "n_valid": 6,
+        "n_nan": 0,
+        "mean": 0.8599,
+        "std": 0.0293,
+        "min": 0.8202,
+        "max": 0.8911,
+        "pct_ge_target": 100.0,
+        "passed_target": true
+      },
+      "context_precision": {
+        "n_valid": 6,
+        "n_nan": 0,
+        "mean": 0.0942,
+        "std": 0.0799,
+        "min": 0.0,
+        "max": 0.2,
+        "pct_ge_target": 0.0,
+        "passed_target": false
+      },
+      "context_recall": {
+        "n_valid": 6,
+        "n_nan": 0,
+        "mean": 0.6945,
+        "std": 0.4002,
+        "min": 0.0,
+        "max": 1.0,
+        "pct_ge_target": 50.0,
+        "passed_target": false
+      }
+    },
+    "kontekstual": {
+      "n": 4,
+      "faithfulness": {
+        "n_valid": 4,
+        "n_nan": 0,
+        "mean": 0.8865,
+        "std": 0.086,
+        "min": 0.8,
+        "max": 1.0,
+        "pct_ge_target": 100.0,
+        "passed_target": true
+      },
+      "answer_relevancy": {
+        "n_valid": 4,
+        "n_nan": 0,
+        "mean": 0.8702,
+        "std": 0.0335,
+        "min": 0.8353,
+        "max": 0.8999,
+        "pct_ge_target": 100.0,
+        "passed_target": true
+      },
+      "context_precision": {
+        "n_valid": 4,
+        "n_nan": 0,
+        "mean": 0.4792,
+        "std": 0.4104,
+        "min": 0.0,
+        "max": 1.0,
+        "pct_ge_target": 25.0,
+        "passed_target": false
+      },
+      "context_recall": {
+        "n_valid": 4,
+        "n_nan": 0,
+        "mean": 0.875,
+        "std": 0.25,
+        "min": 0.5,
+        "max": 1.0,
+        "pct_ge_target": 75.0,
+        "passed_target": true
+      }
+    },
+    "multi_hop": {
+      "n": 8,
+      "faithfulness": {
+        "n_valid": 8,
+        "n_nan": 0,
+        "mean": 0.7049,
+        "std": 0.2496,
+        "min": 0.25,
+        "max": 1.0,
+        "pct_ge_target": 37.5,
+        "passed_target": false
+      },
+      "answer_relevancy": {
+        "n_valid": 8,
+        "n_nan": 0,
+        "mean": 0.8766,
+        "std": 0.0133,
+        "min": 0.8508,
+        "max": 0.892,
+        "pct_ge_target": 100.0,
+        "passed_target": true
+      },
+      "context_precision": {
+        "n_valid": 8,
+        "n_nan": 0,
+        "mean": 0.15,
+        "std": 0.3505,
+        "min": 0.0,
+        "max": 1.0,
+        "pct_ge_target": 12.5,
+        "passed_target": false
+      },
+      "context_recall": {
+        "n_valid": 8,
+        "n_nan": 0,
+        "mean": 0.5417,
+        "std": 0.2315,
+        "min": 0.3333,
+        "max": 1.0,
+        "pct_ge_target": 12.5,
+        "passed_target": false
+      }
+    }
+  },
+  "by_ticker": {
+    "bbca": {
+      "n": 20,
+      "faithfulness": {
+        "n_valid": 20,
+        "n_nan": 0,
+        "mean": 0.8541,
+        "std": 0.2099,
+        "min": 0.25,
+        "max": 1.0,
+        "pct_ge_target": 75.0,
+        "passed_target": true
+      },
+      "answer_relevancy": {
+        "n_valid": 20,
+        "n_nan": 0,
+        "mean": 0.8715,
+        "std": 0.0322,
+        "min": 0.7929,
+        "max": 0.9081,
+        "pct_ge_target": 95.0,
+        "passed_target": true
+      },
+      "context_precision": {
+        "n_valid": 20,
+        "n_nan": 0,
+        "mean": 0.416,
+        "std": 0.4509,
+        "min": 0.0,
+        "max": 1.0,
+        "pct_ge_target": 35.0,
+        "passed_target": false
+      },
+      "context_recall": {
+        "n_valid": 20,
+        "n_nan": 0,
+        "mean": 0.7583,
+        "std": 0.3034,
+        "min": 0.0,
+        "max": 1.0,
+        "pct_ge_target": 55.0,
+        "passed_target": false
+      }
+    },
+    "bmri": {
+      "n": 10,
+      "faithfulness": {
+        "n_valid": 10,
+        "n_nan": 0,
+        "mean": 0.8276,
+        "std": 0.2002,
+        "min": 0.5,
+        "max": 1.0,
+        "pct_ge_target": 60.0,
+        "passed_target": true
+      },
+      "answer_relevancy": {
+        "n_valid": 10,
+        "n_nan": 0,
+        "mean": 0.7712,
+        "std": 0.2735,
+        "min": 0.0,
+        "max": 0.8999,
+        "pct_ge_target": 80.0,
+        "passed_target": false
+      },
+      "context_precision": {
+        "n_valid": 10,
+        "n_nan": 0,
+        "mean": 0.1428,
+        "std": 0.1862,
+        "min": 0.0,
+        "max": 0.5,
+        "pct_ge_target": 0.0,
+        "passed_target": false
+      },
+      "context_recall": {
+        "n_valid": 10,
+        "n_nan": 0,
+        "mean": 0.5333,
+        "std": 0.45,
+        "min": 0.0,
+        "max": 1.0,
+        "pct_ge_target": 40.0,
+        "passed_target": false
+      }
+    }
+  },
+  "lowest_scoring": [
+    {
+      "id": "qa20",
+      "ticker": "bmri",
+      "type": "faktual",
+      "question": "Berapa total simpanan nasabah (DPK), kredit yang diberikan bruto, dan CKPN kredit entitas induk Bank Mandiri tahun 2023?",
+      "ref_page_hit": "True",
+      "avg_4metrics": 0.25,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0
+    },
+    {
+      "id": "qa05",
+      "ticker": "bmri",
+      "type": "faktual",
+      "question": "Berapa total aset dan total kredit konsolidasian Bank Mandiri tahun 2025?",
+      "ref_page_hit": "False",
+      "avg_4metrics": 0.3373,
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.8491,
+      "context_precision": 0.0,
+      "context_recall": 0.0
+    },
+    {
+      "id": "qa09",
+      "ticker": "bbca",
+      "type": "multi_hop",
+      "question": "Berapa ROE BCA tahun 2024 dan mengapa perhitungannya menggunakan rata-rata Modal Tier 1, bukan total ekuitas konsolidasian?",
+      "ref_page_hit": "True",
+      "avg_4metrics": 0.3635,
+      "faithfulness": 0.25,
+      "answer_relevancy": 0.8706,
+      "context_precision": 0.0,
+      "context_recall": 0.3333
+    },
+    {
+      "id": "qa25",
+      "ticker": "bmri",
+      "type": "multi_hop",
+      "question": "Berapa rasio NPL gross dan NIM (Bank Only) Bank Mandiri tahun 2025 beserta komponen nominal kredit bermasalah, kredit bruto, dan pendapatan bunga neto entitas induknya?",
+      "ref_page_hit": "True",
+      "avg_4metrics": 0.444,
+      "faithfulness": 0.5714,
+      "answer_relevancy": 0.8713,
+      "context_precision": 0.0,
+      "context_recall": 0.3333
+    },
+    {
+      "id": "qa24",
+      "ticker": "bmri",
+      "type": "multi_hop",
+      "question": "Berapa rasio ROA dan ROE (Bank Only) Bank Mandiri tahun 2025 beserta komponen pembilang dan penyebutnya dari Laporan Keuangan Entitas Induk dan Catatan KPMM?",
+      "ref_page_hit": "True",
+      "avg_4metrics": 0.4682,
+      "faithfulness": 0.6667,
+      "answer_relevancy": 0.8727,
+      "context_precision": 0.0,
+      "context_recall": 0.3333
+    },
+    {
+      "id": "qa17",
+      "ticker": "bbca",
+      "type": "faktual",
+      "question": "Berapa nominal kredit bermasalah (NPL) dan CKPN kredit entitas induk BCA tahun 2024?",
+      "ref_page_hit": "False",
+      "avg_4metrics": 0.477,
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.9081,
+      "context_precision": 0.5,
+      "context_recall": 0.0
+    },
+    {
+      "id": "qa22",
+      "ticker": "bbca",
+      "type": "multi_hop",
+      "question": "Berapa rasio LDR BCA tahun 2023 dan bagaimana perhitungannya dari kredit bruto serta DPK entitas induk?",
+      "ref_page_hit": "True",
+      "avg_4metrics": 0.4806,
+      "faithfulness": 0.5714,
+      "answer_relevancy": 0.8508,
+      "context_precision": 0.0,
+      "context_recall": 0.5
+    },
+    {
+      "id": "qa28",
+      "ticker": "bmri",
+      "type": "komparatif",
+      "question": "Bagaimana tren pendapatan bunga dan syariah neto, laba sebelum pajak, dan laba tahun berjalan konsolidasian Bank Mandiri pada periode 2023-2025?",
+      "ref_page_hit": "True",
+      "avg_4metrics": 0.5102,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.841,
+      "context_precision": 0.2,
+      "context_recall": 0.0
+    }
+  ]
+}

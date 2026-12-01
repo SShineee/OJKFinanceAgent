@@ -65,11 +65,12 @@ flowchart LR
 | **Minggu 14** | **Agent 4 — Reporting Agent** (Markdown 5 bagian + audit URL + ringkasan Telegram) | **Selesai** | [docs/PANDUAN_MINGGU14.md](docs/PANDUAN_MINGGU14.md) |
 | **Minggu 15** | **Orkestrasi LangGraph** (`StateGraph` paralel, conditional retry, timing, diagram Bab 4, E2E) | **Selesai** | [docs/PANDUAN_MINGGU15.md](docs/PANDUAN_MINGGU15.md) |
 | **Minggu 16** | **Baseline Single-Agent + Bot Telegram** (`Local Bot API Server`) — **GATE 5** | **LULUS (Feature Freeze)** | [docs/PANDUAN_MINGGU16.md](docs/PANDUAN_MINGGU16.md) |
-| **Minggu 17–20** | Pengujian Skenario 1 (RAGAS), Skenario 2 (MAPE 5× run), Skenario 3 (Multi vs Single) | Berikutnya *(Skenario 1 RAGAS)* | [docs/PANDUAN_MINGGU17-18.md](docs/PANDUAN_MINGGU17-18.md) |
+| **Minggu 17–18** | **Pengujian Skenario 1: Evaluasi RAGAS** (30 Q&A, judge Google beda penyedia, analisis error, grafik) | **Selesai** | [docs/PANDUAN_MINGGU17-18.md](docs/PANDUAN_MINGGU17-18.md) |
+| **Minggu 19–20** | Pengujian Skenario 2 (MAPE 5× run BBCA & BMRI) & Skenario 3 (Multi-Agent vs Single-Agent) | Berikutnya *(Skenario 2 MAPE)* | [docs/ROADMAP.md](docs/ROADMAP.md) |
 
 ---
 
-## Ringkasan Capaian Terverifikasi (Minggu 1–15)
+## Ringkasan Capaian Terverifikasi (Minggu 1–18)
 
 Seluruh angka di bawah berasal dari skrip evaluasi & pemeriksaan otomatis yang tersimpan di folder [`results/`](results/):
 
@@ -82,6 +83,8 @@ Seluruh angka di bawah berasal dari skrip evaluasi & pemeriksaan otomatis yang t
 | **Market Observer Agent** | Domain emiten otomatis (`bca.co.id`, `bankmandiri.co.id`); BBCA **`7 → 5`** item & BMRI **`7 → 5`** item terverifikasi (siaran pers + OJK LSPI TW II 2025); 4/4 uji negatif degradasi mulus lulus | `results/check_market.json` |
 | **Reporting Agent** | **BBCA:** `18/18` rasio, `44` sitasi halaman, `5` URL terverifikasi (`6,72 s`) · **BMRI:** `14/18` rasio (jujur pada `NIM` & `ROA 2025`), `33` sitasi halaman, `5` URL (`4,52 s`); **0** URL palsu; 5/5 uji negatif lulus | `results/check_reporting.json`, `results/sample_report_bbca.md`, `results/sample_report_bmri.md` |
 | **Orkestrasi LangGraph (E2E)** | Uji live penuh **BBCA 2025**: **`6/6` rasio**, `44` sitasi hal., `5` URL, *wall-clock* **`29,70 s`** vs `39,05 s` serial (**hemat paralel `9,36 s` / `24,0%`**); diagram PNG resmi ter-ekspor; 5/5 uji negatif lolos | `results/graph_architecture.png`, `results/timing.csv`, `results/e2e_report_bbca_2025.md`, `results/check_graph.json` |
+| **Baseline Single-Agent & Bot Telegram (GATE 5)** | Baseline BBCA 2025: `48,13 s`, `9` panggilan, `62.508` tok (Multi-Agent **38,3% lebih cepat**); Bot Telegram + Docker Local Bot API (`R18`) lulus uji live BBCA `2023–2025`, bank baru **BJBR 2025**, & bank syariah **BRIS 2025** | `results/baseline_report_bbca_2025.md`, `results/check_baseline.json`, `results/sample_chart_bbca_2023_2025.png`, `results/timing.csv` |
+| **Skenario 1: Evaluasi RAGAS (`n=30`, `0` `NaN`)** | Judge Google (`gemini-3.5-flash-lite` + `models/gemini-embedding-001`): **Faithfulness `0,8453`** ✅ (BBCA `0,8541` vs BMRI `0,8276`), **Answer Relevancy `0,8380`** ✅ (`0,8669` tanpa outlier `qa20`), **Context Recall `0,6833`** (`kontekstual 0,8750` ✅), **Context Precision `0,3250`** | `results/ragas_scores.csv`, `results/ragas_summary.json`, `results/ragas_error_analysis.md`, `results/ragas_chart.png`, `results/ragas_breakdown_chart.png` |
 
 ---
 
@@ -124,10 +127,11 @@ OJKFinanceAgent/
 │   ├── datasets/                  # Dataset evaluasi terkunci (`ragas_qa.jsonl` 30 pasang, `retrieval_queries*.jsonl`)
 │   ├── retrieval_eval.py          # Evaluasi Dense vs Sparse vs Hybrid + RRF
 │   ├── extraction_eval.py         # Evaluasi GATE 4 akurasi ekstraksi (BBCA & BMRI)
-│   └── ratio_analyst_eval.py      # Evaluasi MAE/MAPE 2 lapis Financial Analyst Agent
+│   ├── ratio_analyst_eval.py      # Evaluasi MAE/MAPE 2 lapis Financial Analyst Agent
+│   └── ragas_eval.py              # Skenario 1: Evaluator RAGAS 30 Q&A (3-tahap resumable + grafik Bab 4)
 ├── scripts/                       # Skrip verifikasi otomatis (`check_*.py`) & pembangun ground truth
-├── results/                       # Output JSON/CSV hasil eksperimen, diagram arsitektur, & contoh laporan Markdown
-├── docs/                          # ROADMAP & panduan rinci per minggu (`PANDUAN_MINGGU1.md` – `PANDUAN_MINGGU15.md`)
+├── results/                       # Output JSON/CSV hasil eksperimen, grafik Bab 4, analisis error, & laporan Markdown
+├── docs/                          # ROADMAP & panduan rinci per minggu (`PANDUAN_MINGGU1.md` – `PANDUAN_MINGGU17-18.md`)
 ├── .env.example                   # Template variabel lingkungan (API key & konfigurasi bot)
 ├── requirements.in                # Daftar paket utama proyek
 └── requirements.txt               # Versi paket terkunci (`uv pip freeze`)
@@ -143,7 +147,7 @@ OJKFinanceAgent/
 | --- | --- | --- |
 | **Runtime & Hardware** | Python `3.12.13` · PyTorch `2.14.1+cu126` | Diuji di Windows 11 + NVIDIA RTX 3060 6 GB |
 | **LLM Utama (Sistem)** | `openai/gpt-oss-120b` (`temperature=0.0`) | Open-weight (Apache 2.0), mendukung **OpenRouter** (prabayar) & **Groq** |
-| **LLM Judge (RAGAS)** | `gemini-2.5-flash` + `text-embedding-004` | Sengaja beda penyedia dari model sistem (hindari bias *self-preference*) |
+| **LLM Judge (RAGAS)** | `gemini-3.5-flash-lite` + `models/gemini-embedding-001` | Google AI Studio langsung; beda penyedia dari model sistem (penerus `gemini-2.5-flash` & `text-embedding-004` yang `404`) |
 | **PDF Parsing** | `docling==2.142.1` + `pypdf` | TableFormer `ACCURATE`, `do_ocr=False` untuk PDF berbasis teks |
 | **Embedding & Retrieval** | `BAAI/bge-m3` (fp16, dim 1024) · `chromadb` · `rank-bm25` | Hybrid Search + Reciprocal Rank Fusion (`k=60`) |
 | **Orkestrasi & Tools** | `langgraph==1.2.17` · `langchain` · `PythonAstREPLTool` · `tavily-python==0.8.5` | Nama seluruh `@tool` berbahasa Inggris (mencegah `tool_use_failed`) |
@@ -199,6 +203,9 @@ python scripts\check_analyst.py --offline
 python scripts\check_market.py --offline
 python scripts\check_reporting.py --offline
 python scripts\check_graph.py --offline
+python scripts\check_baseline.py --offline
+python scripts\check_telegram_bot.py --offline
+python scripts\check_ragas_eval.py --offline
 ```
 
 ### B. Menjalankan Sistem End-to-End & Evaluasi Secara Live
@@ -220,6 +227,12 @@ python -m eval.extraction_eval --ticker bbca
 python -m eval.ratio_analyst_eval --ticker bbca
 python scripts\check_market.py --live
 python scripts\check_reporting.py --live
+
+# 5. Evaluasi Skenario 1: RAGAS 30 Q&A (judge Google beda penyedia, resumable)
+python -m eval.ragas_eval --check-judge
+python -m eval.ragas_eval --collect
+python -m eval.ragas_eval --score --delay 2.5
+python -m eval.ragas_eval --report
 ```
 
 ---
