@@ -1,0 +1,4372 @@
+{
+  "timestamp": "2026-12-02T16:41:31",
+  "task": "Minggu 19 Skenario 2 -- Evaluasi Akurasi Rasio (MAPE 5x Run)",
+  "system_model": "openai/gpt-oss-120b",
+  "provider": "openrouter",
+  "mape_target_pct": 5.0,
+  "mape_excellent_pct": 2.0,
+  "years": [
+    2023,
+    2024,
+    2025
+  ],
+  "tickers": [
+    "bbca",
+    "bmri"
+  ],
+  "per_ticker": {
+    "bbca": {
+      "ticker": "bbca",
+      "role": "pengembangan",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "n_runs": 5,
+      "telemetry": {
+        "n_runs": 5,
+        "total_seconds": 252.9,
+        "mean_seconds": 50.58,
+        "std_seconds": 3.76,
+        "total_tokens": 605045,
+        "mean_tokens": 121009,
+        "total_llm_calls": 93,
+        "mean_llm_calls": 18.6,
+        "total_tool_calls": 133,
+        "rate_limit_retries": 0,
+        "tool_error_retries": 0
+      },
+      "layer1_gt": {
+        "seojk_unified": {
+          "ratios_passed_5pct": 4,
+          "avg_mape_pct": 6.29,
+          "by_ratio": {
+            "CAR": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.0034,
+              "mape_pct": 0.01,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 29.4365,
+                  "official_pct": 29.44,
+                  "ae_pp": 0.0035,
+                  "ape_pct": 0.01,
+                  "basis_used": "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2023]"
+                },
+                "2024": {
+                  "value_pct": 29.3636,
+                  "official_pct": 29.36,
+                  "ae_pp": 0.0036,
+                  "ape_pct": 0.01,
+                  "basis_used": "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2024]"
+                },
+                "2025": {
+                  "value_pct": 29.763,
+                  "official_pct": 29.76,
+                  "ae_pp": 0.003,
+                  "ape_pct": 0.01,
+                  "basis_used": "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2025]"
+                }
+              }
+            },
+            "ROA": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.8298,
+              "mape_pct": 21.86,
+              "classification": "kurang_akurat",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "value_pct": 4.4204,
+                  "official_pct": 3.6,
+                  "ae_pp": 0.8204,
+                  "ape_pct": 22.79,
+                  "basis_used": "Bank saja / Konsolidasian (rata-rata total aset, standar SEOJK PBT) [rata-rata 2022-2023]"
+                },
+                "2024": {
+                  "value_pct": 4.7748,
+                  "official_pct": 3.9,
+                  "ae_pp": 0.8748,
+                  "ape_pct": 22.43,
+                  "basis_used": "Bank saja / Konsolidasian (rata-rata total aset, standar SEOJK PBT) [rata-rata 2023-2024]"
+                },
+                "2025": {
+                  "value_pct": 4.6942,
+                  "official_pct": 3.9,
+                  "ae_pp": 0.7942,
+                  "ape_pct": 20.36,
+                  "basis_used": "Bank saja / Konsolidasian (rata-rata total aset, standar SEOJK PBT) [rata-rata 2024-2025]"
+                }
+              }
+            },
+            "ROE": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.2616,
+              "mape_pct": 1.08,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 23.4787,
+                  "official_pct": 23.5,
+                  "ae_pp": 0.0213,
+                  "ape_pct": 0.09,
+                  "basis_used": "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2022-2023]"
+                },
+                "2024": {
+                  "value_pct": 23.9967,
+                  "official_pct": 24.6,
+                  "ae_pp": 0.6033,
+                  "ape_pct": 2.45,
+                  "basis_used": "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2023-2024]"
+                },
+                "2025": {
+                  "value_pct": 23.1397,
+                  "official_pct": 23.3,
+                  "ae_pp": 0.1603,
+                  "ape_pct": 0.69,
+                  "basis_used": "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2024-2025]"
+                }
+              }
+            },
+            "NIM": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.4867,
+              "mape_pct": 8.63,
+              "classification": "kurang_akurat",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "value_pct": 6.1441,
+                  "official_pct": 5.5,
+                  "ae_pp": 0.6441,
+                  "ape_pct": 11.71,
+                  "basis_used": "Pendapatan bunga neto dibagi rata-rata aset produktif [rata-rata 2022-2023]"
+                },
+                "2024": {
+                  "value_pct": 6.2781,
+                  "official_pct": 5.8,
+                  "ae_pp": 0.4781,
+                  "ape_pct": 8.24,
+                  "basis_used": "Pendapatan bunga neto dibagi rata-rata aset produktif [rata-rata 2023-2024]"
+                },
+                "2025": {
+                  "value_pct": 6.0378,
+                  "official_pct": 5.7,
+                  "ae_pp": 0.3378,
+                  "ape_pct": 5.93,
+                  "basis_used": "Pendapatan bunga neto dibagi rata-rata aset produktif [rata-rata 2024-2025]"
+                }
+              }
+            },
+            "NPL": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.054,
+              "mape_pct": 3.02,
+              "classification": "akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 1.7965,
+                  "official_pct": 1.86,
+                  "ae_pp": 0.0635,
+                  "ape_pct": 3.41,
+                  "basis_used": "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2023]"
+                },
+                "2024": {
+                  "value_pct": 1.7318,
+                  "official_pct": 1.78,
+                  "ae_pp": 0.0482,
+                  "ape_pct": 2.71,
+                  "basis_used": "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2024]"
+                },
+                "2025": {
+                  "value_pct": 1.6598,
+                  "official_pct": 1.71,
+                  "ae_pp": 0.0502,
+                  "ape_pct": 2.94,
+                  "basis_used": "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2025]"
+                }
+              }
+            },
+            "LDR": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 2.3221,
+              "mape_pct": 3.11,
+              "classification": "akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 72.7918,
+                  "official_pct": 70.2,
+                  "ae_pp": 2.5918,
+                  "ape_pct": 3.69,
+                  "basis_used": "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2023]"
+                },
+                "2024": {
+                  "value_pct": 80.702,
+                  "official_pct": 78.4,
+                  "ae_pp": 2.302,
+                  "ape_pct": 2.94,
+                  "basis_used": "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2024]"
+                },
+                "2025": {
+                  "value_pct": 78.8725,
+                  "official_pct": 76.8,
+                  "ae_pp": 2.0725,
+                  "ape_pct": 2.7,
+                  "basis_used": "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2025]"
+                }
+              }
+            }
+          }
+        },
+        "after_tax_nim_ending": {
+          "ratios_passed_5pct": 6,
+          "avg_mape_pct": 2.25,
+          "by_ratio": {
+            "CAR": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.0034,
+              "mape_pct": 0.01,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 29.4365,
+                  "official_pct": 29.44,
+                  "ae_pp": 0.0035,
+                  "ape_pct": 0.01,
+                  "basis_used": "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2023]"
+                },
+                "2024": {
+                  "value_pct": 29.3636,
+                  "official_pct": 29.36,
+                  "ae_pp": 0.0036,
+                  "ape_pct": 0.01,
+                  "basis_used": "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2024]"
+                },
+                "2025": {
+                  "value_pct": 29.763,
+                  "official_pct": 29.76,
+                  "ae_pp": 0.003,
+                  "ape_pct": 0.01,
+                  "basis_used": "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2025]"
+                }
+              }
+            },
+            "ROA": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.0649,
+              "mape_pct": 1.68,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 3.5741,
+                  "official_pct": 3.6,
+                  "ae_pp": 0.0259,
+                  "ape_pct": 0.72,
+                  "basis_used": "Laba setelah pajak dibagi rata-rata total aset [rata-rata 2022-2023]"
+                },
+                "2024": {
+                  "value_pct": 3.8392,
+                  "official_pct": 3.9,
+                  "ae_pp": 0.0608,
+                  "ape_pct": 1.56,
+                  "basis_used": "Laba setelah pajak dibagi rata-rata total aset [rata-rata 2023-2024]"
+                },
+                "2025": {
+                  "value_pct": 3.7919,
+                  "official_pct": 3.9,
+                  "ae_pp": 0.1081,
+                  "ape_pct": 2.77,
+                  "basis_used": "Laba setelah pajak dibagi rata-rata total aset [rata-rata 2024-2025]"
+                }
+              }
+            },
+            "ROE": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.2616,
+              "mape_pct": 1.08,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 23.4787,
+                  "official_pct": 23.5,
+                  "ae_pp": 0.0213,
+                  "ape_pct": 0.09,
+                  "basis_used": "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2022-2023]"
+                },
+                "2024": {
+                  "value_pct": 23.9967,
+                  "official_pct": 24.6,
+                  "ae_pp": 0.6033,
+                  "ape_pct": 2.45,
+                  "basis_used": "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2023-2024]"
+                },
+                "2025": {
+                  "value_pct": 23.1397,
+                  "official_pct": 23.3,
+                  "ae_pp": 0.1603,
+                  "ape_pct": 0.69,
+                  "basis_used": "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2024-2025]"
+                }
+              }
+            },
+            "NIM": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.2583,
+              "mape_pct": 4.59,
+              "classification": "akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 5.9182,
+                  "official_pct": 5.5,
+                  "ae_pp": 0.4182,
+                  "ape_pct": 7.6,
+                  "basis_used": "Pendapatan bunga neto dibagi aset produktif (saldo akhir) [saldo akhir 2023]"
+                },
+                "2024": {
+                  "value_pct": 6.0737,
+                  "official_pct": 5.8,
+                  "ae_pp": 0.2737,
+                  "ape_pct": 4.72,
+                  "basis_used": "Pendapatan bunga neto dibagi aset produktif (saldo akhir) [saldo akhir 2024]"
+                },
+                "2025": {
+                  "value_pct": 5.783,
+                  "official_pct": 5.7,
+                  "ae_pp": 0.083,
+                  "ape_pct": 1.46,
+                  "basis_used": "Pendapatan bunga neto dibagi aset produktif (saldo akhir) [saldo akhir 2025]"
+                }
+              }
+            },
+            "NPL": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.054,
+              "mape_pct": 3.02,
+              "classification": "akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 1.7965,
+                  "official_pct": 1.86,
+                  "ae_pp": 0.0635,
+                  "ape_pct": 3.41,
+                  "basis_used": "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2023]"
+                },
+                "2024": {
+                  "value_pct": 1.7318,
+                  "official_pct": 1.78,
+                  "ae_pp": 0.0482,
+                  "ape_pct": 2.71,
+                  "basis_used": "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2024]"
+                },
+                "2025": {
+                  "value_pct": 1.6598,
+                  "official_pct": 1.71,
+                  "ae_pp": 0.0502,
+                  "ape_pct": 2.94,
+                  "basis_used": "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2025]"
+                }
+              }
+            },
+            "LDR": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 2.3221,
+              "mape_pct": 3.11,
+              "classification": "akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 72.7918,
+                  "official_pct": 70.2,
+                  "ae_pp": 2.5918,
+                  "ape_pct": 3.69,
+                  "basis_used": "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2023]"
+                },
+                "2024": {
+                  "value_pct": 80.702,
+                  "official_pct": 78.4,
+                  "ae_pp": 2.302,
+                  "ape_pct": 2.94,
+                  "basis_used": "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2024]"
+                },
+                "2025": {
+                  "value_pct": 78.8725,
+                  "official_pct": 76.8,
+                  "ae_pp": 2.0725,
+                  "ape_pct": 2.7,
+                  "basis_used": "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2025]"
+                }
+              }
+            }
+          }
+        }
+      },
+      "layer2_e2e": {
+        "seojk_unified": {
+          "n_runs": 5,
+          "ratios_passed_5pct": 5,
+          "ratios_computed_all_years": 6,
+          "avg_mape_pct": 5.34,
+          "avg_mape_all_runs_pct": 5.34,
+          "by_ratio": {
+            "CAR": {
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0,
+              "mae_pp": 0.0034,
+              "mape_pct": 0.01,
+              "mae_all_runs_pp": 0.0034,
+              "mape_all_runs_pct": 0.01,
+              "mape_run_mean_pct": 0.01,
+              "mape_run_std_pct": 0.0,
+              "layer1_gt_mape_pct": 0.01,
+              "extraction_delta_mape_pp": 0.0,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 29.4365,
+                  "std_pct": 0.0,
+                  "min_pct": 29.4365,
+                  "max_pct": 29.4365,
+                  "official_pct": 29.44,
+                  "ae_pp": 0.0035,
+                  "ape_pct": 0.01,
+                  "ae_of_mean_pp": 0.0035,
+                  "ape_of_mean_pct": 0.01,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 29.3636,
+                  "std_pct": 0.0,
+                  "min_pct": 29.3636,
+                  "max_pct": 29.3636,
+                  "official_pct": 29.36,
+                  "ae_pp": 0.0036,
+                  "ape_pct": 0.01,
+                  "ae_of_mean_pp": 0.0036,
+                  "ape_of_mean_pct": 0.01,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 29.763,
+                  "std_pct": 0.0,
+                  "min_pct": 29.763,
+                  "max_pct": 29.763,
+                  "official_pct": 29.76,
+                  "ae_pp": 0.003,
+                  "ape_pct": 0.01,
+                  "ae_of_mean_pp": 0.003,
+                  "ape_of_mean_pct": 0.01,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            },
+            "ROA": {
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0,
+              "mae_pp": 0.8864,
+              "mape_pct": 23.32,
+              "mae_all_runs_pp": 0.8864,
+              "mape_all_runs_pct": 23.33,
+              "mape_run_mean_pct": 23.33,
+              "mape_run_std_pct": 0.0,
+              "layer1_gt_mape_pct": 21.86,
+              "extraction_delta_mape_pp": 1.46,
+              "classification": "kurang_akurat",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 4.4368,
+                  "std_pct": 0.0,
+                  "min_pct": 4.4368,
+                  "max_pct": 4.4368,
+                  "official_pct": 3.6,
+                  "ae_pp": 0.8368,
+                  "ape_pct": 23.24,
+                  "ae_of_mean_pp": 0.8368,
+                  "ape_of_mean_pct": 23.24,
+                  "ape_std_pct": 0.0,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Bank saja / Konsolidasian (rata-rata total aset, standar SEOJK PBT) [rata-rata 2022-2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 4.8551,
+                  "std_pct": 0.0,
+                  "min_pct": 4.8551,
+                  "max_pct": 4.8551,
+                  "official_pct": 3.9,
+                  "ae_pp": 0.9551,
+                  "ape_pct": 24.49,
+                  "ae_of_mean_pp": 0.9551,
+                  "ape_of_mean_pct": 24.49,
+                  "ape_std_pct": 0.0,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Bank saja / Konsolidasian (rata-rata total aset, standar SEOJK PBT) [rata-rata 2023-2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 4.7674,
+                  "std_pct": 0.0,
+                  "min_pct": 4.7674,
+                  "max_pct": 4.7674,
+                  "official_pct": 3.9,
+                  "ae_pp": 0.8674,
+                  "ape_pct": 22.24,
+                  "ae_of_mean_pp": 0.8674,
+                  "ape_of_mean_pct": 22.24,
+                  "ape_std_pct": 0.0,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Bank saja / Konsolidasian (rata-rata total aset, standar SEOJK PBT) [rata-rata 2024-2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            },
+            "ROE": {
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0,
+              "mae_pp": 0.453,
+              "mape_pct": 1.89,
+              "mae_all_runs_pp": 0.453,
+              "mape_all_runs_pct": 1.89,
+              "mape_run_mean_pct": 1.89,
+              "mape_run_std_pct": 0.0,
+              "layer1_gt_mape_pct": 1.08,
+              "extraction_delta_mape_pp": 0.81,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 23.1543,
+                  "std_pct": 0.0,
+                  "min_pct": 23.1543,
+                  "max_pct": 23.1543,
+                  "official_pct": 23.5,
+                  "ae_pp": 0.3457,
+                  "ape_pct": 1.47,
+                  "ae_of_mean_pp": 0.3457,
+                  "ape_of_mean_pct": 1.47,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2022-2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 23.9334,
+                  "std_pct": 0.0,
+                  "min_pct": 23.9334,
+                  "max_pct": 23.9334,
+                  "official_pct": 24.6,
+                  "ae_pp": 0.6666,
+                  "ape_pct": 2.71,
+                  "ae_of_mean_pp": 0.6666,
+                  "ape_of_mean_pct": 2.71,
+                  "ape_std_pct": 0.0,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2023-2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 22.9532,
+                  "std_pct": 0.0,
+                  "min_pct": 22.9532,
+                  "max_pct": 22.9532,
+                  "official_pct": 23.3,
+                  "ae_pp": 0.3468,
+                  "ape_pct": 1.49,
+                  "ae_of_mean_pp": 0.3468,
+                  "ape_of_mean_pct": 1.49,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2024-2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            },
+            "NIM": {
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0,
+              "mae_pp": 0.1315,
+              "mape_pct": 2.35,
+              "mae_all_runs_pp": 0.1315,
+              "mape_all_runs_pct": 2.36,
+              "mape_run_mean_pct": 2.36,
+              "mape_run_std_pct": 0.0,
+              "layer1_gt_mape_pct": 8.63,
+              "extraction_delta_mape_pp": -6.28,
+              "classification": "akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 5.7586,
+                  "std_pct": 0.0,
+                  "min_pct": 5.7586,
+                  "max_pct": 5.7586,
+                  "official_pct": 5.5,
+                  "ae_pp": 0.2586,
+                  "ape_pct": 4.7,
+                  "ae_of_mean_pp": 0.2586,
+                  "ape_of_mean_pct": 4.7,
+                  "ape_std_pct": 0.0,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Pendapatan bunga neto dibagi rata-rata aset produktif [rata-rata 2022-2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 5.8564,
+                  "std_pct": 0.0,
+                  "min_pct": 5.8564,
+                  "max_pct": 5.8564,
+                  "official_pct": 5.8,
+                  "ae_pp": 0.0564,
+                  "ape_pct": 0.97,
+                  "ae_of_mean_pp": 0.0564,
+                  "ape_of_mean_pct": 0.97,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Pendapatan bunga neto dibagi rata-rata aset produktif [rata-rata 2023-2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 5.6205,
+                  "std_pct": 0.0,
+                  "min_pct": 5.6205,
+                  "max_pct": 5.6205,
+                  "official_pct": 5.7,
+                  "ae_pp": 0.0795,
+                  "ape_pct": 1.39,
+                  "ae_of_mean_pp": 0.0795,
+                  "ape_of_mean_pct": 1.39,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Pendapatan bunga neto dibagi rata-rata aset produktif [rata-rata 2024-2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            },
+            "NPL": {
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0097,
+              "mae_pp": 0.0295,
+              "mape_pct": 1.66,
+              "mae_all_runs_pp": 0.0295,
+              "mape_all_runs_pct": 1.66,
+              "mape_run_mean_pct": 1.66,
+              "mape_run_std_pct": 0.5,
+              "layer1_gt_mape_pct": 3.02,
+              "extraction_delta_mape_pp": -1.36,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 1.8417,
+                  "std_pct": 0.0,
+                  "min_pct": 1.8417,
+                  "max_pct": 1.8417,
+                  "official_pct": 1.86,
+                  "ae_pp": 0.0183,
+                  "ape_pct": 0.98,
+                  "ae_of_mean_pp": 0.0183,
+                  "ape_of_mean_pct": 0.98,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 1.7318,
+                  "std_pct": 0.0,
+                  "min_pct": 1.7318,
+                  "max_pct": 1.7318,
+                  "official_pct": 1.78,
+                  "ae_pp": 0.0482,
+                  "ape_pct": 2.71,
+                  "ae_of_mean_pp": 0.0482,
+                  "ape_of_mean_pct": 2.71,
+                  "ape_std_pct": 0.0,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 1.6918,
+                  "std_pct": 0.0292,
+                  "min_pct": 1.6598,
+                  "max_pct": 1.7132,
+                  "official_pct": 1.71,
+                  "ae_pp": 0.022,
+                  "ape_pct": 1.29,
+                  "ae_of_mean_pp": 0.0182,
+                  "ape_of_mean_pct": 1.06,
+                  "ape_std_pct": 1.51,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            },
+            "LDR": {
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0701,
+              "mae_pp": 2.1105,
+              "mape_pct": 2.81,
+              "mae_all_runs_pp": 2.1105,
+              "mape_all_runs_pct": 2.81,
+              "mape_run_mean_pct": 2.81,
+              "mape_run_std_pct": 0.09,
+              "layer1_gt_mape_pct": 3.11,
+              "extraction_delta_mape_pp": -0.3,
+              "classification": "akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 72.1154,
+                  "std_pct": 0.0,
+                  "min_pct": 72.1154,
+                  "max_pct": 72.1154,
+                  "official_pct": 70.2,
+                  "ae_pp": 1.9154,
+                  "ape_pct": 2.73,
+                  "ae_of_mean_pp": 1.9154,
+                  "ape_of_mean_pct": 2.73,
+                  "ape_std_pct": 0.0,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 80.7436,
+                  "std_pct": 0.2102,
+                  "min_pct": 80.4338,
+                  "max_pct": 80.9401,
+                  "official_pct": 78.4,
+                  "ae_pp": 2.3436,
+                  "ape_pct": 2.99,
+                  "ae_of_mean_pp": 2.3436,
+                  "ape_of_mean_pct": 2.99,
+                  "ape_std_pct": 0.27,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 78.8725,
+                  "std_pct": 0.0,
+                  "min_pct": 78.8725,
+                  "max_pct": 78.8725,
+                  "official_pct": 76.8,
+                  "ae_pp": 2.0725,
+                  "ape_pct": 2.7,
+                  "ae_of_mean_pp": 2.0725,
+                  "ape_of_mean_pct": 2.7,
+                  "ape_std_pct": 0.0,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            }
+          },
+          "flagged_errors": [
+            {
+              "ratio": "ROA",
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "layer1_gt_mape_pct": 21.86,
+              "layer2_e2e_mape_pct": 23.32,
+              "mape_run_std_pct": 0.0,
+              "extraction_delta_mape_pp": 1.46,
+              "classification": "kurang_akurat"
+            }
+          ]
+        },
+        "after_tax_nim_ending": {
+          "n_runs": 5,
+          "ratios_passed_5pct": 6,
+          "ratios_computed_all_years": 6,
+          "avg_mape_pct": 1.66,
+          "avg_mape_all_runs_pct": 1.66,
+          "by_ratio": {
+            "CAR": {
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0,
+              "mae_pp": 0.0034,
+              "mape_pct": 0.01,
+              "mae_all_runs_pp": 0.0034,
+              "mape_all_runs_pct": 0.01,
+              "mape_run_mean_pct": 0.01,
+              "mape_run_std_pct": 0.0,
+              "layer1_gt_mape_pct": 0.01,
+              "extraction_delta_mape_pp": 0.0,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 29.4365,
+                  "std_pct": 0.0,
+                  "min_pct": 29.4365,
+                  "max_pct": 29.4365,
+                  "official_pct": 29.44,
+                  "ae_pp": 0.0035,
+                  "ape_pct": 0.01,
+                  "ae_of_mean_pp": 0.0035,
+                  "ape_of_mean_pct": 0.01,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 29.3636,
+                  "std_pct": 0.0,
+                  "min_pct": 29.3636,
+                  "max_pct": 29.3636,
+                  "official_pct": 29.36,
+                  "ae_pp": 0.0036,
+                  "ape_pct": 0.01,
+                  "ae_of_mean_pp": 0.0036,
+                  "ape_of_mean_pct": 0.01,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 29.763,
+                  "std_pct": 0.0,
+                  "min_pct": 29.763,
+                  "max_pct": 29.763,
+                  "official_pct": 29.76,
+                  "ae_pp": 0.003,
+                  "ape_pct": 0.01,
+                  "ae_of_mean_pp": 0.003,
+                  "ape_of_mean_pct": 0.01,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            },
+            "ROA": {
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0,
+              "mae_pp": 0.0254,
+              "mape_pct": 0.66,
+              "mae_all_runs_pp": 0.0254,
+              "mape_all_runs_pct": 0.66,
+              "mape_run_mean_pct": 0.66,
+              "mape_run_std_pct": 0.0,
+              "layer1_gt_mape_pct": 1.68,
+              "extraction_delta_mape_pp": -1.02,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 3.6158,
+                  "std_pct": 0.0,
+                  "min_pct": 3.6158,
+                  "max_pct": 3.6158,
+                  "official_pct": 3.6,
+                  "ae_pp": 0.0158,
+                  "ape_pct": 0.44,
+                  "ae_of_mean_pp": 0.0158,
+                  "ape_of_mean_pct": 0.44,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Laba setelah pajak dibagi rata-rata total aset [rata-rata 2022-2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 3.9397,
+                  "std_pct": 0.0,
+                  "min_pct": 3.9397,
+                  "max_pct": 3.9397,
+                  "official_pct": 3.9,
+                  "ae_pp": 0.0397,
+                  "ape_pct": 1.02,
+                  "ae_of_mean_pp": 0.0397,
+                  "ape_of_mean_pct": 1.02,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Laba setelah pajak dibagi rata-rata total aset [rata-rata 2023-2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 3.8794,
+                  "std_pct": 0.0,
+                  "min_pct": 3.8794,
+                  "max_pct": 3.8794,
+                  "official_pct": 3.9,
+                  "ae_pp": 0.0206,
+                  "ape_pct": 0.53,
+                  "ae_of_mean_pp": 0.0206,
+                  "ape_of_mean_pct": 0.53,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Laba setelah pajak dibagi rata-rata total aset [rata-rata 2024-2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            },
+            "ROE": {
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0,
+              "mae_pp": 0.453,
+              "mape_pct": 1.89,
+              "mae_all_runs_pp": 0.453,
+              "mape_all_runs_pct": 1.89,
+              "mape_run_mean_pct": 1.89,
+              "mape_run_std_pct": 0.0,
+              "layer1_gt_mape_pct": 1.08,
+              "extraction_delta_mape_pp": 0.81,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 23.1543,
+                  "std_pct": 0.0,
+                  "min_pct": 23.1543,
+                  "max_pct": 23.1543,
+                  "official_pct": 23.5,
+                  "ae_pp": 0.3457,
+                  "ape_pct": 1.47,
+                  "ae_of_mean_pp": 0.3457,
+                  "ape_of_mean_pct": 1.47,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2022-2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 23.9334,
+                  "std_pct": 0.0,
+                  "min_pct": 23.9334,
+                  "max_pct": 23.9334,
+                  "official_pct": 24.6,
+                  "ae_pp": 0.6666,
+                  "ape_pct": 2.71,
+                  "ae_of_mean_pp": 0.6666,
+                  "ape_of_mean_pct": 2.71,
+                  "ape_std_pct": 0.0,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2023-2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 22.9532,
+                  "std_pct": 0.0,
+                  "min_pct": 22.9532,
+                  "max_pct": 22.9532,
+                  "official_pct": 23.3,
+                  "ae_pp": 0.3468,
+                  "ape_pct": 1.49,
+                  "ae_of_mean_pp": 0.3468,
+                  "ape_of_mean_pct": 1.49,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2024-2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            },
+            "NIM": {
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0,
+              "mae_pp": 0.166,
+              "mape_pct": 2.91,
+              "mae_all_runs_pp": 0.166,
+              "mape_all_runs_pct": 2.91,
+              "mape_run_mean_pct": 2.91,
+              "mape_run_std_pct": 0.0,
+              "layer1_gt_mape_pct": 4.59,
+              "extraction_delta_mape_pp": -1.68,
+              "classification": "akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 5.5469,
+                  "std_pct": 0.0,
+                  "min_pct": 5.5469,
+                  "max_pct": 5.5469,
+                  "official_pct": 5.5,
+                  "ae_pp": 0.0469,
+                  "ape_pct": 0.85,
+                  "ae_of_mean_pp": 0.0469,
+                  "ape_of_mean_pct": 0.85,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Pendapatan bunga neto dibagi aset produktif (saldo akhir) [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 5.6657,
+                  "std_pct": 0.0,
+                  "min_pct": 5.6657,
+                  "max_pct": 5.6657,
+                  "official_pct": 5.8,
+                  "ae_pp": 0.1343,
+                  "ape_pct": 2.32,
+                  "ae_of_mean_pp": 0.1343,
+                  "ape_of_mean_pct": 2.32,
+                  "ape_std_pct": 0.0,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Pendapatan bunga neto dibagi aset produktif (saldo akhir) [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 5.3832,
+                  "std_pct": 0.0,
+                  "min_pct": 5.3832,
+                  "max_pct": 5.3832,
+                  "official_pct": 5.7,
+                  "ae_pp": 0.3168,
+                  "ape_pct": 5.56,
+                  "ae_of_mean_pp": 0.3168,
+                  "ape_of_mean_pct": 5.56,
+                  "ape_std_pct": 0.0,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Pendapatan bunga neto dibagi aset produktif (saldo akhir) [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            },
+            "NPL": {
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0097,
+              "mae_pp": 0.0295,
+              "mape_pct": 1.66,
+              "mae_all_runs_pp": 0.0295,
+              "mape_all_runs_pct": 1.66,
+              "mape_run_mean_pct": 1.66,
+              "mape_run_std_pct": 0.5,
+              "layer1_gt_mape_pct": 3.02,
+              "extraction_delta_mape_pp": -1.36,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 1.8417,
+                  "std_pct": 0.0,
+                  "min_pct": 1.8417,
+                  "max_pct": 1.8417,
+                  "official_pct": 1.86,
+                  "ae_pp": 0.0183,
+                  "ape_pct": 0.98,
+                  "ae_of_mean_pp": 0.0183,
+                  "ape_of_mean_pct": 0.98,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 1.7318,
+                  "std_pct": 0.0,
+                  "min_pct": 1.7318,
+                  "max_pct": 1.7318,
+                  "official_pct": 1.78,
+                  "ae_pp": 0.0482,
+                  "ape_pct": 2.71,
+                  "ae_of_mean_pp": 0.0482,
+                  "ape_of_mean_pct": 2.71,
+                  "ape_std_pct": 0.0,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 1.6918,
+                  "std_pct": 0.0292,
+                  "min_pct": 1.6598,
+                  "max_pct": 1.7132,
+                  "official_pct": 1.71,
+                  "ae_pp": 0.022,
+                  "ape_pct": 1.29,
+                  "ae_of_mean_pp": 0.0182,
+                  "ape_of_mean_pct": 1.06,
+                  "ape_std_pct": 1.51,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            },
+            "LDR": {
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0701,
+              "mae_pp": 2.1105,
+              "mape_pct": 2.81,
+              "mae_all_runs_pp": 2.1105,
+              "mape_all_runs_pct": 2.81,
+              "mape_run_mean_pct": 2.81,
+              "mape_run_std_pct": 0.09,
+              "layer1_gt_mape_pct": 3.11,
+              "extraction_delta_mape_pp": -0.3,
+              "classification": "akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 72.1154,
+                  "std_pct": 0.0,
+                  "min_pct": 72.1154,
+                  "max_pct": 72.1154,
+                  "official_pct": 70.2,
+                  "ae_pp": 1.9154,
+                  "ape_pct": 2.73,
+                  "ae_of_mean_pp": 1.9154,
+                  "ape_of_mean_pct": 2.73,
+                  "ape_std_pct": 0.0,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 80.7436,
+                  "std_pct": 0.2102,
+                  "min_pct": 80.4338,
+                  "max_pct": 80.9401,
+                  "official_pct": 78.4,
+                  "ae_pp": 2.3436,
+                  "ape_pct": 2.99,
+                  "ae_of_mean_pp": 2.3436,
+                  "ape_of_mean_pct": 2.99,
+                  "ape_std_pct": 0.27,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 78.8725,
+                  "std_pct": 0.0,
+                  "min_pct": 78.8725,
+                  "max_pct": 78.8725,
+                  "official_pct": 76.8,
+                  "ae_pp": 2.0725,
+                  "ape_pct": 2.7,
+                  "ae_of_mean_pp": 2.0725,
+                  "ape_of_mean_pct": 2.7,
+                  "ape_std_pct": 0.0,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            }
+          },
+          "flagged_errors": []
+        }
+      },
+      "metric_diagnostics": {
+        "ckpn_loans_bank": {
+          "2022": {
+            "gt_million_idr": 33892635.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 33168491.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 33168491.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              738,
+              739
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 32382006.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 32430533.4,
+            "std_million_idr": 108510.57,
+            "mean_ape_pct": 0.15,
+            "max_ape_pct": 0.75,
+            "top_pages": [
+              704,
+              705,
+              609
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 29390498.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 29390498.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              595
+            ]
+          }
+        },
+        "deposits_bank": {
+          "2022": {
+            "gt_million_idr": 1023659603.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 1081852159.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1091998599.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.94,
+            "max_ape_pct": 0.94,
+            "top_pages": [
+              739
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 1108908832.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1108344154.0,
+            "std_million_idr": 2887435.8,
+            "mean_ape_pct": 0.18,
+            "max_ape_pct": 0.33,
+            "top_pages": [
+              705
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 1219567546.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1219567546.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              596
+            ]
+          }
+        },
+        "earning_assets": {
+          "2022": {
+            "gt_million_idr": 1173144000.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1173144000.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              18
+            ]
+          },
+          "2023": {
+            "gt_million_idr": 1266223000.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1266223000.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              18
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 1354435000.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1354435000.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              20
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 1479307000.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1479307000.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              15
+            ]
+          }
+        },
+        "gross_loans_bank": {
+          "2022": {
+            "gt_million_idr": 691141340.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 787499389.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 787499389.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              738,
+              739
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 894912082.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 894912082.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              704,
+              705
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 961903505.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 961903505.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              595
+            ]
+          }
+        },
+        "net_income": {
+          "2022": {
+            "gt_million_idr": 40756000.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 48658000.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 48658000.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              18
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 54851000.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 54851109.6,
+            "std_million_idr": 150.08,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              20,
+              542
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 57563000.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 57563000.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              15
+            ]
+          }
+        },
+        "net_interest_income": {
+          "2022": {
+            "gt_million_idr": 63863000.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 74938000.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 75129000.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.25,
+            "max_ape_pct": 0.25,
+            "top_pages": [
+              18
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 82264000.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 82264065.6,
+            "std_million_idr": 89.83,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              20,
+              542
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 85548000.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 85548000.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              15
+            ]
+          }
+        },
+        "npl_amount_bank": {
+          "2022": {
+            "gt_million_idr": 11795528.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 14147246.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 14503000.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 2.51,
+            "max_ape_pct": 2.51,
+            "top_pages": [
+              265
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 15498016.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 15498016.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              701
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 15965436.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 16273574.4,
+            "std_million_idr": 281290.59,
+            "mean_ape_pct": 1.93,
+            "max_ape_pct": 3.22,
+            "top_pages": [
+              206,
+              590
+            ]
+          }
+        },
+        "profit_before_tax": {
+          "2022": {
+            "gt_million_idr": 50467000.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 60180000.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2024": {
+            "gt_million_idr": 68218000.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2025": {
+            "gt_million_idr": 71261000.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          }
+        },
+        "rwa_bank": {
+          "2022": {
+            "gt_million_idr": 794395454.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 769200928.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 769200928.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              727
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 848181552.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 848181552.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              703
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 901270630.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 901270630.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              594
+            ]
+          }
+        },
+        "tier1_capital_bank": {
+          "2022": {
+            "gt_million_idr": 196799387.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 196799387.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              727
+            ]
+          },
+          "2023": {
+            "gt_million_idr": 217686126.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 217686126.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              727
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 239468855.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 239468855.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              703
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 258057396.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 258057396.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              594
+            ]
+          }
+        },
+        "total_assets": {
+          "2022": {
+            "gt_million_idr": 1314732000.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1314732000.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              18
+            ]
+          },
+          "2023": {
+            "gt_million_idr": 1408107000.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1408107000.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              18
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 1449301000.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1449301000.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              20
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 1586829000.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1586829000.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              15
+            ]
+          }
+        },
+        "total_capital_bank": {
+          "2022": {
+            "gt_million_idr": 204705741.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 226426139.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 226426139.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              727
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 249056422.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 249056422.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              703
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 268244808.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 268244808.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              594
+            ]
+          }
+        },
+        "total_equity": {
+          "2022": {
+            "gt_million_idr": 221182000.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 242538000.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2024": {
+            "gt_million_idr": 262835000.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2025": {
+            "gt_million_idr": 281688000.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          }
+        }
+      }
+    },
+    "bmri": {
+      "ticker": "bmri",
+      "role": "uji",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "n_runs": 5,
+      "telemetry": {
+        "n_runs": 5,
+        "total_seconds": 378.77,
+        "mean_seconds": 75.75,
+        "std_seconds": 3.3,
+        "total_tokens": 716714,
+        "mean_tokens": 143342.8,
+        "total_llm_calls": 146,
+        "mean_llm_calls": 29.2,
+        "total_tool_calls": 191,
+        "rate_limit_retries": 0,
+        "tool_error_retries": 0
+      },
+      "layer1_gt": {
+        "seojk_unified": {
+          "ratios_passed_5pct": 6,
+          "avg_mape_pct": 1.6,
+          "by_ratio": {
+            "CAR": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.0013,
+              "mape_pct": 0.01,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 21.4812,
+                  "official_pct": 21.48,
+                  "ae_pp": 0.0012,
+                  "ape_pct": 0.01,
+                  "basis_used": "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2023]"
+                },
+                "2024": {
+                  "value_pct": 20.101,
+                  "official_pct": 20.1,
+                  "ae_pp": 0.001,
+                  "ape_pct": 0.0,
+                  "basis_used": "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2024]"
+                },
+                "2025": {
+                  "value_pct": 19.3583,
+                  "official_pct": 19.36,
+                  "ae_pp": 0.0017,
+                  "ape_pct": 0.01,
+                  "basis_used": "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2025]"
+                }
+              }
+            },
+            "ROA": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.1102,
+              "mape_pct": 3.0,
+              "classification": "akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 3.8529,
+                  "official_pct": 4.03,
+                  "ae_pp": 0.1771,
+                  "ape_pct": 4.39,
+                  "basis_used": "Bank saja / Konsolidasian (rata-rata total aset, standar SEOJK PBT) [rata-rata 2022-2023]"
+                },
+                "2024": {
+                  "value_pct": 3.5347,
+                  "official_pct": 3.59,
+                  "ae_pp": 0.0553,
+                  "ape_pct": 1.54,
+                  "basis_used": "Bank saja / Konsolidasian (rata-rata total aset, standar SEOJK PBT) [rata-rata 2023-2024]"
+                },
+                "2025": {
+                  "value_pct": 3.0918,
+                  "official_pct": 3.19,
+                  "ae_pp": 0.0982,
+                  "ape_pct": 3.08,
+                  "basis_used": "Bank saja / Konsolidasian (rata-rata total aset, standar SEOJK PBT) [rata-rata 2024-2025]"
+                }
+              }
+            },
+            "ROE": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 1.0711,
+              "mape_pct": 4.32,
+              "classification": "akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 26.1501,
+                  "official_pct": 27.31,
+                  "ae_pp": 1.1599,
+                  "ape_pct": 4.25,
+                  "basis_used": "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2022-2023]"
+                },
+                "2024": {
+                  "value_pct": 23.2618,
+                  "official_pct": 24.19,
+                  "ae_pp": 0.9282,
+                  "ape_pct": 3.84,
+                  "basis_used": "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2023-2024]"
+                },
+                "2025": {
+                  "value_pct": 22.0248,
+                  "official_pct": 23.15,
+                  "ae_pp": 1.1252,
+                  "ape_pct": 4.86,
+                  "basis_used": "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2024-2025]"
+                }
+              }
+            },
+            "NIM": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.0553,
+              "mape_pct": 1.09,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 5.1541,
+                  "official_pct": 5.25,
+                  "ae_pp": 0.0959,
+                  "ape_pct": 1.83,
+                  "basis_used": "Pendapatan bunga neto dibagi rata-rata aset produktif [rata-rata 2022-2023]"
+                },
+                "2024": {
+                  "value_pct": 4.9788,
+                  "official_pct": 4.93,
+                  "ae_pp": 0.0488,
+                  "ape_pct": 0.99,
+                  "basis_used": "Pendapatan bunga neto dibagi rata-rata aset produktif [rata-rata 2023-2024]"
+                },
+                "2025": {
+                  "value_pct": 4.5689,
+                  "official_pct": 4.59,
+                  "ae_pp": 0.0211,
+                  "ape_pct": 0.46,
+                  "basis_used": "Pendapatan bunga neto dibagi rata-rata aset produktif [rata-rata 2024-2025]"
+                }
+              }
+            },
+            "NPL": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.0051,
+              "mape_pct": 0.51,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 1.013,
+                  "official_pct": 1.02,
+                  "ae_pp": 0.007,
+                  "ape_pct": 0.69,
+                  "basis_used": "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2023]"
+                },
+                "2024": {
+                  "value_pct": 0.962,
+                  "official_pct": 0.97,
+                  "ae_pp": 0.008,
+                  "ape_pct": 0.82,
+                  "basis_used": "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2024]"
+                },
+                "2025": {
+                  "value_pct": 0.9597,
+                  "official_pct": 0.96,
+                  "ae_pp": 0.0003,
+                  "ape_pct": 0.03,
+                  "basis_used": "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2025]"
+                }
+              }
+            },
+            "LDR": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.6283,
+              "mape_pct": 0.69,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 87.4123,
+                  "official_pct": 86.75,
+                  "ae_pp": 0.6623,
+                  "ape_pct": 0.76,
+                  "basis_used": "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2023]"
+                },
+                "2024": {
+                  "value_pct": 98.786,
+                  "official_pct": 98.04,
+                  "ae_pp": 0.746,
+                  "ape_pct": 0.76,
+                  "basis_used": "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2024]"
+                },
+                "2025": {
+                  "value_pct": 89.3967,
+                  "official_pct": 88.92,
+                  "ae_pp": 0.4767,
+                  "ape_pct": 0.54,
+                  "basis_used": "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2025]"
+                }
+              }
+            }
+          }
+        },
+        "after_tax_nim_ending": {
+          "ratios_passed_5pct": 4,
+          "avg_mape_pct": 5.36,
+          "by_ratio": {
+            "CAR": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.0013,
+              "mape_pct": 0.01,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 21.4812,
+                  "official_pct": 21.48,
+                  "ae_pp": 0.0012,
+                  "ape_pct": 0.01,
+                  "basis_used": "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2023]"
+                },
+                "2024": {
+                  "value_pct": 20.101,
+                  "official_pct": 20.1,
+                  "ae_pp": 0.001,
+                  "ape_pct": 0.0,
+                  "basis_used": "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2024]"
+                },
+                "2025": {
+                  "value_pct": 19.3583,
+                  "official_pct": 19.36,
+                  "ae_pp": 0.0017,
+                  "ape_pct": 0.01,
+                  "basis_used": "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2025]"
+                }
+              }
+            },
+            "ROA": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.7653,
+              "mape_pct": 21.2,
+              "classification": "kurang_akurat",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "value_pct": 3.1356,
+                  "official_pct": 4.03,
+                  "ae_pp": 0.8944,
+                  "ape_pct": 22.19,
+                  "basis_used": "Laba setelah pajak dibagi rata-rata total aset [rata-rata 2022-2023]"
+                },
+                "2024": {
+                  "value_pct": 2.8678,
+                  "official_pct": 3.59,
+                  "ae_pp": 0.7222,
+                  "ape_pct": 20.12,
+                  "basis_used": "Laba setelah pajak dibagi rata-rata total aset [rata-rata 2023-2024]"
+                },
+                "2025": {
+                  "value_pct": 2.5108,
+                  "official_pct": 3.19,
+                  "ae_pp": 0.6792,
+                  "ape_pct": 21.29,
+                  "basis_used": "Laba setelah pajak dibagi rata-rata total aset [rata-rata 2024-2025]"
+                }
+              }
+            },
+            "ROE": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 1.0711,
+              "mape_pct": 4.32,
+              "classification": "akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 26.1501,
+                  "official_pct": 27.31,
+                  "ae_pp": 1.1599,
+                  "ape_pct": 4.25,
+                  "basis_used": "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2022-2023]"
+                },
+                "2024": {
+                  "value_pct": 23.2618,
+                  "official_pct": 24.19,
+                  "ae_pp": 0.9282,
+                  "ape_pct": 3.84,
+                  "basis_used": "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2023-2024]"
+                },
+                "2025": {
+                  "value_pct": 22.0248,
+                  "official_pct": 23.15,
+                  "ae_pp": 1.1252,
+                  "ape_pct": 4.86,
+                  "basis_used": "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2024-2025]"
+                }
+              }
+            },
+            "NIM": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.2675,
+              "mape_pct": 5.44,
+              "classification": "kurang_akurat",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "value_pct": 4.9475,
+                  "official_pct": 5.25,
+                  "ae_pp": 0.3025,
+                  "ape_pct": 5.76,
+                  "basis_used": "Pendapatan bunga neto dibagi aset produktif (saldo akhir) [saldo akhir 2023]"
+                },
+                "2024": {
+                  "value_pct": 4.7203,
+                  "official_pct": 4.93,
+                  "ae_pp": 0.2097,
+                  "ape_pct": 4.25,
+                  "basis_used": "Pendapatan bunga neto dibagi aset produktif (saldo akhir) [saldo akhir 2024]"
+                },
+                "2025": {
+                  "value_pct": 4.2997,
+                  "official_pct": 4.59,
+                  "ae_pp": 0.2903,
+                  "ape_pct": 6.32,
+                  "basis_used": "Pendapatan bunga neto dibagi aset produktif (saldo akhir) [saldo akhir 2025]"
+                }
+              }
+            },
+            "NPL": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.0051,
+              "mape_pct": 0.51,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 1.013,
+                  "official_pct": 1.02,
+                  "ae_pp": 0.007,
+                  "ape_pct": 0.69,
+                  "basis_used": "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2023]"
+                },
+                "2024": {
+                  "value_pct": 0.962,
+                  "official_pct": 0.97,
+                  "ae_pp": 0.008,
+                  "ape_pct": 0.82,
+                  "basis_used": "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2024]"
+                },
+                "2025": {
+                  "value_pct": 0.9597,
+                  "official_pct": 0.96,
+                  "ae_pp": 0.0003,
+                  "ape_pct": 0.03,
+                  "basis_used": "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2025]"
+                }
+              }
+            },
+            "LDR": {
+              "n_ok": 3,
+              "n_total": 3,
+              "mae_pp": 0.6283,
+              "mape_pct": 0.69,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "value_pct": 87.4123,
+                  "official_pct": 86.75,
+                  "ae_pp": 0.6623,
+                  "ape_pct": 0.76,
+                  "basis_used": "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2023]"
+                },
+                "2024": {
+                  "value_pct": 98.786,
+                  "official_pct": 98.04,
+                  "ae_pp": 0.746,
+                  "ape_pct": 0.76,
+                  "basis_used": "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2024]"
+                },
+                "2025": {
+                  "value_pct": 89.3967,
+                  "official_pct": 88.92,
+                  "ae_pp": 0.4767,
+                  "ape_pct": 0.54,
+                  "basis_used": "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2025]"
+                }
+              }
+            }
+          }
+        }
+      },
+      "layer2_e2e": {
+        "seojk_unified": {
+          "n_runs": 5,
+          "ratios_passed_5pct": 1,
+          "ratios_computed_all_years": 4,
+          "avg_mape_pct": 24.1,
+          "avg_mape_all_runs_pct": 19.98,
+          "by_ratio": {
+            "CAR": {
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0,
+              "mae_pp": 0.0013,
+              "mape_pct": 0.01,
+              "mae_all_runs_pp": 0.0013,
+              "mape_all_runs_pct": 0.01,
+              "mape_run_mean_pct": 0.01,
+              "mape_run_std_pct": 0.0,
+              "layer1_gt_mape_pct": 0.01,
+              "extraction_delta_mape_pp": 0.0,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 21.4812,
+                  "std_pct": 0.0,
+                  "min_pct": 21.4812,
+                  "max_pct": 21.4812,
+                  "official_pct": 21.48,
+                  "ae_pp": 0.0012,
+                  "ape_pct": 0.01,
+                  "ae_of_mean_pp": 0.0012,
+                  "ape_of_mean_pct": 0.01,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 20.101,
+                  "std_pct": 0.0,
+                  "min_pct": 20.101,
+                  "max_pct": 20.101,
+                  "official_pct": 20.1,
+                  "ae_pp": 0.001,
+                  "ape_pct": 0.0,
+                  "ae_of_mean_pp": 0.001,
+                  "ape_of_mean_pct": 0.0,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 19.3583,
+                  "std_pct": 0.0,
+                  "min_pct": 19.3583,
+                  "max_pct": 19.3583,
+                  "official_pct": 19.36,
+                  "ae_pp": 0.0017,
+                  "ape_pct": 0.01,
+                  "ae_of_mean_pp": 0.0017,
+                  "ape_of_mean_pct": 0.01,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            },
+            "ROA": {
+              "n_ok_total": 6,
+              "n_possible_total": 15,
+              "n_years_ok": 2,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0319,
+              "mae_pp": 2.495,
+              "mape_pct": 63.38,
+              "mae_all_runs_pp": 1.4749,
+              "mape_all_runs_pct": 39.04,
+              "mape_run_mean_pct": 34.49,
+              "mape_run_std_pct": 15.26,
+              "layer1_gt_mape_pct": 3.0,
+              "extraction_delta_mape_pp": 60.38,
+              "classification": "kurang_akurat",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "n_ok": 1,
+                  "n_runs": 5,
+                  "mean_pct": 0.0047,
+                  "std_pct": 0.0,
+                  "min_pct": 0.0047,
+                  "max_pct": 0.0047,
+                  "official_pct": 4.03,
+                  "ae_pp": 4.0253,
+                  "ape_pct": 99.88,
+                  "ae_of_mean_pp": 4.0253,
+                  "ape_of_mean_pct": 99.88,
+                  "ape_std_pct": 0.0,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Bank saja / Konsolidasian (rata-rata total aset, standar SEOJK PBT) [saldo akhir 2023]": 4,
+                    "Bank saja / Konsolidasian (rata-rata total aset, standar SEOJK PBT) [rata-rata 2022-2023]": 1
+                  },
+                  "missing_counts": {
+                    "total_assets_bank[2023]": 4
+                  }
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 2.6252,
+                  "std_pct": 0.0639,
+                  "min_pct": 2.5966,
+                  "max_pct": 2.7394,
+                  "official_pct": 3.59,
+                  "ae_pp": 0.9648,
+                  "ape_pct": 26.88,
+                  "ae_of_mean_pp": 0.9648,
+                  "ape_of_mean_pct": 26.87,
+                  "ape_std_pct": 1.78,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Bank saja / Konsolidasian (rata-rata total aset, standar SEOJK PBT) [ending_balance_fallback]": 4,
+                    "Bank saja / Konsolidasian (rata-rata total aset, standar SEOJK PBT) [rata-rata 2023-2024]": 1
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 0,
+                  "n_runs": 5,
+                  "mean_pct": null,
+                  "std_pct": null,
+                  "min_pct": null,
+                  "max_pct": null,
+                  "official_pct": 3.19,
+                  "ae_pp": null,
+                  "ape_pct": null,
+                  "ae_of_mean_pp": null,
+                  "ape_of_mean_pct": null,
+                  "ape_std_pct": null,
+                  "classification": "tidak_terhitung",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Bank saja / Konsolidasian (rata-rata total aset, standar SEOJK PBT) [rata-rata 2024-2025]": 5
+                  },
+                  "missing_counts": {
+                    "profit_before_tax_bank[2025]": 5
+                  }
+                }
+              }
+            },
+            "ROE": {
+              "n_ok_total": 12,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.9878,
+              "mae_pp": 1.3945,
+              "mape_pct": 5.71,
+              "mae_all_runs_pp": 1.2193,
+              "mape_all_runs_pct": 4.88,
+              "mape_run_mean_pct": 4.71,
+              "mape_run_std_pct": 1.35,
+              "layer1_gt_mape_pct": 4.32,
+              "extraction_delta_mape_pp": 1.39,
+              "classification": "kurang_akurat",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 26.1501,
+                  "std_pct": 0.0,
+                  "min_pct": 26.1501,
+                  "max_pct": 26.1501,
+                  "official_pct": 27.31,
+                  "ae_pp": 1.1599,
+                  "ape_pct": 4.25,
+                  "ae_of_mean_pp": 1.1599,
+                  "ape_of_mean_pct": 4.25,
+                  "ape_std_pct": 0.0,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2022-2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 23.2618,
+                  "std_pct": 0.0,
+                  "min_pct": 23.2618,
+                  "max_pct": 23.2618,
+                  "official_pct": 24.19,
+                  "ae_pp": 0.9282,
+                  "ape_pct": 3.84,
+                  "ae_of_mean_pp": 0.9282,
+                  "ape_of_mean_pct": 3.84,
+                  "ape_std_pct": 0.0,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2023-2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 2,
+                  "n_runs": 5,
+                  "mean_pct": 24.1201,
+                  "std_pct": 2.9633,
+                  "min_pct": 22.0248,
+                  "max_pct": 26.2155,
+                  "official_pct": 23.15,
+                  "ae_pp": 2.0953,
+                  "ape_pct": 9.05,
+                  "ae_of_mean_pp": 0.9701,
+                  "ape_of_mean_pct": 4.19,
+                  "ape_std_pct": 5.93,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2024-2025]": 5
+                  },
+                  "missing_counts": {
+                    "net_income_bank[2025]": 3
+                  }
+                }
+              }
+            },
+            "NIM": {
+              "n_ok_total": 0,
+              "n_possible_total": 15,
+              "n_years_ok": 0,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": null,
+              "mae_pp": null,
+              "mape_pct": null,
+              "mae_all_runs_pp": null,
+              "mape_all_runs_pct": null,
+              "mape_run_mean_pct": null,
+              "mape_run_std_pct": null,
+              "layer1_gt_mape_pct": 1.09,
+              "extraction_delta_mape_pp": null,
+              "classification": "tidak_terhitung",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "n_ok": 0,
+                  "n_runs": 5,
+                  "mean_pct": null,
+                  "std_pct": null,
+                  "min_pct": null,
+                  "max_pct": null,
+                  "official_pct": 5.25,
+                  "ae_pp": null,
+                  "ape_pct": null,
+                  "ae_of_mean_pp": null,
+                  "ape_of_mean_pct": null,
+                  "ape_std_pct": null,
+                  "classification": "tidak_terhitung",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Pendapatan bunga neto dibagi rata-rata aset produktif [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {
+                    "earning_assets[2023]": 5
+                  }
+                },
+                "2024": {
+                  "n_ok": 0,
+                  "n_runs": 5,
+                  "mean_pct": null,
+                  "std_pct": null,
+                  "min_pct": null,
+                  "max_pct": null,
+                  "official_pct": 4.93,
+                  "ae_pp": null,
+                  "ape_pct": null,
+                  "ae_of_mean_pp": null,
+                  "ape_of_mean_pct": null,
+                  "ape_std_pct": null,
+                  "classification": "tidak_terhitung",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Pendapatan bunga neto dibagi rata-rata aset produktif [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {
+                    "earning_assets[2024]": 5
+                  }
+                },
+                "2025": {
+                  "n_ok": 0,
+                  "n_runs": 5,
+                  "mean_pct": null,
+                  "std_pct": null,
+                  "min_pct": null,
+                  "max_pct": null,
+                  "official_pct": 4.59,
+                  "ae_pp": null,
+                  "ape_pct": null,
+                  "ae_of_mean_pp": null,
+                  "ape_of_mean_pct": null,
+                  "ape_std_pct": null,
+                  "classification": "tidak_terhitung",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Pendapatan bunga neto dibagi rata-rata aset produktif [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {
+                    "net_interest_income_bank[2025]": 3,
+                    "earning_assets[2025]": 5
+                  }
+                }
+              }
+            },
+            "NPL": {
+              "n_ok_total": 11,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.3732,
+              "mae_pp": 0.3242,
+              "mape_pct": 31.8,
+              "mae_all_runs_pp": 0.3527,
+              "mape_all_runs_pct": 34.6,
+              "mape_run_mean_pct": 34.77,
+              "mape_run_std_pct": 20.25,
+              "layer1_gt_mape_pct": 0.51,
+              "extraction_delta_mape_pp": 31.29,
+              "classification": "kurang_akurat",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "n_ok": 4,
+                  "n_runs": 5,
+                  "mean_pct": 0.9786,
+                  "std_pct": 1.1064,
+                  "min_pct": 0.0204,
+                  "max_pct": 1.9367,
+                  "official_pct": 1.02,
+                  "ae_pp": 0.9582,
+                  "ape_pct": 93.94,
+                  "ae_of_mean_pp": 0.0414,
+                  "ape_of_mean_pct": 4.06,
+                  "ape_std_pct": 4.69,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {
+                    "gross_loans_bank[2023]": 1
+                  }
+                },
+                "2024": {
+                  "n_ok": 2,
+                  "n_runs": 5,
+                  "mean_pct": 0.962,
+                  "std_pct": 0.0,
+                  "min_pct": 0.962,
+                  "max_pct": 0.962,
+                  "official_pct": 0.97,
+                  "ae_pp": 0.008,
+                  "ape_pct": 0.82,
+                  "ae_of_mean_pp": 0.008,
+                  "ape_of_mean_pct": 0.82,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {
+                    "gross_loans_bank[2024]": 3
+                  }
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 0.9537,
+                  "std_pct": 0.0133,
+                  "min_pct": 0.9299,
+                  "max_pct": 0.9597,
+                  "official_pct": 0.96,
+                  "ae_pp": 0.0063,
+                  "ape_pct": 0.65,
+                  "ae_of_mean_pp": 0.0063,
+                  "ape_of_mean_pct": 0.66,
+                  "ape_std_pct": 1.39,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            },
+            "LDR": {
+              "n_ok_total": 11,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.4276,
+              "mae_pp": 17.0618,
+              "mape_pct": 19.62,
+              "mae_all_runs_pp": 18.5727,
+              "mape_all_runs_pct": 21.38,
+              "mape_run_mean_pct": 21.57,
+              "mape_run_std_pct": 12.47,
+              "layer1_gt_mape_pct": 0.69,
+              "extraction_delta_mape_pp": 18.93,
+              "classification": "kurang_akurat",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "n_ok": 4,
+                  "n_runs": 5,
+                  "mean_pct": 136.1389,
+                  "std_pct": 0.0,
+                  "min_pct": 136.1389,
+                  "max_pct": 136.1389,
+                  "official_pct": 86.75,
+                  "ae_pp": 49.3889,
+                  "ape_pct": 56.93,
+                  "ae_of_mean_pp": 49.3889,
+                  "ape_of_mean_pct": 56.93,
+                  "ape_std_pct": 0.0,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {
+                    "gross_loans_bank[2023]": 1,
+                    "deposits_bank[2023]": 1
+                  }
+                },
+                "2024": {
+                  "n_ok": 2,
+                  "n_runs": 5,
+                  "mean_pct": 98.786,
+                  "std_pct": 0.0,
+                  "min_pct": 98.786,
+                  "max_pct": 98.786,
+                  "official_pct": 98.04,
+                  "ae_pp": 0.746,
+                  "ape_pct": 0.76,
+                  "ae_of_mean_pp": 0.746,
+                  "ape_of_mean_pct": 0.76,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {
+                    "gross_loans_bank[2024]": 3,
+                    "deposits_bank[2024]": 3
+                  }
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 89.9704,
+                  "std_pct": 1.2827,
+                  "min_pct": 89.3967,
+                  "max_pct": 92.265,
+                  "official_pct": 88.92,
+                  "ae_pp": 1.0504,
+                  "ape_pct": 1.18,
+                  "ae_of_mean_pp": 1.0504,
+                  "ape_of_mean_pct": 1.18,
+                  "ape_std_pct": 1.44,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            }
+          },
+          "flagged_errors": [
+            {
+              "ratio": "ROA",
+              "n_ok_total": 6,
+              "n_possible_total": 15,
+              "layer1_gt_mape_pct": 3.0,
+              "layer2_e2e_mape_pct": 63.38,
+              "mape_run_std_pct": 15.26,
+              "extraction_delta_mape_pp": 60.38,
+              "classification": "kurang_akurat"
+            },
+            {
+              "ratio": "ROE",
+              "n_ok_total": 12,
+              "n_possible_total": 15,
+              "layer1_gt_mape_pct": 4.32,
+              "layer2_e2e_mape_pct": 5.71,
+              "mape_run_std_pct": 1.35,
+              "extraction_delta_mape_pp": 1.39,
+              "classification": "kurang_akurat"
+            },
+            {
+              "ratio": "NIM",
+              "n_ok_total": 0,
+              "n_possible_total": 15,
+              "layer1_gt_mape_pct": 1.09,
+              "layer2_e2e_mape_pct": null,
+              "mape_run_std_pct": null,
+              "extraction_delta_mape_pp": null,
+              "classification": "tidak_terhitung"
+            },
+            {
+              "ratio": "NPL",
+              "n_ok_total": 11,
+              "n_possible_total": 15,
+              "layer1_gt_mape_pct": 0.51,
+              "layer2_e2e_mape_pct": 31.8,
+              "mape_run_std_pct": 20.25,
+              "extraction_delta_mape_pp": 31.29,
+              "classification": "kurang_akurat"
+            },
+            {
+              "ratio": "LDR",
+              "n_ok_total": 11,
+              "n_possible_total": 15,
+              "layer1_gt_mape_pct": 0.69,
+              "layer2_e2e_mape_pct": 19.62,
+              "mape_run_std_pct": 12.47,
+              "extraction_delta_mape_pp": 18.93,
+              "classification": "kurang_akurat"
+            }
+          ]
+        },
+        "after_tax_nim_ending": {
+          "n_runs": 5,
+          "ratios_passed_5pct": 1,
+          "ratios_computed_all_years": 5,
+          "avg_mape_pct": 18.16,
+          "avg_mape_all_runs_pct": 19.29,
+          "by_ratio": {
+            "CAR": {
+              "n_ok_total": 15,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.0,
+              "mae_pp": 0.0013,
+              "mape_pct": 0.01,
+              "mae_all_runs_pp": 0.0013,
+              "mape_all_runs_pct": 0.01,
+              "mape_run_mean_pct": 0.01,
+              "mape_run_std_pct": 0.0,
+              "layer1_gt_mape_pct": 0.01,
+              "extraction_delta_mape_pp": 0.0,
+              "classification": "sangat_akurat",
+              "passed_5pct": true,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 21.4812,
+                  "std_pct": 0.0,
+                  "min_pct": 21.4812,
+                  "max_pct": 21.4812,
+                  "official_pct": 21.48,
+                  "ae_pp": 0.0012,
+                  "ape_pct": 0.01,
+                  "ae_of_mean_pp": 0.0012,
+                  "ape_of_mean_pct": 0.01,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 20.101,
+                  "std_pct": 0.0,
+                  "min_pct": 20.101,
+                  "max_pct": 20.101,
+                  "official_pct": 20.1,
+                  "ae_pp": 0.001,
+                  "ape_pct": 0.0,
+                  "ae_of_mean_pp": 0.001,
+                  "ape_of_mean_pct": 0.0,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 19.3583,
+                  "std_pct": 0.0,
+                  "min_pct": 19.3583,
+                  "max_pct": 19.3583,
+                  "official_pct": 19.36,
+                  "ae_pp": 0.0017,
+                  "ape_pct": 0.01,
+                  "ae_of_mean_pp": 0.0017,
+                  "ape_of_mean_pct": 0.01,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (Catatan KPMM — saldo akhir) [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            },
+            "ROA": {
+              "n_ok_total": 8,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.074,
+              "mae_pp": 1.2374,
+              "mape_pct": 33.66,
+              "mae_all_runs_pp": 1.2784,
+              "mape_all_runs_pct": 35.6,
+              "mape_run_mean_pct": 37.72,
+              "mape_run_std_pct": 4.95,
+              "layer1_gt_mape_pct": 21.2,
+              "extraction_delta_mape_pp": 12.46,
+              "classification": "kurang_akurat",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "n_ok": 1,
+                  "n_runs": 5,
+                  "mean_pct": 2.4526,
+                  "std_pct": 0.0,
+                  "min_pct": 2.4526,
+                  "max_pct": 2.4526,
+                  "official_pct": 4.03,
+                  "ae_pp": 1.5774,
+                  "ape_pct": 39.14,
+                  "ae_of_mean_pp": 1.5774,
+                  "ape_of_mean_pct": 39.14,
+                  "ape_std_pct": 0.0,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Laba setelah pajak dibagi rata-rata total aset [saldo akhir 2023]": 4,
+                    "Laba setelah pajak dibagi rata-rata total aset [rata-rata 2022-2023]": 1
+                  },
+                  "missing_counts": {
+                    "total_assets_bank[2023]": 4
+                  }
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 2.13,
+                  "std_pct": 0.0518,
+                  "min_pct": 2.1068,
+                  "max_pct": 2.2226,
+                  "official_pct": 3.59,
+                  "ae_pp": 1.46,
+                  "ape_pct": 40.67,
+                  "ae_of_mean_pp": 1.46,
+                  "ape_of_mean_pct": 40.67,
+                  "ape_std_pct": 1.44,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Laba setelah pajak dibagi rata-rata total aset [ending_balance_fallback]": 4,
+                    "Laba setelah pajak dibagi rata-rata total aset [rata-rata 2023-2024]": 1
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 2,
+                  "n_runs": 5,
+                  "mean_pct": 2.5151,
+                  "std_pct": 0.1703,
+                  "min_pct": 2.3947,
+                  "max_pct": 2.6355,
+                  "official_pct": 3.19,
+                  "ae_pp": 0.6749,
+                  "ape_pct": 21.16,
+                  "ae_of_mean_pp": 0.6749,
+                  "ape_of_mean_pct": 21.16,
+                  "ape_std_pct": 5.34,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Laba setelah pajak dibagi rata-rata total aset [rata-rata 2024-2025]": 5
+                  },
+                  "missing_counts": {
+                    "net_income_bank[2025]": 3
+                  }
+                }
+              }
+            },
+            "ROE": {
+              "n_ok_total": 12,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.9878,
+              "mae_pp": 1.3945,
+              "mape_pct": 5.71,
+              "mae_all_runs_pp": 1.2193,
+              "mape_all_runs_pct": 4.88,
+              "mape_run_mean_pct": 4.71,
+              "mape_run_std_pct": 1.35,
+              "layer1_gt_mape_pct": 4.32,
+              "extraction_delta_mape_pp": 1.39,
+              "classification": "kurang_akurat",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 26.1501,
+                  "std_pct": 0.0,
+                  "min_pct": 26.1501,
+                  "max_pct": 26.1501,
+                  "official_pct": 27.31,
+                  "ae_pp": 1.1599,
+                  "ape_pct": 4.25,
+                  "ae_of_mean_pp": 1.1599,
+                  "ape_of_mean_pct": 4.25,
+                  "ape_std_pct": 0.0,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2022-2023]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2024": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 23.2618,
+                  "std_pct": 0.0,
+                  "min_pct": 23.2618,
+                  "max_pct": 23.2618,
+                  "official_pct": 24.19,
+                  "ae_pp": 0.9282,
+                  "ape_pct": 3.84,
+                  "ae_of_mean_pp": 0.9282,
+                  "ape_of_mean_pct": 3.84,
+                  "ape_std_pct": 0.0,
+                  "classification": "akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2023-2024]": 5
+                  },
+                  "missing_counts": {}
+                },
+                "2025": {
+                  "n_ok": 2,
+                  "n_runs": 5,
+                  "mean_pct": 24.1201,
+                  "std_pct": 2.9633,
+                  "min_pct": 22.0248,
+                  "max_pct": 26.2155,
+                  "official_pct": 23.15,
+                  "ae_pp": 2.0953,
+                  "ape_pct": 9.05,
+                  "ae_of_mean_pp": 0.9701,
+                  "ape_of_mean_pct": 4.19,
+                  "ape_std_pct": 5.93,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Bank saja (rata-rata Modal Inti Tier 1) [rata-rata 2024-2025]": 5
+                  },
+                  "missing_counts": {
+                    "net_income_bank[2025]": 3
+                  }
+                }
+              }
+            },
+            "NIM": {
+              "n_ok_total": 0,
+              "n_possible_total": 15,
+              "n_years_ok": 0,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": null,
+              "mae_pp": null,
+              "mape_pct": null,
+              "mae_all_runs_pp": null,
+              "mape_all_runs_pct": null,
+              "mape_run_mean_pct": null,
+              "mape_run_std_pct": null,
+              "layer1_gt_mape_pct": 5.44,
+              "extraction_delta_mape_pp": null,
+              "classification": "tidak_terhitung",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "n_ok": 0,
+                  "n_runs": 5,
+                  "mean_pct": null,
+                  "std_pct": null,
+                  "min_pct": null,
+                  "max_pct": null,
+                  "official_pct": 5.25,
+                  "ae_pp": null,
+                  "ape_pct": null,
+                  "ae_of_mean_pp": null,
+                  "ape_of_mean_pct": null,
+                  "ape_std_pct": null,
+                  "classification": "tidak_terhitung",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Pendapatan bunga neto dibagi aset produktif (saldo akhir) [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {
+                    "earning_assets[2023]": 5
+                  }
+                },
+                "2024": {
+                  "n_ok": 0,
+                  "n_runs": 5,
+                  "mean_pct": null,
+                  "std_pct": null,
+                  "min_pct": null,
+                  "max_pct": null,
+                  "official_pct": 4.93,
+                  "ae_pp": null,
+                  "ape_pct": null,
+                  "ae_of_mean_pp": null,
+                  "ape_of_mean_pct": null,
+                  "ape_std_pct": null,
+                  "classification": "tidak_terhitung",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Pendapatan bunga neto dibagi aset produktif (saldo akhir) [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {
+                    "earning_assets[2024]": 5
+                  }
+                },
+                "2025": {
+                  "n_ok": 0,
+                  "n_runs": 5,
+                  "mean_pct": null,
+                  "std_pct": null,
+                  "min_pct": null,
+                  "max_pct": null,
+                  "official_pct": 4.59,
+                  "ae_pp": null,
+                  "ape_pct": null,
+                  "ae_of_mean_pp": null,
+                  "ape_of_mean_pct": null,
+                  "ape_std_pct": null,
+                  "classification": "tidak_terhitung",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Pendapatan bunga neto dibagi aset produktif (saldo akhir) [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {
+                    "net_interest_income_bank[2025]": 3,
+                    "earning_assets[2025]": 5
+                  }
+                }
+              }
+            },
+            "NPL": {
+              "n_ok_total": 11,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.3732,
+              "mae_pp": 0.3242,
+              "mape_pct": 31.8,
+              "mae_all_runs_pp": 0.3527,
+              "mape_all_runs_pct": 34.6,
+              "mape_run_mean_pct": 34.77,
+              "mape_run_std_pct": 20.25,
+              "layer1_gt_mape_pct": 0.51,
+              "extraction_delta_mape_pp": 31.29,
+              "classification": "kurang_akurat",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "n_ok": 4,
+                  "n_runs": 5,
+                  "mean_pct": 0.9786,
+                  "std_pct": 1.1064,
+                  "min_pct": 0.0204,
+                  "max_pct": 1.9367,
+                  "official_pct": 1.02,
+                  "ae_pp": 0.9582,
+                  "ape_pct": 93.94,
+                  "ae_of_mean_pp": 0.0414,
+                  "ape_of_mean_pct": 4.06,
+                  "ape_std_pct": 4.69,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {
+                    "gross_loans_bank[2023]": 1
+                  }
+                },
+                "2024": {
+                  "n_ok": 2,
+                  "n_runs": 5,
+                  "mean_pct": 0.962,
+                  "std_pct": 0.0,
+                  "min_pct": 0.962,
+                  "max_pct": 0.962,
+                  "official_pct": 0.97,
+                  "ae_pp": 0.008,
+                  "ape_pct": 0.82,
+                  "ae_of_mean_pp": 0.008,
+                  "ape_of_mean_pct": 0.82,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {
+                    "gross_loans_bank[2024]": 3
+                  }
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 0.9537,
+                  "std_pct": 0.0133,
+                  "min_pct": 0.9299,
+                  "max_pct": 0.9597,
+                  "official_pct": 0.96,
+                  "ae_pp": 0.0063,
+                  "ape_pct": 0.65,
+                  "ae_of_mean_pp": 0.0063,
+                  "ape_of_mean_pct": 0.66,
+                  "ape_std_pct": 1.39,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (NPL bruto KL+D+Macet dibagi kredit bruto Bank) [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            },
+            "LDR": {
+              "n_ok_total": 11,
+              "n_possible_total": 15,
+              "n_years_ok": 3,
+              "n_years_total": 3,
+              "mean_inter_run_std_pp": 0.4276,
+              "mae_pp": 17.0618,
+              "mape_pct": 19.62,
+              "mae_all_runs_pp": 18.5727,
+              "mape_all_runs_pct": 21.38,
+              "mape_run_mean_pct": 21.57,
+              "mape_run_std_pct": 12.47,
+              "layer1_gt_mape_pct": 0.69,
+              "extraction_delta_mape_pp": 18.93,
+              "classification": "kurang_akurat",
+              "passed_5pct": false,
+              "by_year": {
+                "2023": {
+                  "n_ok": 4,
+                  "n_runs": 5,
+                  "mean_pct": 136.1389,
+                  "std_pct": 0.0,
+                  "min_pct": 136.1389,
+                  "max_pct": 136.1389,
+                  "official_pct": 86.75,
+                  "ae_pp": 49.3889,
+                  "ape_pct": 56.93,
+                  "ae_of_mean_pp": 49.3889,
+                  "ape_of_mean_pct": 56.93,
+                  "ape_std_pct": 0.0,
+                  "classification": "kurang_akurat",
+                  "passed_5pct": false,
+                  "basis_counts": {
+                    "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2023]": 5
+                  },
+                  "missing_counts": {
+                    "gross_loans_bank[2023]": 1,
+                    "deposits_bank[2023]": 1
+                  }
+                },
+                "2024": {
+                  "n_ok": 2,
+                  "n_runs": 5,
+                  "mean_pct": 98.786,
+                  "std_pct": 0.0,
+                  "min_pct": 98.786,
+                  "max_pct": 98.786,
+                  "official_pct": 98.04,
+                  "ae_pp": 0.746,
+                  "ape_pct": 0.76,
+                  "ae_of_mean_pp": 0.746,
+                  "ape_of_mean_pct": 0.76,
+                  "ape_std_pct": 0.0,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2024]": 5
+                  },
+                  "missing_counts": {
+                    "gross_loans_bank[2024]": 3,
+                    "deposits_bank[2024]": 3
+                  }
+                },
+                "2025": {
+                  "n_ok": 5,
+                  "n_runs": 5,
+                  "mean_pct": 89.9704,
+                  "std_pct": 1.2827,
+                  "min_pct": 89.3967,
+                  "max_pct": 92.265,
+                  "official_pct": 88.92,
+                  "ae_pp": 1.0504,
+                  "ape_pct": 1.18,
+                  "ae_of_mean_pp": 1.0504,
+                  "ape_of_mean_pct": 1.18,
+                  "ape_std_pct": 1.44,
+                  "classification": "sangat_akurat",
+                  "passed_5pct": true,
+                  "basis_counts": {
+                    "Bank saja (kredit bruto Bank dibagi DPK Bank) [saldo akhir 2025]": 5
+                  },
+                  "missing_counts": {}
+                }
+              }
+            }
+          },
+          "flagged_errors": [
+            {
+              "ratio": "ROA",
+              "n_ok_total": 8,
+              "n_possible_total": 15,
+              "layer1_gt_mape_pct": 21.2,
+              "layer2_e2e_mape_pct": 33.66,
+              "mape_run_std_pct": 4.95,
+              "extraction_delta_mape_pp": 12.46,
+              "classification": "kurang_akurat"
+            },
+            {
+              "ratio": "ROE",
+              "n_ok_total": 12,
+              "n_possible_total": 15,
+              "layer1_gt_mape_pct": 4.32,
+              "layer2_e2e_mape_pct": 5.71,
+              "mape_run_std_pct": 1.35,
+              "extraction_delta_mape_pp": 1.39,
+              "classification": "kurang_akurat"
+            },
+            {
+              "ratio": "NIM",
+              "n_ok_total": 0,
+              "n_possible_total": 15,
+              "layer1_gt_mape_pct": 5.44,
+              "layer2_e2e_mape_pct": null,
+              "mape_run_std_pct": null,
+              "extraction_delta_mape_pp": null,
+              "classification": "tidak_terhitung"
+            },
+            {
+              "ratio": "NPL",
+              "n_ok_total": 11,
+              "n_possible_total": 15,
+              "layer1_gt_mape_pct": 0.51,
+              "layer2_e2e_mape_pct": 31.8,
+              "mape_run_std_pct": 20.25,
+              "extraction_delta_mape_pp": 31.29,
+              "classification": "kurang_akurat"
+            },
+            {
+              "ratio": "LDR",
+              "n_ok_total": 11,
+              "n_possible_total": 15,
+              "layer1_gt_mape_pct": 0.69,
+              "layer2_e2e_mape_pct": 19.62,
+              "mape_run_std_pct": 12.47,
+              "extraction_delta_mape_pp": 18.93,
+              "classification": "kurang_akurat"
+            }
+          ]
+        }
+      },
+      "metric_diagnostics": {
+        "ckpn_loans_bank": {
+          "2022": {
+            "gt_million_idr": 54267417.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 42323522.0,
+            "n_ok": 4,
+            "n_runs": 5,
+            "mean_million_idr": 43486573.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 2.75,
+            "max_ape_pct": 2.75,
+            "top_pages": [
+              852
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 38257611.0,
+            "n_ok": 2,
+            "n_runs": 5,
+            "mean_million_idr": 38257611.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1714
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 36284414.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 40984147.2,
+            "std_million_idr": 6435374.72,
+            "mean_ape_pct": 12.95,
+            "max_ape_pct": 32.38,
+            "top_pages": [
+              1456,
+              36
+            ]
+          }
+        },
+        "deposits_bank": {
+          "2022": {
+            "gt_million_idr": 1193164326.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 1242145598.0,
+            "n_ok": 4,
+            "n_runs": 5,
+            "mean_million_idr": 1242145598.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1503
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 1326887854.0,
+            "n_ok": 2,
+            "n_runs": 5,
+            "mean_million_idr": 1326887854.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1715,
+              1716
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 1674679144.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1674679144.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1457,
+              1458
+            ]
+          }
+        },
+        "earning_assets": {
+          "2022": {
+            "gt_million_idr": 1324251261.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 1439648199.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2024": {
+            "gt_million_idr": 1606455142.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2025": {
+            "gt_million_idr": 1821080198.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          }
+        },
+        "gross_loans_bank": {
+          "2022": {
+            "gt_million_idr": 932639051.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 1085787427.0,
+            "n_ok": 4,
+            "n_runs": 5,
+            "mean_million_idr": 1691043965.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 55.74,
+            "max_ape_pct": 55.74,
+            "top_pages": [
+              852
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 1310779402.0,
+            "n_ok": 2,
+            "n_runs": 5,
+            "mean_million_idr": 1310779402.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1714
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 1497108664.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1506715413.4,
+            "std_million_idr": 21481344.7,
+            "mean_ape_pct": 0.64,
+            "max_ape_pct": 3.21,
+            "top_pages": [
+              1456
+            ]
+          }
+        },
+        "net_income": {
+          "2022": {
+            "gt_million_idr": 44952368.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 60051870.0,
+            "n_ok": 3,
+            "n_runs": 5,
+            "mean_million_idr": 60051870.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1079
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 61165121.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 61165121.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              33
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 61346133.0,
+            "n_ok": 1,
+            "n_runs": 5,
+            "mean_million_idr": 61346133.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              347
+            ]
+          }
+        },
+        "net_income_bank": {
+          "2022": {
+            "gt_million_idr": 37692426.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 51096878.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 51096878.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1506,
+              1507
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 51135963.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 51135963.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1718
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 51539726.0,
+            "n_ok": 1,
+            "n_runs": 5,
+            "mean_million_idr": 51539726.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1460,
+              1461
+            ]
+          }
+        },
+        "net_interest_income": {
+          "2022": {
+            "gt_million_idr": 87903354.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 95886574.0,
+            "n_ok": 3,
+            "n_runs": 5,
+            "mean_million_idr": 95886574.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1078
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 101756920.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2025": {
+            "gt_million_idr": 106210035.0,
+            "n_ok": 1,
+            "n_runs": 5,
+            "mean_million_idr": 106210035.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              347
+            ]
+          }
+        },
+        "net_interest_income_bank": {
+          "2022": {
+            "gt_million_idr": 65105537.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 71226722.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 71226722.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1506,
+              1507
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 75829984.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 75829984.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1718
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 78300753.0,
+            "n_ok": 1,
+            "n_runs": 5,
+            "mean_million_idr": 78300753.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1460,
+              1461
+            ]
+          }
+        },
+        "npl_amount_bank": {
+          "2022": {
+            "gt_million_idr": 17443642.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 10999536.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 19788024.4,
+            "std_million_idr": 17748636.73,
+            "mean_ape_pct": 157.39,
+            "max_ape_pct": 197.74,
+            "top_pages": [
+              380
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 12609239.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 12609239.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              428
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 14367697.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 14367697.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              354
+            ]
+          }
+        },
+        "profit_before_tax": {
+          "2022": {
+            "gt_million_idr": 56377726.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 74684881.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2024": {
+            "gt_million_idr": 76403486.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2025": {
+            "gt_million_idr": 76417563.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          }
+        },
+        "profit_before_tax_bank": {
+          "2022": {
+            "gt_million_idr": 46778433.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 62787209.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 98094.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 99.84,
+            "max_ape_pct": 99.84,
+            "top_pages": [
+              1506,
+              1507
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 63026222.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 63026222.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1718
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 63464981.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          }
+        },
+        "rwa_bank": {
+          "2022": {
+            "gt_million_idr": 986051285.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 1033407212.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1033407212.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              402
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 1215157443.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1215157443.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1701
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 1308455053.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 1308455053.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1432
+            ]
+          }
+        },
+        "tier1_capital_bank": {
+          "2022": {
+            "gt_million_idr": 181072852.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 181072852.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              402
+            ]
+          },
+          "2023": {
+            "gt_million_idr": 209724274.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 209724274.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              402
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 229932670.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 229932670.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1701
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 238082036.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 238082036.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1432
+            ]
+          }
+        },
+        "total_assets": {
+          "2022": {
+            "gt_million_idr": 1992544687.0,
+            "n_ok": 4,
+            "n_runs": 5,
+            "mean_million_idr": 1992544687.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1072
+            ]
+          },
+          "2023": {
+            "gt_million_idr": 2174219449.0,
+            "n_ok": 1,
+            "n_runs": 5,
+            "mean_million_idr": 2174219449.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1077
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 2427223262.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 2427223262.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              30
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 2829948026.0,
+            "n_ok": 1,
+            "n_runs": 5,
+            "mean_million_idr": 2829948026.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              36
+            ]
+          }
+        },
+        "total_assets_bank": {
+          "2022": {
+            "gt_million_idr": 1570332063.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 1688850385.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2024": {
+            "gt_million_idr": 1877321726.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2025": {
+            "gt_million_idr": 2228096582.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 2157941610.8,
+            "std_million_idr": 156871284.56,
+            "mean_ape_pct": 3.15,
+            "max_ape_pct": 15.74,
+            "top_pages": [
+              1456
+            ]
+          }
+        },
+        "total_capital_bank": {
+          "2022": {
+            "gt_million_idr": 191844453.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 221988279.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 221988279.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              402
+            ]
+          },
+          "2024": {
+            "gt_million_idr": 244258632.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 244258632.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1701
+            ]
+          },
+          "2025": {
+            "gt_million_idr": 253294877.0,
+            "n_ok": 5,
+            "n_runs": 5,
+            "mean_million_idr": 253294877.0,
+            "std_million_idr": 0.0,
+            "mean_ape_pct": 0.0,
+            "max_ape_pct": 0.0,
+            "top_pages": [
+              1432
+            ]
+          }
+        },
+        "total_equity": {
+          "2022": {
+            "gt_million_idr": 252245455.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2023": {
+            "gt_million_idr": 287494962.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2024": {
+            "gt_million_idr": 313474681.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          },
+          "2025": {
+            "gt_million_idr": 327401998.0,
+            "n_ok": 0,
+            "n_runs": 5,
+            "mean_million_idr": null,
+            "std_million_idr": null,
+            "mean_ape_pct": null,
+            "max_ape_pct": null,
+            "top_pages": []
+          }
+        }
+      }
+    }
+  }
+}

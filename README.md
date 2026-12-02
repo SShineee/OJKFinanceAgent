@@ -66,11 +66,12 @@ flowchart LR
 | **Minggu 15** | **Orkestrasi LangGraph** (`StateGraph` paralel, conditional retry, timing, diagram Bab 4, E2E) | **Selesai** | [docs/PANDUAN_MINGGU15.md](docs/PANDUAN_MINGGU15.md) |
 | **Minggu 16** | **Baseline Single-Agent + Bot Telegram** (`Local Bot API Server`) — **GATE 5** | **LULUS (Feature Freeze)** | [docs/PANDUAN_MINGGU16.md](docs/PANDUAN_MINGGU16.md) |
 | **Minggu 17–18** | **Pengujian Skenario 1: Evaluasi RAGAS** (30 Q&A, judge Google beda penyedia, analisis error, grafik) | **Selesai** | [docs/PANDUAN_MINGGU17-18.md](docs/PANDUAN_MINGGU17-18.md) |
-| **Minggu 19–20** | Pengujian Skenario 2 (MAPE 5× run BBCA & BMRI) & Skenario 3 (Multi-Agent vs Single-Agent) | Berikutnya *(Skenario 2 MAPE)* | [docs/ROADMAP.md](docs/ROADMAP.md) |
+| **Minggu 19** | **Pengujian Skenario 2: Akurasi Rasio (MAPE)** (6 rasio × 3 tahun × 5 run BBCA & BMRI, analisis error) | **Selesai** | [docs/PANDUAN_MINGGU19.md](docs/PANDUAN_MINGGU19.md) |
+| **Minggu 20** | Pengujian Skenario 3: Perbandingan Multi-Agent vs Single-Agent (10 query × 3 run + rubrik blind) | Berikutnya *(Skenario 3)* | [docs/ROADMAP.md](docs/ROADMAP.md) |
 
 ---
 
-## Ringkasan Capaian Terverifikasi (Minggu 1–18)
+## Ringkasan Capaian Terverifikasi (Minggu 1–19)
 
 Seluruh angka di bawah berasal dari skrip evaluasi & pemeriksaan otomatis yang tersimpan di folder [`results/`](results/):
 
@@ -85,6 +86,7 @@ Seluruh angka di bawah berasal dari skrip evaluasi & pemeriksaan otomatis yang t
 | **Orkestrasi LangGraph (E2E)** | Uji live penuh **BBCA 2025**: **`6/6` rasio**, `44` sitasi hal., `5` URL, *wall-clock* **`29,70 s`** vs `39,05 s` serial (**hemat paralel `9,36 s` / `24,0%`**); diagram PNG resmi ter-ekspor; 5/5 uji negatif lolos | `results/graph_architecture.png`, `results/timing.csv`, `results/e2e_report_bbca_2025.md`, `results/check_graph.json` |
 | **Baseline Single-Agent & Bot Telegram (GATE 5)** | Baseline BBCA 2025: `48,13 s`, `9` panggilan, `62.508` tok (Multi-Agent **38,3% lebih cepat**); Bot Telegram + Docker Local Bot API (`R18`) lulus uji live BBCA `2023–2025`, bank baru **BJBR 2025**, & bank syariah **BRIS 2025** | `results/baseline_report_bbca_2025.md`, `results/check_baseline.json`, `results/sample_chart_bbca_2023_2025.png`, `results/timing.csv` |
 | **Skenario 1: Evaluasi RAGAS (`n=30`, `0` `NaN`)** | Judge Google (`gemini-3.5-flash-lite` + `models/gemini-embedding-001`): **Faithfulness `0,8453`** ✅ (BBCA `0,8541` vs BMRI `0,8276`), **Answer Relevancy `0,8380`** ✅ (`0,8669` tanpa outlier `qa20`), **Context Recall `0,6833`** (`kontekstual 0,8750` ✅), **Context Precision `0,3250`** | `results/ragas_scores.csv`, `results/ragas_summary.json`, `results/ragas_error_analysis.md`, `results/ragas_chart.png`, `results/ragas_breakdown_chart.png` |
+| **Skenario 2: Akurasi Rasio MAPE (5× Run)** | **BBCA (Dev):** `5/6` <5% SEOJK (`5,34%`; sensitivitas fn.9 **`6/6` <5%**, **`1,66%`**, `RunStd ≤ 0,50%`) · **BMRI (Uji):** L1 GT **`6/6` <5% (`1,60%`)**; L2 E2E `1/6` <5% (`CAR 0,01%` eksak, `NPL/LDR 2024–25 <1,2%`, `NIM` jujur `N/A`, avg `24,10%` akibat `16× HTTP 400` skema & error 2023) | `results/ratio_runs.jsonl`, `results/ratio_eval_summary.json`, `results/ratio_eval_tables.md`, `results/ratio_error_analysis.md`, `results/ratio_mape_chart.png`, `results/ratio_stability_chart.png` |
 
 ---
 
@@ -127,11 +129,12 @@ OJKFinanceAgent/
 │   ├── datasets/                  # Dataset evaluasi terkunci (`ragas_qa.jsonl` 30 pasang, `retrieval_queries*.jsonl`)
 │   ├── retrieval_eval.py          # Evaluasi Dense vs Sparse vs Hybrid + RRF
 │   ├── extraction_eval.py         # Evaluasi GATE 4 akurasi ekstraksi (BBCA & BMRI)
-│   ├── ratio_analyst_eval.py      # Evaluasi MAE/MAPE 2 lapis Financial Analyst Agent
-│   └── ragas_eval.py              # Skenario 1: Evaluator RAGAS 30 Q&A (3-tahap resumable + grafik Bab 4)
+│   ├── ratio_analyst_eval.py      # Evaluasi MAE/MAPE 2 lapis Financial Analyst Agent (Minggu 11–12)
+│   ├── ragas_eval.py              # Skenario 1: Evaluator RAGAS 30 Q&A (3-tahap resumable + grafik Bab 4)
+│   └── ratio_eval.py              # Skenario 2: Evaluator MAPE 6 rasio × 3 tahun × 5 run (BBCA & BMRI terpisah)
 ├── scripts/                       # Skrip verifikasi otomatis (`check_*.py`) & pembangun ground truth
 ├── results/                       # Output JSON/CSV hasil eksperimen, grafik Bab 4, analisis error, & laporan Markdown
-├── docs/                          # ROADMAP & panduan rinci per minggu (`PANDUAN_MINGGU1.md` – `PANDUAN_MINGGU17-18.md`)
+├── docs/                          # ROADMAP & panduan rinci per minggu (`PANDUAN_MINGGU1.md` – `PANDUAN_MINGGU19.md`)
 ├── .env.example                   # Template variabel lingkungan (API key & konfigurasi bot)
 ├── requirements.in                # Daftar paket utama proyek
 └── requirements.txt               # Versi paket terkunci (`uv pip freeze`)
@@ -206,6 +209,7 @@ python scripts\check_graph.py --offline
 python scripts\check_baseline.py --offline
 python scripts\check_telegram_bot.py --offline
 python scripts\check_ragas_eval.py --offline
+python scripts\check_ratio_eval.py --offline
 ```
 
 ### B. Menjalankan Sistem End-to-End & Evaluasi Secara Live
@@ -233,6 +237,10 @@ python -m eval.ragas_eval --check-judge
 python -m eval.ragas_eval --collect
 python -m eval.ragas_eval --score --delay 2.5
 python -m eval.ragas_eval --report
+
+# 6. Evaluasi Skenario 2: Akurasi Rasio MAPE 5x Run (BBCA & BMRI terpisah, resumable)
+python -m eval.ratio_eval --run --all --runs 5 --delay 0.5
+python -m eval.ratio_eval --report
 ```
 
 ---
@@ -242,7 +250,7 @@ python -m eval.ragas_eval --report
 - **Roadmap 24 Minggu & Daftar Risiko (R1–R19):** [docs/ROADMAP.md](docs/ROADMAP.md)
 - **Validasi Rasio OJK/SEOJK & Bahan Bimbingan:** [docs/catatan_validasi_rasio.md](docs/catatan_validasi_rasio.md)
 - **Panduan Implementasi per Fase:**
-  - [Minggu 1](docs/PANDUAN_MINGGU1.md) · [Minggu 2](docs/PANDUAN_MINGGU2.md) · [Minggu 3–4](docs/PANDUAN_MINGGU3.md) · [Minggu 5](docs/PANDUAN_MINGGU5.md) · [Minggu 6](docs/PANDUAN_MINGGU6.md) · [Minggu 7](docs/PANDUAN_MINGGU7.md) · [Minggu 8](docs/PANDUAN_MINGGU8.md) · [Minggu 9–10](docs/PANDUAN_MINGGU9-10.md) · [Minggu 11–12](docs/PANDUAN_MINGGU11-12.md) · [Minggu 13](docs/PANDUAN_MINGGU13.md) · [Minggu 14](docs/PANDUAN_MINGGU14.md) · [Minggu 15](docs/PANDUAN_MINGGU15.md) · [Minggu 16](docs/PANDUAN_MINGGU16.md) · [Minggu 17–18](docs/PANDUAN_MINGGU17-18.md)
+  - [Minggu 1](docs/PANDUAN_MINGGU1.md) · [Minggu 2](docs/PANDUAN_MINGGU2.md) · [Minggu 3–4](docs/PANDUAN_MINGGU3.md) · [Minggu 5](docs/PANDUAN_MINGGU5.md) · [Minggu 6](docs/PANDUAN_MINGGU6.md) · [Minggu 7](docs/PANDUAN_MINGGU7.md) · [Minggu 8](docs/PANDUAN_MINGGU8.md) · [Minggu 9–10](docs/PANDUAN_MINGGU9-10.md) · [Minggu 11–12](docs/PANDUAN_MINGGU11-12.md) · [Minggu 13](docs/PANDUAN_MINGGU13.md) · [Minggu 14](docs/PANDUAN_MINGGU14.md) · [Minggu 15](docs/PANDUAN_MINGGU15.md) · [Minggu 16](docs/PANDUAN_MINGGU16.md) · [Minggu 17–18](docs/PANDUAN_MINGGU17-18.md) · [Minggu 19](docs/PANDUAN_MINGGU19.md)
 
 ---
 

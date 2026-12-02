@@ -716,17 +716,21 @@ Pertama kalinya data selain BCA disentuh. Langkah rinci unduhan & pemeriksaan ad
 
 ## Minggu 19 — Skenario 2: Akurasi Rasio (MAPE)
 
-- [ ] **19.1** `eval/ratio_eval.py`: 6 rasio × 3 tahun × **5 run** (LLM non-deterministik — 1 run
-      tidak sah secara metodologis), untuk **BBCA dan BMRI** (+ BBRI kalau diunduh).
-      Evaluasi dijalankan lewat script, **bukan lewat Telegram** — antarmuka tidak memengaruhi hasil.
-- [ ] **19.1b** Laporkan **terpisah**: MAPE BBCA (pengembangan) vs MAPE BMRI (uji). Klaim utama
+**Langkah rinci, keputusan rancangan (19.A–19.D), dan daftar periksa: `docs/PANDUAN_MINGGU19.md`.**
+
+- [x] **19.1** `eval/ratio_eval.py`: 6 rasio × 3 tahun × **5 run** (LLM non-deterministik — 1 run
+      tidak sah secara metodologis), untuk **BBCA dan BMRI** *(BBRI opsional dilepas sesuai R12)*.
+      Evaluasi dijalankan lewat script, **bukan lewat Telegram** — antarmuka tidak memengaruhi hasil. *(02-12-2026: `10/10` run independen tersimpan di `results/ratio_runs.jsonl`; uji offline `scripts/check_ratio_eval.py --offline` LULUS dalam `1,21 s`)*
+- [x] **19.1b** Laporkan **terpisah**: MAPE BBCA (pengembangan) vs MAPE BMRI (uji). Klaim utama
       skripsi didasarkan pada **BMRI** — BBCA dipakai merancang, jadi hasilnya cenderung
-      optimistis. Kalau BMRI jauh lebih buruk, itu temuan yang harus dibahas.
-- [ ] **19.2** Hitung per rasio: mean, std, MAE, MAPE
-- [ ] **19.3** Tabel: `rasio | tahun | nilai_sistem (mean±std) | nilai_referensi | AE | APE`
-- [ ] **19.4** Klasifikasi sesuai proposal: <2% sangat akurat, 2–5% akurat, >5% kurang akurat
-- [ ] **19.5** **Analisis error**: untuk setiap rasio dengan MAPE>5%, telusuri — salah ekstraksi? salah basis (rata-rata vs akhir)? beda definisi? Ini bagian yang paling dinilai penguji.
-- [ ] **19.6** Grafik: bar chart MAPE per rasio + garis ambang 5%
+      optimistis. Kalau BMRI jauh lebih buruk, itu temuan yang harus dibahas. *(02-12-2026: dilaporkan terpisah lengkap di `results/ratio_eval_summary.json` & `results/ratio_eval_tables.md`; BBCA `5/6` <5% avg `5,34%` [sensitivitas fn.9 `6/6` `1,66%`] vs BMRI `1/6` <5% avg `24,10%` meski Lapis 1 GT BMRI `6/6` `1,60%`)*
+- [x] **19.2** Hitung per rasio: mean, std, MAE, MAPE *(02-12-2026: *true* MAPE per-run tanpa saling meniadakan galat `+`/`-` + `RunStd` di `results/ratio_eval_summary.json`)*
+- [x] **19.3** Tabel: `rasio | tahun | nilai_sistem (mean±std) | nilai_referensi | AE | APE` *(02-12-2026: `results/ratio_eval_table.csv` [`72` baris] & `results/ratio_eval_tables.md`)*
+- [x] **19.4** Klasifikasi sesuai proposal: <2% sangat akurat, 2–5% akurat, >5% kurang akurat *(plus `tidak_terhitung` jujur tanpa `0%` untuk `NIM` BMRI)*
+- [x] **19.5** **Analisis error**: untuk setiap rasio dengan MAPE>5%, telusuri — salah ekstraksi? salah basis (rata-rata vs akhir)? beda definisi? Ini bagian yang paling dinilai penguji. *(02-12-2026: bedah forensik berbasis bukti di `results/ratio_error_analysis.md`: definisi PBT vs PAT `ROA` BBCA, `16× HTTP 400` skema `source_pages: null` Groq pada BMRI, salah baris BMRI 2023 hal. `380/852/1506`, fallback lintas-basis `ROA 2024`, & penolakan jujur `NIM` BMRI)*
+- [x] **19.6** Grafik: bar chart MAPE per rasio + garis ambang 5% *(02-12-2026: `results/ratio_mape_chart.png` & `results/ratio_stability_chart.png` 300 DPI, dicek visual bebas tumpang tindih)*
+
+> **Status Minggu 19 (02-12-2026):** ✅ **SELESAI** — Skenario 2 (`10/10` run independen: `5× BBCA` + `5× BMRI`) tuntas dengan dekomposisi Lapis 1 GT vs Lapis 2 E2E yang tajam. Formula SEOJK tervalidasi lintas bank (`L1 GT BMRI 6/6 <5%`, rata-rata `1,60%`), BBCA E2E stabil (`RunStd ≤ 0,50%`, `5/6` <5% SEOJK & `6/6` `1,66%` sensitivitas fn.9), sedangkan degradasi E2E BMRI (`1/6` <5%, `24,10%`, `CAR 0,01%` eksak, `NPL/LDR 2024–25 <1,2%`) terdiagnosis tuntas hingga level schema `HTTP 400` dan nomor halaman di `results/ratio_error_analysis.md`. Lanjut ke **Minggu 20 — Skenario 3: Multi-Agent vs Single-Agent**!
 
 ## Minggu 20 — Skenario 3: Multi-Agent vs Single-Agent
 
