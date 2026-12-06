@@ -1,0 +1,684 @@
+{
+  "timestamp": "2026-12-06T23:16:05",
+  "task": "Minggu 20 Skenario 3 -- Perbandingan Multi-Agent vs Single-Agent (10 query x 3 run)",
+  "dataset_sha256": "7572704d38750d843efeec97e0ba0569cdc065f4cea962a7eea434083875b63d",
+  "system_model": "openai/gpt-oss-120b",
+  "provider": "openrouter",
+  "reasoning_efforts_observed": [
+    "medium"
+  ],
+  "n_queries_configured": 10,
+  "n_runs_valid_total": 60,
+  "overall": {
+    "multi_agent": {
+      "n_runs": 30,
+      "n_completed": 30,
+      "n_failed": 0,
+      "wall_seconds": {
+        "mean": 98.567,
+        "std": 72.504,
+        "min": 23.6,
+        "max": 265.61
+      },
+      "parallel_saved_seconds": {
+        "mean": 33.218,
+        "std": 33.878
+      },
+      "total_tokens": {
+        "mean": 96637.5,
+        "std": 38424.4,
+        "sum": 2899125
+      },
+      "llm_calls": {
+        "mean": 15.03,
+        "std": 5.96
+      },
+      "tool_calls": {
+        "mean": 18.57,
+        "std": 8.11
+      },
+      "ratios_reported_distinct": {
+        "mean": 5.6,
+        "std": 0.72
+      },
+      "page_citation_count": {
+        "mean": 40.27,
+        "std": 6.22
+      },
+      "unique_url_count": {
+        "mean": 4.8,
+        "std": 0.48
+      },
+      "markdown_chars_mean": 10954.2,
+      "all_sections_rate_pct": 100.0,
+      "ok_status_rate_pct": 100.0,
+      "hit_max_steps_count": 0,
+      "tool_error_retries_total": 0,
+      "unauthorized_urls_total": 0
+    },
+    "single_agent": {
+      "n_runs": 30,
+      "n_completed": 21,
+      "n_failed": 9,
+      "wall_seconds": {
+        "mean": 84.908,
+        "std": 87.998,
+        "min": 15.58,
+        "max": 267.3
+      },
+      "parallel_saved_seconds": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "total_tokens": {
+        "mean": 131690.2,
+        "std": 70567.5,
+        "sum": 2765494
+      },
+      "llm_calls": {
+        "mean": 11.1,
+        "std": 2.86
+      },
+      "tool_calls": {
+        "mean": 7.91,
+        "std": 2.96
+      },
+      "ratios_reported_distinct": {
+        "mean": 2.93,
+        "std": 2.39
+      },
+      "page_citation_count": {
+        "mean": 8.63,
+        "std": 11.59
+      },
+      "unique_url_count": {
+        "mean": 0.2,
+        "std": 0.66
+      },
+      "markdown_chars_mean": 5661.6,
+      "all_sections_rate_pct": 70.0,
+      "ok_status_rate_pct": 63.3,
+      "hit_max_steps_count": 2,
+      "tool_error_retries_total": 29,
+      "unauthorized_urls_total": 0
+    }
+  },
+  "deltas_ma_vs_sa": {
+    "wall_seconds_diff_ma_minus_sa": 13.66,
+    "wall_seconds_pct_change": 16.1,
+    "total_tokens_diff_ma_minus_sa": -35052.7,
+    "total_tokens_pct_change": -26.6,
+    "ratios_diff_ma_minus_sa": 2.67,
+    "page_citations_diff_ma_minus_sa": 31.64,
+    "unique_urls_diff_ma_minus_sa": 4.6
+  },
+  "by_category": {
+    "faktual": {
+      "multi_agent": {
+        "n_runs": 6,
+        "n_completed": 6,
+        "n_failed": 0,
+        "wall_seconds": {
+          "mean": 94.832,
+          "std": 76.258,
+          "min": 23.6,
+          "max": 211.27
+        },
+        "parallel_saved_seconds": {
+          "mean": 32.788,
+          "std": 44.143
+        },
+        "total_tokens": {
+          "mean": 68589.0,
+          "std": 6173.1,
+          "sum": 411534
+        },
+        "llm_calls": {
+          "mean": 10.83,
+          "std": 0.98
+        },
+        "tool_calls": {
+          "mean": 12.67,
+          "std": 1.03
+        },
+        "ratios_reported_distinct": {
+          "mean": 5.17,
+          "std": 0.98
+        },
+        "page_citation_count": {
+          "mean": 36.17,
+          "std": 6.37
+        },
+        "unique_url_count": {
+          "mean": 4.83,
+          "std": 0.41
+        },
+        "markdown_chars_mean": 9661.5,
+        "all_sections_rate_pct": 100.0,
+        "ok_status_rate_pct": 100.0,
+        "hit_max_steps_count": 0,
+        "tool_error_retries_total": 0,
+        "unauthorized_urls_total": 0
+      },
+      "single_agent": {
+        "n_runs": 6,
+        "n_completed": 2,
+        "n_failed": 4,
+        "wall_seconds": {
+          "mean": 110.691,
+          "std": 126.809,
+          "min": 21.02,
+          "max": 200.36
+        },
+        "parallel_saved_seconds": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "total_tokens": {
+          "mean": 45695.5,
+          "std": 27983.8,
+          "sum": 91391
+        },
+        "llm_calls": {
+          "mean": 6.5,
+          "std": 3.54
+        },
+        "tool_calls": {
+          "mean": 4.0,
+          "std": 1.41
+        },
+        "ratios_reported_distinct": {
+          "mean": 0.83,
+          "std": 2.04
+        },
+        "page_citation_count": {
+          "mean": 4.67,
+          "std": 8.82
+        },
+        "unique_url_count": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "markdown_chars_mean": 4376.5,
+        "all_sections_rate_pct": 33.3,
+        "ok_status_rate_pct": 33.3,
+        "hit_max_steps_count": 0,
+        "tool_error_retries_total": 2,
+        "unauthorized_urls_total": 0
+      }
+    },
+    "analisis_rasio": {
+      "multi_agent": {
+        "n_runs": 9,
+        "n_completed": 9,
+        "n_failed": 0,
+        "wall_seconds": {
+          "mean": 72.164,
+          "std": 62.752,
+          "min": 29.74,
+          "max": 210.06
+        },
+        "parallel_saved_seconds": {
+          "mean": 15.914,
+          "std": 11.639
+        },
+        "total_tokens": {
+          "mean": 67161.7,
+          "std": 4449.5,
+          "sum": 604455
+        },
+        "llm_calls": {
+          "mean": 10.56,
+          "std": 0.88
+        },
+        "tool_calls": {
+          "mean": 12.56,
+          "std": 0.88
+        },
+        "ratios_reported_distinct": {
+          "mean": 5.56,
+          "std": 0.73
+        },
+        "page_citation_count": {
+          "mean": 37.11,
+          "std": 4.46
+        },
+        "unique_url_count": {
+          "mean": 4.78,
+          "std": 0.44
+        },
+        "markdown_chars_mean": 10067.7,
+        "all_sections_rate_pct": 100.0,
+        "ok_status_rate_pct": 100.0,
+        "hit_max_steps_count": 0,
+        "tool_error_retries_total": 0,
+        "unauthorized_urls_total": 0
+      },
+      "single_agent": {
+        "n_runs": 9,
+        "n_completed": 6,
+        "n_failed": 3,
+        "wall_seconds": {
+          "mean": 56.767,
+          "std": 72.92,
+          "min": 15.58,
+          "max": 205.0
+        },
+        "parallel_saved_seconds": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "total_tokens": {
+          "mean": 116031.0,
+          "std": 88267.9,
+          "sum": 696186
+        },
+        "llm_calls": {
+          "mean": 10.83,
+          "std": 3.06
+        },
+        "tool_calls": {
+          "mean": 7.0,
+          "std": 3.52
+        },
+        "ratios_reported_distinct": {
+          "mean": 2.67,
+          "std": 2.29
+        },
+        "page_citation_count": {
+          "mean": 6.11,
+          "std": 7.94
+        },
+        "unique_url_count": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "markdown_chars_mean": 5276.7,
+        "all_sections_rate_pct": 66.7,
+        "ok_status_rate_pct": 55.6,
+        "hit_max_steps_count": 1,
+        "tool_error_retries_total": 12,
+        "unauthorized_urls_total": 0
+      }
+    },
+    "komparatif": {
+      "multi_agent": {
+        "n_runs": 6,
+        "n_completed": 6,
+        "n_failed": 0,
+        "wall_seconds": {
+          "mean": 122.398,
+          "std": 81.521,
+          "min": 63.06,
+          "max": 265.61
+        },
+        "parallel_saved_seconds": {
+          "mean": 51.655,
+          "std": 33.804
+        },
+        "total_tokens": {
+          "mean": 152815.8,
+          "std": 16420.2,
+          "sum": 916895
+        },
+        "llm_calls": {
+          "mean": 23.67,
+          "std": 3.72
+        },
+        "tool_calls": {
+          "mean": 30.5,
+          "std": 5.21
+        },
+        "ratios_reported_distinct": {
+          "mean": 5.67,
+          "std": 0.82
+        },
+        "page_citation_count": {
+          "mean": 46.83,
+          "std": 6.37
+        },
+        "unique_url_count": {
+          "mean": 4.5,
+          "std": 0.84
+        },
+        "markdown_chars_mean": 12560.7,
+        "all_sections_rate_pct": 100.0,
+        "ok_status_rate_pct": 100.0,
+        "hit_max_steps_count": 0,
+        "tool_error_retries_total": 0,
+        "unauthorized_urls_total": 0
+      },
+      "single_agent": {
+        "n_runs": 6,
+        "n_completed": 6,
+        "n_failed": 0,
+        "wall_seconds": {
+          "mean": 132.326,
+          "std": 87.951,
+          "min": 34.37,
+          "max": 257.94
+        },
+        "parallel_saved_seconds": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "total_tokens": {
+          "mean": 170130.2,
+          "std": 39866.2,
+          "sum": 1020781
+        },
+        "llm_calls": {
+          "mean": 12.83,
+          "std": 0.98
+        },
+        "tool_calls": {
+          "mean": 10.0,
+          "std": 1.26
+        },
+        "ratios_reported_distinct": {
+          "mean": 4.33,
+          "std": 1.86
+        },
+        "page_citation_count": {
+          "mean": 12.5,
+          "std": 10.43
+        },
+        "unique_url_count": {
+          "mean": 0.83,
+          "std": 1.33
+        },
+        "markdown_chars_mean": 5704.5,
+        "all_sections_rate_pct": 100.0,
+        "ok_status_rate_pct": 83.3,
+        "hit_max_steps_count": 1,
+        "tool_error_retries_total": 7,
+        "unauthorized_urls_total": 0
+      }
+    },
+    "komprehensif": {
+      "multi_agent": {
+        "n_runs": 9,
+        "n_completed": 9,
+        "n_failed": 0,
+        "wall_seconds": {
+          "mean": 111.573,
+          "std": 76.934,
+          "min": 28.8,
+          "max": 238.91
+        },
+        "parallel_saved_seconds": {
+          "mean": 38.518,
+          "std": 38.331
+        },
+        "total_tokens": {
+          "mean": 107360.1,
+          "std": 32804.2,
+          "sum": 966241
+        },
+        "llm_calls": {
+          "mean": 16.56,
+          "std": 4.95
+        },
+        "tool_calls": {
+          "mean": 20.56,
+          "std": 6.5
+        },
+        "ratios_reported_distinct": {
+          "mean": 5.89,
+          "std": 0.33
+        },
+        "page_citation_count": {
+          "mean": 41.78,
+          "std": 3.35
+        },
+        "unique_url_count": {
+          "mean": 5.0,
+          "std": 0.0
+        },
+        "markdown_chars_mean": 11631.4,
+        "all_sections_rate_pct": 100.0,
+        "ok_status_rate_pct": 100.0,
+        "hit_max_steps_count": 0,
+        "tool_error_retries_total": 0,
+        "unauthorized_urls_total": 0
+      },
+      "single_agent": {
+        "n_runs": 9,
+        "n_completed": 7,
+        "n_failed": 2,
+        "wall_seconds": {
+          "mean": 61.02,
+          "std": 91.254,
+          "min": 19.85,
+          "max": 267.3
+        },
+        "parallel_saved_seconds": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "total_tokens": {
+          "mean": 136733.7,
+          "std": 66588.7,
+          "sum": 957136
+        },
+        "llm_calls": {
+          "mean": 11.14,
+          "std": 2.54
+        },
+        "tool_calls": {
+          "mean": 8.0,
+          "std": 2.65
+        },
+        "ratios_reported_distinct": {
+          "mean": 3.67,
+          "std": 2.29
+        },
+        "page_citation_count": {
+          "mean": 11.22,
+          "std": 16.41
+        },
+        "unique_url_count": {
+          "mean": 0.11,
+          "std": 0.33
+        },
+        "markdown_chars_mean": 6322.0,
+        "all_sections_rate_pct": 77.8,
+        "ok_status_rate_pct": 77.8,
+        "hit_max_steps_count": 0,
+        "tool_error_retries_total": 8,
+        "unauthorized_urls_total": 0
+      }
+    }
+  },
+  "by_ticker": {
+    "bbca": {
+      "multi_agent": {
+        "n_runs": 18,
+        "n_completed": 18,
+        "n_failed": 0,
+        "wall_seconds": {
+          "mean": 88.383,
+          "std": 84.691,
+          "min": 23.6,
+          "max": 265.61
+        },
+        "parallel_saved_seconds": {
+          "mean": 28.566,
+          "std": 30.435
+        },
+        "total_tokens": {
+          "mean": 89592.8,
+          "std": 36500.8,
+          "sum": 1612670
+        },
+        "llm_calls": {
+          "mean": 13.44,
+          "std": 5.02
+        },
+        "tool_calls": {
+          "mean": 16.67,
+          "std": 6.79
+        },
+        "ratios_reported_distinct": {
+          "mean": 6.0,
+          "std": 0.0
+        },
+        "page_citation_count": {
+          "mean": 42.83,
+          "std": 4.99
+        },
+        "unique_url_count": {
+          "mean": 4.83,
+          "std": 0.51
+        },
+        "markdown_chars_mean": 10982.6,
+        "all_sections_rate_pct": 100.0,
+        "ok_status_rate_pct": 100.0,
+        "hit_max_steps_count": 0,
+        "tool_error_retries_total": 0,
+        "unauthorized_urls_total": 0
+      },
+      "single_agent": {
+        "n_runs": 18,
+        "n_completed": 11,
+        "n_failed": 7,
+        "wall_seconds": {
+          "mean": 38.994,
+          "std": 41.352,
+          "min": 15.58,
+          "max": 161.34
+        },
+        "parallel_saved_seconds": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "total_tokens": {
+          "mean": 90838.7,
+          "std": 49754.0,
+          "sum": 999226
+        },
+        "llm_calls": {
+          "mean": 10.09,
+          "std": 2.43
+        },
+        "tool_calls": {
+          "mean": 6.27,
+          "std": 2.33
+        },
+        "ratios_reported_distinct": {
+          "mean": 3.33,
+          "std": 2.79
+        },
+        "page_citation_count": {
+          "mean": 12.56,
+          "std": 13.27
+        },
+        "unique_url_count": {
+          "mean": 0.22,
+          "std": 0.73
+        },
+        "markdown_chars_mean": 6163.4,
+        "all_sections_rate_pct": 61.1,
+        "ok_status_rate_pct": 61.1,
+        "hit_max_steps_count": 0,
+        "tool_error_retries_total": 21,
+        "unauthorized_urls_total": 0
+      }
+    },
+    "bmri": {
+      "multi_agent": {
+        "n_runs": 12,
+        "n_completed": 12,
+        "n_failed": 0,
+        "wall_seconds": {
+          "mean": 113.843,
+          "std": 48.472,
+          "min": 31.81,
+          "max": 180.17
+        },
+        "parallel_saved_seconds": {
+          "mean": 40.196,
+          "std": 38.803
+        },
+        "total_tokens": {
+          "mean": 107204.6,
+          "std": 40377.8,
+          "sum": 1286455
+        },
+        "llm_calls": {
+          "mean": 17.42,
+          "std": 6.67
+        },
+        "tool_calls": {
+          "mean": 21.42,
+          "std": 9.36
+        },
+        "ratios_reported_distinct": {
+          "mean": 5.0,
+          "std": 0.85
+        },
+        "page_citation_count": {
+          "mean": 36.42,
+          "std": 6.07
+        },
+        "unique_url_count": {
+          "mean": 4.75,
+          "std": 0.45
+        },
+        "markdown_chars_mean": 10911.5,
+        "all_sections_rate_pct": 100.0,
+        "ok_status_rate_pct": 100.0,
+        "hit_max_steps_count": 0,
+        "tool_error_retries_total": 0,
+        "unauthorized_urls_total": 0
+      },
+      "single_agent": {
+        "n_runs": 12,
+        "n_completed": 10,
+        "n_failed": 2,
+        "wall_seconds": {
+          "mean": 135.414,
+          "std": 99.486,
+          "min": 26.27,
+          "max": 267.3
+        },
+        "parallel_saved_seconds": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "total_tokens": {
+          "mean": 176626.8,
+          "std": 63500.3,
+          "sum": 1766268
+        },
+        "llm_calls": {
+          "mean": 12.2,
+          "std": 3.01
+        },
+        "tool_calls": {
+          "mean": 9.7,
+          "std": 2.58
+        },
+        "ratios_reported_distinct": {
+          "mean": 2.33,
+          "std": 1.56
+        },
+        "page_citation_count": {
+          "mean": 2.75,
+          "std": 4.33
+        },
+        "unique_url_count": {
+          "mean": 0.17,
+          "std": 0.58
+        },
+        "markdown_chars_mean": 5109.7,
+        "all_sections_rate_pct": 83.3,
+        "ok_status_rate_pct": 66.7,
+        "hit_max_steps_count": 2,
+        "tool_error_retries_total": 8,
+        "unauthorized_urls_total": 0
+      }
+    }
+  },
+  "blind_quality": null
+}

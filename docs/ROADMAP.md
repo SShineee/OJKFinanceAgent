@@ -734,6 +734,8 @@ Pertama kalinya data selain BCA disentuh. Langkah rinci unduhan & pemeriksaan ad
 
 ## Minggu 20 — Skenario 3: Multi-Agent vs Single-Agent
 
+**Langkah rinci, keputusan rancangan (20.A–20.D), rubrik 4 dimensi, dan daftar periksa: `docs/PANDUAN_MINGGU20.md`.**
+
 - [ ] **20.1** Siapkan 10 query identik (campuran: faktual, analisis rasio, komparatif, komprehensif)
 - [ ] **20.2** Jalankan di kedua sistem, **3 run masing-masing**, catat semua output + waktu
 - [ ] **20.3** Metrik otomatis:

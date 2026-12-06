@@ -1,0 +1,108 @@
+{
+  "generated": "2026-12-06T23:16:05",
+  "seed": 42,
+  "selection_policy": "median_wall_seconds_per_query_arch",
+  "warning": "RAHASIA PENELITI -- JANGAN DIBAGIKAN KE PENILAI BLIND!",
+  "mapping": {
+    "cmp01": {
+      "A": {
+        "architecture": "single_agent",
+        "run_key": "cmp01_single_agent_r3"
+      },
+      "B": {
+        "architecture": "multi_agent",
+        "run_key": "cmp01_multi_agent_r1"
+      }
+    },
+    "cmp02": {
+      "A": {
+        "architecture": "multi_agent",
+        "run_key": "cmp02_multi_agent_r2"
+      },
+      "B": {
+        "architecture": "single_agent",
+        "run_key": "cmp02_single_agent_r1"
+      }
+    },
+    "cmp03": {
+      "A": {
+        "architecture": "multi_agent",
+        "run_key": "cmp03_multi_agent_r2"
+      },
+      "B": {
+        "architecture": "single_agent",
+        "run_key": "cmp03_single_agent_r2"
+      }
+    },
+    "cmp04": {
+      "A": {
+        "architecture": "single_agent",
+        "run_key": "cmp04_single_agent_r1"
+      },
+      "B": {
+        "architecture": "multi_agent",
+        "run_key": "cmp04_multi_agent_r1"
+      }
+    },
+    "cmp05": {
+      "A": {
+        "architecture": "single_agent",
+        "run_key": "cmp05_single_agent_r3"
+      },
+      "B": {
+        "architecture": "multi_agent",
+        "run_key": "cmp05_multi_agent_r3"
+      }
+    },
+    "cmp06": {
+      "A": {
+        "architecture": "single_agent",
+        "run_key": "cmp06_single_agent_r2"
+      },
+      "B": {
+        "architecture": "multi_agent",
+        "run_key": "cmp06_multi_agent_r2"
+      }
+    },
+    "cmp07": {
+      "A": {
+        "architecture": "single_agent",
+        "run_key": "cmp07_single_agent_r2"
+      },
+      "B": {
+        "architecture": "multi_agent",
+        "run_key": "cmp07_multi_agent_r2"
+      }
+    },
+    "cmp08": {
+      "A": {
+        "architecture": "multi_agent",
+        "run_key": "cmp08_multi_agent_r1"
+      },
+      "B": {
+        "architecture": "single_agent",
+        "run_key": "cmp08_single_agent_r2"
+      }
+    },
+    "cmp09": {
+      "A": {
+        "architecture": "multi_agent",
+        "run_key": "cmp09_multi_agent_r2"
+      },
+      "B": {
+        "architecture": "single_agent",
+        "run_key": "cmp09_single_agent_r3"
+      }
+    },
+    "cmp10": {
+      "A": {
+        "architecture": "multi_agent",
+        "run_key": "cmp10_multi_agent_r3"
+      },
+      "B": {
+        "architecture": "single_agent",
+        "run_key": "cmp10_single_agent_r1"
+      }
+    }
+  }
+}

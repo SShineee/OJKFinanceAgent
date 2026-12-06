@@ -67,7 +67,7 @@ flowchart LR
 | **Minggu 16** | **Baseline Single-Agent + Bot Telegram** (`Local Bot API Server`) — **GATE 5** | **LULUS (Feature Freeze)** | [docs/PANDUAN_MINGGU16.md](docs/PANDUAN_MINGGU16.md) |
 | **Minggu 17–18** | **Pengujian Skenario 1: Evaluasi RAGAS** (30 Q&A, judge Google beda penyedia, analisis error, grafik) | **Selesai** | [docs/PANDUAN_MINGGU17-18.md](docs/PANDUAN_MINGGU17-18.md) |
 | **Minggu 19** | **Pengujian Skenario 2: Akurasi Rasio (MAPE)** (6 rasio × 3 tahun × 5 run BBCA & BMRI, analisis error) | **Selesai** | [docs/PANDUAN_MINGGU19.md](docs/PANDUAN_MINGGU19.md) |
-| **Minggu 20** | Pengujian Skenario 3: Perbandingan Multi-Agent vs Single-Agent (10 query × 3 run + rubrik blind) | Berikutnya *(Skenario 3)* | [docs/ROADMAP.md](docs/ROADMAP.md) |
+| **Minggu 20** | **Pengujian Skenario 3: Multi-Agent vs Single-Agent** (10 query × 3 run + rubrik *blind* 4 dimensi) | Berikutnya *(panduan siap)* | [docs/PANDUAN_MINGGU20.md](docs/PANDUAN_MINGGU20.md) |
 
 ---
 
@@ -134,7 +134,7 @@ OJKFinanceAgent/
 │   └── ratio_eval.py              # Skenario 2: Evaluator MAPE 6 rasio × 3 tahun × 5 run (BBCA & BMRI terpisah)
 ├── scripts/                       # Skrip verifikasi otomatis (`check_*.py`) & pembangun ground truth
 ├── results/                       # Output JSON/CSV hasil eksperimen, grafik Bab 4, analisis error, & laporan Markdown
-├── docs/                          # ROADMAP & panduan rinci per minggu (`PANDUAN_MINGGU1.md` – `PANDUAN_MINGGU19.md`)
+├── docs/                          # ROADMAP & panduan rinci per minggu (`PANDUAN_MINGGU1.md` – `PANDUAN_MINGGU20.md`)
 ├── .env.example                   # Template variabel lingkungan (API key & konfigurasi bot)
 ├── requirements.in                # Daftar paket utama proyek
 └── requirements.txt               # Versi paket terkunci (`uv pip freeze`)
@@ -250,7 +250,7 @@ python -m eval.ratio_eval --report
 - **Roadmap 24 Minggu & Daftar Risiko (R1–R19):** [docs/ROADMAP.md](docs/ROADMAP.md)
 - **Validasi Rasio OJK/SEOJK & Bahan Bimbingan:** [docs/catatan_validasi_rasio.md](docs/catatan_validasi_rasio.md)
 - **Panduan Implementasi per Fase:**
-  - [Minggu 1](docs/PANDUAN_MINGGU1.md) · [Minggu 2](docs/PANDUAN_MINGGU2.md) · [Minggu 3–4](docs/PANDUAN_MINGGU3.md) · [Minggu 5](docs/PANDUAN_MINGGU5.md) · [Minggu 6](docs/PANDUAN_MINGGU6.md) · [Minggu 7](docs/PANDUAN_MINGGU7.md) · [Minggu 8](docs/PANDUAN_MINGGU8.md) · [Minggu 9–10](docs/PANDUAN_MINGGU9-10.md) · [Minggu 11–12](docs/PANDUAN_MINGGU11-12.md) · [Minggu 13](docs/PANDUAN_MINGGU13.md) · [Minggu 14](docs/PANDUAN_MINGGU14.md) · [Minggu 15](docs/PANDUAN_MINGGU15.md) · [Minggu 16](docs/PANDUAN_MINGGU16.md) · [Minggu 17–18](docs/PANDUAN_MINGGU17-18.md) · [Minggu 19](docs/PANDUAN_MINGGU19.md)
+  - [Minggu 1](docs/PANDUAN_MINGGU1.md) · [Minggu 2](docs/PANDUAN_MINGGU2.md) · [Minggu 3–4](docs/PANDUAN_MINGGU3.md) · [Minggu 5](docs/PANDUAN_MINGGU5.md) · [Minggu 6](docs/PANDUAN_MINGGU6.md) · [Minggu 7](docs/PANDUAN_MINGGU7.md) · [Minggu 8](docs/PANDUAN_MINGGU8.md) · [Minggu 9–10](docs/PANDUAN_MINGGU9-10.md) · [Minggu 11–12](docs/PANDUAN_MINGGU11-12.md) · [Minggu 13](docs/PANDUAN_MINGGU13.md) · [Minggu 14](docs/PANDUAN_MINGGU14.md) · [Minggu 15](docs/PANDUAN_MINGGU15.md) · [Minggu 16](docs/PANDUAN_MINGGU16.md) · [Minggu 17–18](docs/PANDUAN_MINGGU17-18.md) · [Minggu 19](docs/PANDUAN_MINGGU19.md) · [Minggu 20](docs/PANDUAN_MINGGU20.md)
 
 ---
 
