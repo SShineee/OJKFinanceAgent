@@ -863,13 +863,29 @@ def load_and_analyze_blind_scores(blind_dir: Path = BLIND_DIR) -> dict[str, Any]
             agreement["overall_weighted_kappa"] = ov_k
             agreement["overall_interpretation"] = interpret_kappa_landis_koch(ov_k)
 
+    n_llm = sum(1 for r in raters if r.upper().startswith("LLM_"))
+    n_human = len(raters) - n_llm
+    if n_llm == len(raters):
+        protocol = "automated_blind_llm_judge"
+    elif n_human == len(raters):
+        protocol = "human_blind"
+    else:
+        protocol = "hybrid_human_llm"
+
+    audit_p = blind_dir / "llm_judge_audit.json"
+    llm_audit = json.loads(audit_p.read_text(encoding="utf-8")) if (n_llm > 0 and audit_p.exists()) else None
+
     return {
+        "evaluation_protocol": protocol,
         "n_raters": len(raters),
+        "n_human_raters": n_human,
+        "n_llm_passes": n_llm,
         "raters": raters,
         "score_files": [p.name for p in score_files],
         "by_architecture": by_arch,
         "by_query_architecture": {f"{q}|{a}": v for (q, a), v in sorted(by_query_arch.items())},
         "agreement": agreement,
+        "llm_judge_audit": llm_audit,
     }
 
 
@@ -1214,23 +1230,48 @@ def render_comparison_charts(
         ag = bq.get("agreement") or {}
         kw = ag.get("overall_weighted_kappa")
         kw_s = f"{kw:.3f}".replace(".", ",") if kw is not None else "N/A"
+        proto = bq.get("evaluation_protocol", "human_blind")
+        if proto == "automated_blind_llm_judge":
+            audit = bq.get("llm_judge_audit") or {}
+            n_models = len(audit.get("judge_models") or [])
+            title_q = (
+                f"Evaluasi Kualitas Blind 4 Dimensi — Blind LLM-as-a-Judge\n"
+                f"({n_models} Model Google Gemini × 2 Tukar Posisi A↔B, n = {bq['n_raters']} pass)"
+                if n_models >= 2
+                else f"Evaluasi Kualitas Blind 4 Dimensi — Blind LLM-as-a-Judge (n = {bq['n_raters']} pass)"
+            )
+            foot_q = (
+                f"Juri lintas keluarga (Google Gemini menilai OpenAI gpt-oss-120b) berbasis Ground Truth | "
+                f"Weighted Cohen's Kappa κ_w = {kw_s} ({ag.get('overall_interpretation', '')})."
+            )
+        elif proto == "hybrid_human_llm":
+            title_q = (
+                f"Evaluasi Kualitas Blind 4 Dimensi — Hybrid\n"
+                f"({bq.get('n_human_raters', 0)} Penilai Manusia + {bq.get('n_llm_passes', 0)} Pass LLM-Judge)"
+            )
+            foot_q = f"Kesepakatan antar-penilai rata-rata: Weighted Cohen's Kappa κ_w = {kw_s} ({ag.get('overall_interpretation', '')})."
+        else:
+            title_q = f"Evaluasi Kualitas Blind 4 Dimensi — Multi-Agent vs Single-Agent (n = {bq['n_raters']} penilai)"
+            foot_q = f"Kesepakatan antar-penilai rata-rata: Weighted Cohen's Kappa κ_w = {kw_s} ({ag.get('overall_interpretation', '')})."
         fig2.suptitle(
-            f"Evaluasi Kualitas Blind 4 Dimensi — Multi-Agent vs Single-Agent (n = {bq['n_raters']} penilai)",
-            fontsize=12,
+            title_q,
+            fontsize=11.0,
             fontweight="bold",
             y=0.975,
         )
-        fig2.legend(handles=leg_handles, loc="upper center", bbox_to_anchor=(0.5, 0.915), ncol=2, fontsize=9, framealpha=0.95)
+        leg_y = 0.875 if "\n" in title_q else 0.912
+        rect_top = 0.83 if "\n" in title_q else 0.86
+        fig2.legend(handles=leg_handles, loc="upper center", bbox_to_anchor=(0.5, leg_y), ncol=2, fontsize=9, framealpha=0.95)
         fig2.text(
             0.5,
             0.012,
-            f"Kesepakatan antar-penilai rata-rata: Quadratic Weighted Cohen's Kappa κ_w = {kw_s} ({ag.get('overall_interpretation', '')}).",
+            foot_q,
             ha="center",
-            fontsize=8.3,
+            fontsize=8.2,
             color="#475569",
             style="italic",
         )
-        fig2.tight_layout(rect=[0.0, 0.04, 1.0, 0.86])
+        fig2.tight_layout(rect=[0.0, 0.04, 1.0, rect_top])
         fig2.savefig(quality_chart_path, format="png")
         plt.close(fig2)
         out_paths["quality_chart"] = str(quality_chart_path)

@@ -201,6 +201,80 @@ def check_c_and_d_checkpoint_blind_kappa_charts(queries: list[dict[str, Any]], s
             _assert(png.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n", f"{png.name} bukan PNG valid")
 
 
+def check_e_blind_llm_judge_offline(queries: list[dict[str, Any]]) -> None:
+    """E. Blind LLM-as-a-Judge offline: Ground Truth BBCA/BMRI, parser paket blind, unswap BA, & audit."""
+    from eval import blind_llm_judge as blj
+
+    for tk in ("bbca", "bmri"):
+        gt = blj.load_ground_truth_for_ticker(tk)
+        _assert(len(gt["official_ratios"]) == 3, f"GT {tk} harus memuat 3 tahun (2023-2025)")
+        for yr in (2023, 2024, 2025):
+            _assert(len(gt["official_ratios"][yr]) == 6, f"GT {tk} {yr} harus 6 rasio resmi")
+        snip = blj.format_ground_truth_snippet(gt, [2024, 2025])
+        _assert("ACUAN ANGKA RESMI" in snip and "CAR" in snip, f"Snippet GT {tk} tidak valid")
+
+    # Parser paket_penilai.md asli (jika sudah ada di results/blind_eval)
+    real_pack = ceval.BLIND_DIR / "paket_penilai.md"
+    if real_pack.exists():
+        pairs = blj.parse_blind_pack(real_pack)
+        _assert(len(pairs) == 10, f"Parser paket_penilai.md harus membaca 10 pasangan, dapat {len(pairs)}")
+        for q in queries:
+            p = pairs[q["id"]]
+            _assert(len(p["A"]) > 80 and len(p["B"]) > 80, f"Teks A/B kosong untuk {q['id']}")
+
+    # Uji unswap BA deterministik
+    raw_j = {
+        "kandidat_1": {"akurasi_faktual": 2, "kelengkapan": 2, "struktur_keterbacaan": 3, "kedalaman_analisis": 2, "catatan": "c1"},
+        "kandidat_2": {"akurasi_faktual": 5, "kelengkapan": 5, "struktur_keterbacaan": 5, "kedalaman_analisis": 5, "catatan": "c2"},
+    }
+    ab = blj.unswap_candidate_scores(raw_j, "AB")
+    ba = blj.unswap_candidate_scores(raw_j, "BA")
+    _assert(ab["A"]["akurasi_faktual"] == 2 and ab["B"]["akurasi_faktual"] == 5, "Unswap AB keliru")
+    _assert(ba["A"]["akurasi_faktual"] == 5 and ba["B"]["akurasi_faktual"] == 2, "Unswap BA keliru")
+
+    # Uji end-to-end write_judge_csvs_and_audit + deteksi protokol `automated_blind_llm_judge`
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        fake_key = {
+            "mapping": {
+                q["id"]: {
+                    "A": {"architecture": "multi_agent", "run_key": f"{q['id']}_multi_agent_r1"},
+                    "B": {"architecture": "single_agent", "run_key": f"{q['id']}_single_agent_r1"},
+                }
+                for q in queries
+            }
+        }
+        (tmp / "blind_key.json").write_text(json.dumps(fake_key), encoding="utf-8")
+        cache: dict[tuple[str, str], dict[str, Any]] = {}
+        for sp in blj.DEFAULT_JUDGE_SPECS:
+            for q in queries:
+                if sp["order"] == "AB":
+                    rj = {
+                        "kandidat_1": {"akurasi_faktual": 5, "kelengkapan": 5, "struktur_keterbacaan": 5, "kedalaman_analisis": 5, "catatan": "ma"},
+                        "kandidat_2": {"akurasi_faktual": 3, "kelengkapan": 3, "struktur_keterbacaan": 3, "kedalaman_analisis": 3, "catatan": "sa"},
+                    }
+                else:
+                    rj = {
+                        "kandidat_1": {"akurasi_faktual": 3, "kelengkapan": 3, "struktur_keterbacaan": 3, "kedalaman_analisis": 3, "catatan": "sa"},
+                        "kandidat_2": {"akurasi_faktual": 5, "kelengkapan": 5, "struktur_keterbacaan": 5, "kedalaman_analisis": 5, "catatan": "ma"},
+                    }
+                cache[(sp["rater_id"], q["id"])] = {
+                    "rater_id": sp["rater_id"],
+                    "model": sp["model"],
+                    "order": sp["order"],
+                    "query_id": q["id"],
+                    "raw_judgment": rj,
+                    "scores_by_blind_label": blj.unswap_candidate_scores(rj, sp["order"]),
+                    "meta": {"seconds": 1.0, "total_tokens": 500},
+                }
+        audit = blj.write_judge_csvs_and_audit(cache, queries, blind_dir=tmp, audit_path=tmp / "llm_judge_audit.json")
+        _assert(audit["protocol"] == "automated_blind_llm_judge", "Protokol audit harus automated_blind_llm_judge")
+        _assert(len(audit["position_bias_audit"]) == 2, "Audit position bias harus mencakup 2 model")
+        bq = ceval.load_and_analyze_blind_scores(tmp)
+        _assert(bq is not None and bq["evaluation_protocol"] == "automated_blind_llm_judge", "Deteksi protokol blind gagal")
+        _assert(bq["n_raters"] == 4 and bq["agreement"]["overall_weighted_kappa"] == 1.0, "Agregasi 4 pass LLM gagal")
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -217,6 +291,8 @@ def main() -> None:
     check_c_and_d_checkpoint_blind_kappa_charts(queries, sha)
     print("  OK    C. Checkpoint 60 run + paket blind A/B seimbang (0 kebocoran label)")
     print("  OK    D. Weighted Cohen's Kappa, comparison.csv (20 baris), & 2 grafik PNG 300 DPI")
+    check_e_blind_llm_judge_offline(queries)
+    print("  OK    E. Blind LLM-as-a-Judge offline (Ground Truth BBCA/BMRI, parser paket, unswap BA, & audit)")
     print(f"\nSelesai dalam {time.perf_counter() - t0:.2f} s")
     print("HASIL: LULUS")
 

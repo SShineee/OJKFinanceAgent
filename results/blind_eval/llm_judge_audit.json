@@ -1,0 +1,155 @@
+{
+  "generated": "2026-12-08T17:24:16",
+  "protocol": "automated_blind_llm_judge",
+  "protocol_description": "Blind LLM-as-a-Judge lintas keluarga model (Google Gemini menilai OpenAI gpt-oss-120b), berbasis Acuan Ground Truth resmi (BBCA & BMRI), dengan uji tukar posisi A<->B dan instruksi anti-verbosity bias. BUKAN penilai manusia.",
+  "system_model_evaluated": "openai/gpt-oss-120b",
+  "judge_models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "passes": [
+    {
+      "rater_id": "LLM_G35Lite_AB",
+      "model": "gemini-3.5-flash-lite",
+      "order": "AB",
+      "csv": "skor_penilai_llm_g35lite_ab.csv"
+    },
+    {
+      "rater_id": "LLM_G35Lite_BA",
+      "model": "gemini-3.5-flash-lite",
+      "order": "BA",
+      "csv": "skor_penilai_llm_g35lite_ba.csv"
+    },
+    {
+      "rater_id": "LLM_G31Lite_AB",
+      "model": "gemini-3.1-flash-lite",
+      "order": "AB",
+      "csv": "skor_penilai_llm_g31lite_ab.csv"
+    },
+    {
+      "rater_id": "LLM_G31Lite_BA",
+      "model": "gemini-3.1-flash-lite",
+      "order": "BA",
+      "csv": "skor_penilai_llm_g31lite_ba.csv"
+    }
+  ],
+  "temperature": 0.0,
+  "system_prompt_sha256": "235b8cbb74c6c5870a1382a838c244fe6d35b475d8b1435d934a2e6cdbd9a689",
+  "ground_truth_files": [
+    "ground_truth.xlsx",
+    "ground_truth_bmri.xlsx"
+  ],
+  "n_calls_completed": 40,
+  "total_seconds": 311.56,
+  "total_tokens": 418036,
+  "position_bias_audit": {
+    "gemini-3.5-flash-lite": {
+      "n_items_compared": 20,
+      "by_dimension": {
+        "akurasi_faktual": {
+          "swap_weighted_kappa": 0.6637,
+          "swap_exact_agreement_pct": 55.0,
+          "swap_within_1_agreement_pct": 90.0,
+          "interpretation": "Substansial (0,61–0,80)"
+        },
+        "kelengkapan": {
+          "swap_weighted_kappa": 0.8382,
+          "swap_exact_agreement_pct": 60.0,
+          "swap_within_1_agreement_pct": 95.0,
+          "interpretation": "Hampir Sempurna (0,81–1,00)"
+        },
+        "struktur_keterbacaan": {
+          "swap_weighted_kappa": 0.7115,
+          "swap_exact_agreement_pct": 70.0,
+          "swap_within_1_agreement_pct": 95.0,
+          "interpretation": "Substansial (0,61–0,80)"
+        },
+        "kedalaman_analisis": {
+          "swap_weighted_kappa": 0.7174,
+          "swap_exact_agreement_pct": 50.0,
+          "swap_within_1_agreement_pct": 95.0,
+          "interpretation": "Substansial (0,61–0,80)"
+        }
+      },
+      "overall_swap_weighted_kappa": 0.7327,
+      "overall_swap_interpretation": "Substansial (0,61–0,80)",
+      "mean_position_1_score": 3.388,
+      "mean_position_2_score": 3.612,
+      "position_shift_pos1_minus_pos2": -0.224
+    },
+    "gemini-3.1-flash-lite": {
+      "n_items_compared": 20,
+      "by_dimension": {
+        "akurasi_faktual": {
+          "swap_weighted_kappa": 0.7391,
+          "swap_exact_agreement_pct": 70.0,
+          "swap_within_1_agreement_pct": 90.0,
+          "interpretation": "Substansial (0,61–0,80)"
+        },
+        "kelengkapan": {
+          "swap_weighted_kappa": 0.8393,
+          "swap_exact_agreement_pct": 55.0,
+          "swap_within_1_agreement_pct": 100.0,
+          "interpretation": "Hampir Sempurna (0,81–1,00)"
+        },
+        "struktur_keterbacaan": {
+          "swap_weighted_kappa": 0.7727,
+          "swap_exact_agreement_pct": 70.0,
+          "swap_within_1_agreement_pct": 100.0,
+          "interpretation": "Substansial (0,61–0,80)"
+        },
+        "kedalaman_analisis": {
+          "swap_weighted_kappa": 0.7679,
+          "swap_exact_agreement_pct": 50.0,
+          "swap_within_1_agreement_pct": 95.0,
+          "interpretation": "Substansial (0,61–0,80)"
+        }
+      },
+      "overall_swap_weighted_kappa": 0.7798,
+      "overall_swap_interpretation": "Substansial (0,61–0,80)",
+      "mean_position_1_score": 3.587,
+      "mean_position_2_score": 3.587,
+      "position_shift_pos1_minus_pos2": 0.0
+    }
+  },
+  "inter_model_agreement": {
+    "models_compared": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "by_dimension": {
+      "akurasi_faktual": {
+        "weighted_kappa": 0.8798,
+        "exact_agreement_pct": 72.5,
+        "within_1_agreement_pct": 100.0,
+        "interpretation": "Hampir Sempurna (0,81–1,00)"
+      },
+      "kelengkapan": {
+        "weighted_kappa": 0.9037,
+        "exact_agreement_pct": 70.0,
+        "within_1_agreement_pct": 100.0,
+        "interpretation": "Hampir Sempurna (0,81–1,00)"
+      },
+      "struktur_keterbacaan": {
+        "weighted_kappa": 0.8805,
+        "exact_agreement_pct": 82.5,
+        "within_1_agreement_pct": 100.0,
+        "interpretation": "Hampir Sempurna (0,81–1,00)"
+      },
+      "kedalaman_analisis": {
+        "weighted_kappa": 0.8262,
+        "exact_agreement_pct": 55.0,
+        "within_1_agreement_pct": 100.0,
+        "interpretation": "Hampir Sempurna (0,81–1,00)"
+      }
+    },
+    "overall_weighted_kappa": 0.8725,
+    "overall_interpretation": "Hampir Sempurna (0,81–1,00)"
+  },
+  "csv_files": {
+    "LLM_G35Lite_AB": "C:\\TugasAkhir\\results\\blind_eval\\skor_penilai_llm_g35lite_ab.csv",
+    "LLM_G35Lite_BA": "C:\\TugasAkhir\\results\\blind_eval\\skor_penilai_llm_g35lite_ba.csv",
+    "LLM_G31Lite_AB": "C:\\TugasAkhir\\results\\blind_eval\\skor_penilai_llm_g31lite_ab.csv",
+    "LLM_G31Lite_BA": "C:\\TugasAkhir\\results\\blind_eval\\skor_penilai_llm_g31lite_ba.csv"
+  }
+}

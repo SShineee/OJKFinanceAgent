@@ -1,0 +1,21 @@
+rater_id,query_id,blind_label,akurasi_faktual,kelengkapan,struktur_keterbacaan,kedalaman_analisis,catatan
+LLM_G31Lite_BA,cmp01,A,2,3,3,2,"Terdapat banyak kesalahan angka (CAR, LDR, ROA). Menggunakan tag internal 'CHUNK' yang tidak profesional. Analisis NIM keliru karena data sebenarnya tersedia."
+LLM_G31Lite_BA,cmp01,B,4,5,5,4,Sangat akurat dan transparan dalam basis data. Angka sesuai dengan Ground Truth. Struktur sangat profesional dan mudah dipahami.
+LLM_G31Lite_BA,cmp02,A,5,5,5,5,"Sangat akurat, transparan mengenai basis data (Bank vs Konsolidasian), sitasi halaman tepat, dan analisis rasio sangat mendalam sesuai standar profesional."
+LLM_G31Lite_BA,cmp02,B,1,2,3,2,Banyak angka salah fatal (aset triliunan ditulis ratusan miliar). Data tidak akurat dan tidak mencerminkan laporan keuangan BMRI yang sebenarnya.
+LLM_G31Lite_BA,cmp03,A,4,5,5,5,Sangat akurat dan komprehensif. Menyajikan data rasio dan komponen keuangan dengan sangat detail dan transparan sesuai ground truth. Analisis sangat tajam.
+LLM_G31Lite_BA,cmp03,B,2,3,4,3,Gagal menghitung NIM dan NPL padahal data tersedia. Angka CAR dan ROA tidak akurat dibandingkan ground truth. Struktur laporan sudah cukup baik.
+LLM_G31Lite_BA,cmp04,A,4,5,5,4,"Akurasi angka sangat baik dan sesuai Ground Truth. Analisis tren 5 tahun sangat komprehensif. Terdapat kesalahan minor pada sitasi halaman, namun secara keseluruhan sangat profesional."
+LLM_G31Lite_BA,cmp04,B,3,4,4,4,"Angka rasio (ROA, ROE, NIM, NPL, LDR) tidak sesuai dengan Ground Truth. Namun, struktur laporan sangat rapi, transparan mengenai basis perhitungan, dan menyertakan sumber berita."
+LLM_G31Lite_BA,cmp05,A,2,2,4,2,"Banyak angka rasio (CAR, ROE) tidak sesuai dengan ground truth. Mengklaim LDR tidak tersedia padahal data tersedia. Analisis kurang akurat secara faktual."
+LLM_G31Lite_BA,cmp05,B,4,4,5,4,Akurasi sangat baik dan jujur mengenai data yang tidak tersedia. Perhitungan rasio sesuai dengan ground truth. Struktur sangat rapi dan profesional.
+LLM_G31Lite_BA,cmp06,A,2,2,3,2,Gagal menyajikan data 2025 padahal tersedia. Banyak angka rasio tidak sesuai dengan ground truth. Analisis dangkal dan terdapat inkonsistensi data.
+LLM_G31Lite_BA,cmp06,B,4,5,5,5,Sangat akurat dan komprehensif. Menggunakan data 2025 yang tersedia. Analisis tajam dan struktur sangat profesional. Perbedaan basis rasio dijelaskan dengan baik.
+LLM_G31Lite_BA,cmp07,A,1,2,3,2,"Gagal menyajikan data 2025 yang tersedia di prompt. Banyak rasio utama (ROE, NIM, LDR) dinyatakan tidak tersedia padahal data pendukung tersedia di ground truth."
+LLM_G31Lite_BA,cmp07,B,3,4,4,4,"Angka rasio 2023-2025 cukup akurat sesuai ground truth. Terdapat beberapa kesalahan sitasi halaman dan redundansi data, namun transparansi basis perhitungan sangat baik."
+LLM_G31Lite_BA,cmp08,A,4,5,5,4,Sangat akurat dengan sitasi halaman yang presisi. Struktur sangat profesional dan transparan mengenai basis perhitungan rasio. Analisis konteks pasar sangat komprehensif.
+LLM_G31Lite_BA,cmp08,B,3,4,4,3,Angka rasio cukup akurat namun ada ketidaksesuaian minor pada data tren. Analisis cukup baik namun kurang mendalam dalam mengaitkan data dengan konteks regulasi.
+LLM_G31Lite_BA,cmp09,A,4,4,5,4,Akurasi data sangat baik dan transparan mengenai keterbatasan data. Struktur sangat profesional dan menyertakan konteks regulasi/pasar yang relevan dengan sumber terverifikasi.
+LLM_G31Lite_BA,cmp09,B,2,3,4,3,"Banyak angka rasio (ROA, NIM) tidak akurat dibanding ground truth. Mengklaim data tidak tersedia padahal tersedia di laporan. Analisis cukup baik namun akurasi data rendah."
+LLM_G31Lite_BA,cmp10,A,4,5,5,5,Sangat akurat dan komprehensif. Menggunakan basis data yang konsisten dan transparan. Struktur sangat profesional dan memenuhi seluruh aspek pertanyaan dengan sangat baik.
+LLM_G31Lite_BA,cmp10,B,2,3,3,3,Banyak data 2024/2025 tidak tersedia padahal ada di ground truth. Angka ROA/ROE tidak konsisten dengan basis perhitungan yang benar. Terdapat tag internal yang tidak rapi.

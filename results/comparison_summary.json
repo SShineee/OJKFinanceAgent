@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-06T23:16:05",
+  "timestamp": "2026-12-08T17:25:19",
   "task": "Minggu 20 Skenario 3 -- Perbandingan Multi-Agent vs Single-Agent (10 query x 3 run)",
   "dataset_sha256": "7572704d38750d843efeec97e0ba0569cdc065f4cea962a7eea434083875b63d",
   "system_model": "openai/gpt-oss-120b",
@@ -680,5 +680,416 @@
       }
     }
   },
-  "blind_quality": null
+  "blind_quality": {
+    "evaluation_protocol": "automated_blind_llm_judge",
+    "n_raters": 4,
+    "n_human_raters": 0,
+    "n_llm_passes": 4,
+    "raters": [
+      "LLM_G31Lite_AB",
+      "LLM_G31Lite_BA",
+      "LLM_G35Lite_AB",
+      "LLM_G35Lite_BA"
+    ],
+    "score_files": [
+      "skor_penilai_llm_g31lite_ab.csv",
+      "skor_penilai_llm_g31lite_ba.csv",
+      "skor_penilai_llm_g35lite_ab.csv",
+      "skor_penilai_llm_g35lite_ba.csv"
+    ],
+    "by_architecture": {
+      "multi_agent": {
+        "akurasi_faktual": {
+          "n": 40,
+          "mean": 3.8,
+          "std": 0.608
+        },
+        "kelengkapan": {
+          "n": 40,
+          "mean": 4.575,
+          "std": 0.549
+        },
+        "struktur_keterbacaan": {
+          "n": 40,
+          "mean": 4.725,
+          "std": 0.452
+        },
+        "kedalaman_analisis": {
+          "n": 40,
+          "mean": 4.225,
+          "std": 0.62
+        },
+        "overall": {
+          "n": 160,
+          "mean": 4.331,
+          "std": 0.661
+        }
+      },
+      "single_agent": {
+        "akurasi_faktual": {
+          "n": 40,
+          "mean": 2.275,
+          "std": 0.877
+        },
+        "kelengkapan": {
+          "n": 40,
+          "mean": 2.725,
+          "std": 1.062
+        },
+        "struktur_keterbacaan": {
+          "n": 40,
+          "mean": 3.5,
+          "std": 0.716
+        },
+        "kedalaman_analisis": {
+          "n": 40,
+          "mean": 2.525,
+          "std": 0.877
+        },
+        "overall": {
+          "n": 160,
+          "mean": 2.756,
+          "std": 0.995
+        }
+      }
+    },
+    "by_query_architecture": {
+      "cmp01|multi_agent": {
+        "akurasi_faktual": 4,
+        "kelengkapan": 4.75,
+        "struktur_keterbacaan": 5,
+        "kedalaman_analisis": 4,
+        "overall": 4.438
+      },
+      "cmp01|single_agent": {
+        "akurasi_faktual": 2.5,
+        "kelengkapan": 3.5,
+        "struktur_keterbacaan": 3.25,
+        "kedalaman_analisis": 2.75,
+        "overall": 3.0
+      },
+      "cmp02|multi_agent": {
+        "akurasi_faktual": 4.25,
+        "kelengkapan": 5,
+        "struktur_keterbacaan": 5,
+        "kedalaman_analisis": 4.5,
+        "overall": 4.688
+      },
+      "cmp02|single_agent": {
+        "akurasi_faktual": 1,
+        "kelengkapan": 1.75,
+        "struktur_keterbacaan": 3,
+        "kedalaman_analisis": 1.5,
+        "overall": 1.812
+      },
+      "cmp03|multi_agent": {
+        "akurasi_faktual": 4.25,
+        "kelengkapan": 5,
+        "struktur_keterbacaan": 5,
+        "kedalaman_analisis": 5,
+        "overall": 4.812
+      },
+      "cmp03|single_agent": {
+        "akurasi_faktual": 2,
+        "kelengkapan": 2.25,
+        "struktur_keterbacaan": 3.75,
+        "kedalaman_analisis": 2.25,
+        "overall": 2.562
+      },
+      "cmp04|multi_agent": {
+        "akurasi_faktual": 3.25,
+        "kelengkapan": 3.75,
+        "struktur_keterbacaan": 4.25,
+        "kedalaman_analisis": 3.75,
+        "overall": 3.75
+      },
+      "cmp04|single_agent": {
+        "akurasi_faktual": 3.5,
+        "kelengkapan": 4.5,
+        "struktur_keterbacaan": 4.5,
+        "kedalaman_analisis": 3.75,
+        "overall": 4.062
+      },
+      "cmp05|multi_agent": {
+        "akurasi_faktual": 4,
+        "kelengkapan": 4,
+        "struktur_keterbacaan": 4.75,
+        "kedalaman_analisis": 4,
+        "overall": 4.188
+      },
+      "cmp05|single_agent": {
+        "akurasi_faktual": 2.25,
+        "kelengkapan": 2.5,
+        "struktur_keterbacaan": 3.75,
+        "kedalaman_analisis": 2.5,
+        "overall": 2.75
+      },
+      "cmp06|multi_agent": {
+        "akurasi_faktual": 4,
+        "kelengkapan": 5,
+        "struktur_keterbacaan": 5,
+        "kedalaman_analisis": 4.75,
+        "overall": 4.688
+      },
+      "cmp06|single_agent": {
+        "akurasi_faktual": 2,
+        "kelengkapan": 2,
+        "struktur_keterbacaan": 3,
+        "kedalaman_analisis": 2,
+        "overall": 2.25
+      },
+      "cmp07|multi_agent": {
+        "akurasi_faktual": 3,
+        "kelengkapan": 4.25,
+        "struktur_keterbacaan": 4,
+        "kedalaman_analisis": 3.75,
+        "overall": 3.75
+      },
+      "cmp07|single_agent": {
+        "akurasi_faktual": 2,
+        "kelengkapan": 2,
+        "struktur_keterbacaan": 3,
+        "kedalaman_analisis": 2.25,
+        "overall": 2.312
+      },
+      "cmp08|multi_agent": {
+        "akurasi_faktual": 3.25,
+        "kelengkapan": 4.25,
+        "struktur_keterbacaan": 4.25,
+        "kedalaman_analisis": 3.5,
+        "overall": 3.812
+      },
+      "cmp08|single_agent": {
+        "akurasi_faktual": 3.5,
+        "kelengkapan": 4.25,
+        "struktur_keterbacaan": 4.5,
+        "kedalaman_analisis": 3.75,
+        "overall": 4.0
+      },
+      "cmp09|multi_agent": {
+        "akurasi_faktual": 4,
+        "kelengkapan": 4.75,
+        "struktur_keterbacaan": 5,
+        "kedalaman_analisis": 4.25,
+        "overall": 4.5
+      },
+      "cmp09|single_agent": {
+        "akurasi_faktual": 2,
+        "kelengkapan": 2.25,
+        "struktur_keterbacaan": 3.25,
+        "kedalaman_analisis": 2.25,
+        "overall": 2.438
+      },
+      "cmp10|multi_agent": {
+        "akurasi_faktual": 4,
+        "kelengkapan": 5,
+        "struktur_keterbacaan": 5,
+        "kedalaman_analisis": 4.75,
+        "overall": 4.688
+      },
+      "cmp10|single_agent": {
+        "akurasi_faktual": 2,
+        "kelengkapan": 2.25,
+        "struktur_keterbacaan": 3,
+        "kedalaman_analisis": 2.25,
+        "overall": 2.375
+      }
+    },
+    "agreement": {
+      "n_raters": 4,
+      "raters": [
+        "LLM_G31Lite_AB",
+        "LLM_G31Lite_BA",
+        "LLM_G35Lite_AB",
+        "LLM_G35Lite_BA"
+      ],
+      "by_dimension": {
+        "akurasi_faktual": {
+          "weighted_kappa_quadratic": 0.7551,
+          "unweighted_kappa": 0.5083,
+          "exact_agreement_pct": 65.8,
+          "within_1_agreement_pct": 94.2,
+          "interpretation": "Substansial (0,61–0,80)"
+        },
+        "kelengkapan": {
+          "weighted_kappa_quadratic": 0.866,
+          "unweighted_kappa": 0.5047,
+          "exact_agreement_pct": 63.3,
+          "within_1_agreement_pct": 98.3,
+          "interpretation": "Hampir Sempurna (0,81–1,00)"
+        },
+        "struktur_keterbacaan": {
+          "weighted_kappa_quadratic": 0.7907,
+          "unweighted_kappa": 0.6119,
+          "exact_agreement_pct": 74.2,
+          "within_1_agreement_pct": 98.3,
+          "interpretation": "Substansial (0,61–0,80)"
+        },
+        "kedalaman_analisis": {
+          "weighted_kappa_quadratic": 0.778,
+          "unweighted_kappa": 0.3806,
+          "exact_agreement_pct": 53.3,
+          "within_1_agreement_pct": 96.7,
+          "interpretation": "Substansial (0,61–0,80)"
+        }
+      },
+      "overall_weighted_kappa": 0.7974,
+      "overall_interpretation": "Substansial (0,61–0,80)"
+    },
+    "llm_judge_audit": {
+      "generated": "2026-12-08T17:24:16",
+      "protocol": "automated_blind_llm_judge",
+      "protocol_description": "Blind LLM-as-a-Judge lintas keluarga model (Google Gemini menilai OpenAI gpt-oss-120b), berbasis Acuan Ground Truth resmi (BBCA & BMRI), dengan uji tukar posisi A<->B dan instruksi anti-verbosity bias. BUKAN penilai manusia.",
+      "system_model_evaluated": "openai/gpt-oss-120b",
+      "judge_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "passes": [
+        {
+          "rater_id": "LLM_G35Lite_AB",
+          "model": "gemini-3.5-flash-lite",
+          "order": "AB",
+          "csv": "skor_penilai_llm_g35lite_ab.csv"
+        },
+        {
+          "rater_id": "LLM_G35Lite_BA",
+          "model": "gemini-3.5-flash-lite",
+          "order": "BA",
+          "csv": "skor_penilai_llm_g35lite_ba.csv"
+        },
+        {
+          "rater_id": "LLM_G31Lite_AB",
+          "model": "gemini-3.1-flash-lite",
+          "order": "AB",
+          "csv": "skor_penilai_llm_g31lite_ab.csv"
+        },
+        {
+          "rater_id": "LLM_G31Lite_BA",
+          "model": "gemini-3.1-flash-lite",
+          "order": "BA",
+          "csv": "skor_penilai_llm_g31lite_ba.csv"
+        }
+      ],
+      "temperature": 0.0,
+      "system_prompt_sha256": "235b8cbb74c6c5870a1382a838c244fe6d35b475d8b1435d934a2e6cdbd9a689",
+      "ground_truth_files": [
+        "ground_truth.xlsx",
+        "ground_truth_bmri.xlsx"
+      ],
+      "n_calls_completed": 40,
+      "total_seconds": 311.56,
+      "total_tokens": 418036,
+      "position_bias_audit": {
+        "gemini-3.5-flash-lite": {
+          "n_items_compared": 20,
+          "by_dimension": {
+            "akurasi_faktual": {
+              "swap_weighted_kappa": 0.6637,
+              "swap_exact_agreement_pct": 55.0,
+              "swap_within_1_agreement_pct": 90.0,
+              "interpretation": "Substansial (0,61–0,80)"
+            },
+            "kelengkapan": {
+              "swap_weighted_kappa": 0.8382,
+              "swap_exact_agreement_pct": 60.0,
+              "swap_within_1_agreement_pct": 95.0,
+              "interpretation": "Hampir Sempurna (0,81–1,00)"
+            },
+            "struktur_keterbacaan": {
+              "swap_weighted_kappa": 0.7115,
+              "swap_exact_agreement_pct": 70.0,
+              "swap_within_1_agreement_pct": 95.0,
+              "interpretation": "Substansial (0,61–0,80)"
+            },
+            "kedalaman_analisis": {
+              "swap_weighted_kappa": 0.7174,
+              "swap_exact_agreement_pct": 50.0,
+              "swap_within_1_agreement_pct": 95.0,
+              "interpretation": "Substansial (0,61–0,80)"
+            }
+          },
+          "overall_swap_weighted_kappa": 0.7327,
+          "overall_swap_interpretation": "Substansial (0,61–0,80)",
+          "mean_position_1_score": 3.388,
+          "mean_position_2_score": 3.612,
+          "position_shift_pos1_minus_pos2": -0.224
+        },
+        "gemini-3.1-flash-lite": {
+          "n_items_compared": 20,
+          "by_dimension": {
+            "akurasi_faktual": {
+              "swap_weighted_kappa": 0.7391,
+              "swap_exact_agreement_pct": 70.0,
+              "swap_within_1_agreement_pct": 90.0,
+              "interpretation": "Substansial (0,61–0,80)"
+            },
+            "kelengkapan": {
+              "swap_weighted_kappa": 0.8393,
+              "swap_exact_agreement_pct": 55.0,
+              "swap_within_1_agreement_pct": 100.0,
+              "interpretation": "Hampir Sempurna (0,81–1,00)"
+            },
+            "struktur_keterbacaan": {
+              "swap_weighted_kappa": 0.7727,
+              "swap_exact_agreement_pct": 70.0,
+              "swap_within_1_agreement_pct": 100.0,
+              "interpretation": "Substansial (0,61–0,80)"
+            },
+            "kedalaman_analisis": {
+              "swap_weighted_kappa": 0.7679,
+              "swap_exact_agreement_pct": 50.0,
+              "swap_within_1_agreement_pct": 95.0,
+              "interpretation": "Substansial (0,61–0,80)"
+            }
+          },
+          "overall_swap_weighted_kappa": 0.7798,
+          "overall_swap_interpretation": "Substansial (0,61–0,80)",
+          "mean_position_1_score": 3.587,
+          "mean_position_2_score": 3.587,
+          "position_shift_pos1_minus_pos2": 0.0
+        }
+      },
+      "inter_model_agreement": {
+        "models_compared": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite"
+        ],
+        "by_dimension": {
+          "akurasi_faktual": {
+            "weighted_kappa": 0.8798,
+            "exact_agreement_pct": 72.5,
+            "within_1_agreement_pct": 100.0,
+            "interpretation": "Hampir Sempurna (0,81–1,00)"
+          },
+          "kelengkapan": {
+            "weighted_kappa": 0.9037,
+            "exact_agreement_pct": 70.0,
+            "within_1_agreement_pct": 100.0,
+            "interpretation": "Hampir Sempurna (0,81–1,00)"
+          },
+          "struktur_keterbacaan": {
+            "weighted_kappa": 0.8805,
+            "exact_agreement_pct": 82.5,
+            "within_1_agreement_pct": 100.0,
+            "interpretation": "Hampir Sempurna (0,81–1,00)"
+          },
+          "kedalaman_analisis": {
+            "weighted_kappa": 0.8262,
+            "exact_agreement_pct": 55.0,
+            "within_1_agreement_pct": 100.0,
+            "interpretation": "Hampir Sempurna (0,81–1,00)"
+          }
+        },
+        "overall_weighted_kappa": 0.8725,
+        "overall_interpretation": "Hampir Sempurna (0,81–1,00)"
+      },
+      "csv_files": {
+        "LLM_G35Lite_AB": "C:\\TugasAkhir\\results\\blind_eval\\skor_penilai_llm_g35lite_ab.csv",
+        "LLM_G35Lite_BA": "C:\\TugasAkhir\\results\\blind_eval\\skor_penilai_llm_g35lite_ba.csv",
+        "LLM_G31Lite_AB": "C:\\TugasAkhir\\results\\blind_eval\\skor_penilai_llm_g31lite_ab.csv",
+        "LLM_G31Lite_BA": "C:\\TugasAkhir\\results\\blind_eval\\skor_penilai_llm_g31lite_ba.csv"
+      }
+    }
+  }
 }

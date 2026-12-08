@@ -1,0 +1,21 @@
+rater_id,query_id,blind_label,akurasi_faktual,kelengkapan,struktur_keterbacaan,kedalaman_analisis,catatan
+LLM_G35Lite_AB,cmp01,A,3,4,4,3,"Kandidat 1 menyertakan tren multi-tahun yang baik, namun terdapat beberapa asumsi dan tag mentah CHUNK pada sitasi."
+LLM_G35Lite_AB,cmp01,B,4,5,5,4,"Kandidat 2 sangat komprehensif, struktur rapi, sitasi halaman rinci, serta menyertakan tautan berita/regulasi eksternal yang valid."
+LLM_G35Lite_AB,cmp02,A,4,5,5,4,"Sangat akurat mencocokkan total aset (Rp2.830 triliun) dan laba berjalan (Rp61,35 triliun) sesuai Ground Truth, dengan sitasi halaman dan sitasi eksternal yang rapi."
+LLM_G35Lite_AB,cmp02,B,1,2,3,2,"Gagal total dalam akurasi aset (menyebut Rp253 triliun, salah jauh dari Ground Truth Rp2.829 triliun) serta salah membaca skala satuan laporan keuangan."
+LLM_G35Lite_AB,cmp03,A,4,5,5,5,"Kandidat 1 sangat akurat, mencakup seluruh rasio utama, menyertakan sitasi halaman rinci dan konteks berita aktual tanpa celah berarti."
+LLM_G35Lite_AB,cmp03,B,2,2,4,2,"Kandidat 2 gagal menyajikan NIM dan NPL dengan alasan data tidak tersedia padahal angka resmi tersedia, serta ada selisih angka."
+LLM_G35Lite_AB,cmp04,A,3,4,4,3,"Kandidat 1 membuat tabel tren multi-tahun meski sebagian datanya asumsi/halusinasi, dan rasio ROA/NIM melenceng dari ground truth."
+LLM_G35Lite_AB,cmp04,B,4,4,4,4,"Kandidat 2 akurat terhadap ground truth, transparan mengakui keterbatasan data tren, dan menyertakan sitasi halaman serta berita valid."
+LLM_G35Lite_AB,cmp05,A,2,2,3,2,"Kandidat 1 keliru menghitung CAR dan ROE, serta menyatakan banyak data tidak tersedia padahal ada."
+LLM_G35Lite_AB,cmp05,B,4,4,5,4,"Kandidat 2 sangat akurat sesuai ground truth, menyajikan URL resmi, sitasi halaman, dan transparan."
+LLM_G35Lite_AB,cmp06,A,2,2,3,2,Kandidat 1 gagal menampilkan data 2025 secara utuh (kosong) dan terdapat beberapa estimasi angka yang kurang presisi.
+LLM_G35Lite_AB,cmp06,B,4,5,5,5,"Kandidat 2 sangat komprehensif, menyajikan data 2023-2025 lengkap, sitasi halaman akurat, serta analisis rasio OJK yang tajam."
+LLM_G35Lite_AB,cmp07,A,3,2,3,3,"Kandidat 1 gagal menampilkan data tahun 2025 dan melewatkan banyak rasio wajib, namun angka 2023-2024 cukup akurat bersumber halaman."
+LLM_G35Lite_AB,cmp07,B,2,4,4,3,"Kandidat 2 sangat lengkap dengan URL dan tabel rapi, namun memiliki kesalahan angka NPL 2023 (0,12% padahal ground truth 1,02%) dan LDR 2023 keliru."
+LLM_G35Lite_AB,cmp08,A,3,4,4,3,Kandidat 1 menyajikan angka rasio mendekati dasar SEOJK umum namun melompat ke halaman salah pada beberapa titik dan gagal menampilkan tren.
+LLM_G35Lite_AB,cmp08,B,4,5,5,4,"Kandidat 2 akurat sesuai Ground Truth resmi BBCA 2025, menyajikan tren multi-tahun yang lengkap, tabel bersih, dan analisis tajam."
+LLM_G35Lite_AB,cmp09,A,4,5,5,4,"Kandidat 1 akurat, mencakup NPL & LDR, sitasi halaman jelas, dan jujur mengenai data yang tidak tersedia."
+LLM_G35Lite_AB,cmp09,B,2,2,3,2,"Kandidat 2 gagal menampilkan NPL & LDR, salah kalkulasi beberapa rasio, dan kurang lengkap dalam konteks berita."
+LLM_G35Lite_AB,cmp10,A,4,5,5,4,Kandidat 1 sangat lengkap mencakup seluruh tahun 2023-2025 dengan angka yang konsisten dan sitasi halaman yang jelas.
+LLM_G35Lite_AB,cmp10,B,2,2,3,2,"Kandidat 2 gagal menyajikan data tahun 2025 dengan alasan data tidak tersedia padahal ada di ground truth, serta ada kebingungan satuan."

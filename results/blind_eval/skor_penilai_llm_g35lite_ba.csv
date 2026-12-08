@@ -1,0 +1,21 @@
+rater_id,query_id,blind_label,akurasi_faktual,kelengkapan,struktur_keterbacaan,kedalaman_analisis,catatan
+LLM_G35Lite_BA,cmp01,A,2,3,2,3,"Kandidat 2 mengandung tag internal (CHUNK 1), beberapa angka rasio kurang presisi, dan asumsi tidak perlu."
+LLM_G35Lite_BA,cmp01,B,4,4,5,4,"Kandidat 1 sangat akurat, menyajikan angka sesuai ground truth, tabel rapi, namun kurang data tren multi-tahun."
+LLM_G35Lite_BA,cmp02,A,4,5,5,4,"Kandidat 2 sangat akurat, menyertakan sitasi halaman & URL resmi, serta transparan terhadap keterbatasan data."
+LLM_G35Lite_BA,cmp02,B,1,1,3,1,"Kandidat 1 gagal menampilkan nominal total aset, salah satuan drastis (juta padahal miliar), dan minim data."
+LLM_G35Lite_BA,cmp03,A,5,5,5,5,"Kandidat 2 sangat akurat sesuai ground truth, menyajikan seluruh rasio, tabel lengkap, dan sitasi URL/halaman yang tepat."
+LLM_G35Lite_BA,cmp03,B,2,2,3,2,Kandidat 1 gagal menghitung NIM dan NPL (menyatakan tidak tersedia) serta salah memasukkan basis ROA dan ROE.
+LLM_G35Lite_BA,cmp04,A,5,5,5,5,"Sangat akurat mencocokkan seluruh 6 rasio resmi ground truth, lengkap dengan tren 5 tahun & analisis mendalam."
+LLM_G35Lite_BA,cmp04,B,3,3,4,3,"Angka ROA/ROE menyimpang dari ground truth, klaim multi-tahun tidak tersedia padahal data lengkap, sitasi halaman agak meleset."
+LLM_G35Lite_BA,cmp05,A,3,3,4,3,"Kandidat 2 mencatat angka CAR konsolidasian (20,43%) yang berbeda dari acuan Bank Only, serta menyatakan LDR tidak tersedia padahal bisa dihitung."
+LLM_G35Lite_BA,cmp05,B,4,4,4,4,"Kandidat 1 lebih akurat mendekati Ground Truth (CAR 19,36%, NPL 0,96%, LDR 89,40%) dengan struktur rapi dan tabel lengkap."
+LLM_G35Lite_BA,cmp06,A,2,2,3,2,"Kandidat 2 gagal menampilkan data 2025 secara utuh, memiliki beberapa kesalahan sitasi/angka, dan tidak lengkap."
+LLM_G35Lite_BA,cmp06,B,4,5,5,4,"Kandidat 1 sangat akurat, lengkap mencakup seluruh periode 2023-2025, terstruktur sangat rapi, dan analisis mendalam."
+LLM_G35Lite_BA,cmp07,A,2,2,3,2,"Kandidat 2 gagal menampilkan data tahun 2025 yang diminta, melewatkan beberapa rasio penting seperti ROE dan NIM, serta banyak data yang tidak tersedia."
+LLM_G35Lite_BA,cmp07,B,4,5,4,4,"Kandidat 1 menyajikan data lengkap untuk periode 2023-2025 sesuai ground truth dan jujur menyatakan data terbatas, meski ada beberapa catatan kecil pada sitasi."
+LLM_G35Lite_BA,cmp08,A,4,4,4,4,"Kandidat 2 akurat terhadap ground truth, menyertakan sitasi halaman mendetail dan referensi berita/regulasi eksternal yang valid."
+LLM_G35Lite_BA,cmp08,B,3,3,4,3,"Kandidat 1 menyajikan angka mayoritas benar tetapi ada kekeliruan kecil pada ROA (3,9% vs 4,77%) dan gagal menampilkan tren multi-tahun riil karena hanya mengulang data."
+LLM_G35Lite_BA,cmp09,A,4,5,5,4,"Kandidat 2 sangat akurat, menyertakan sitasi halaman resmi, jujur pada data yang tidak tersedia, serta komprehensif."
+LLM_G35Lite_BA,cmp09,B,2,2,3,2,"Kandidat 1 gagal menampilkan data NPL dan LDR, serta memiliki beberapa kesalahan perhitungan nilai rasio."
+LLM_G35Lite_BA,cmp10,A,4,5,5,5,"Kandidat 2 sangat komprehensif, akurat terhadap ground truth 2023-2025, lengkap dengan sitasi halaman dan konteks regulasi."
+LLM_G35Lite_BA,cmp10,B,2,2,3,2,Kandidat 1 gagal menyajikan data tahun 2025 dan banyak angka tidak akurat serta tidak lengkap dibandingkan ground truth.

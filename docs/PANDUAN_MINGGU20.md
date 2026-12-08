@@ -216,21 +216,22 @@ Buat **`scripts/check_comparison_eval.py --offline`** (`0` panggilan API LLM/Tav
 
 ---
 
-## Langkah 4 — Penilaian *Blind* oleh 2–3 Penilai Independen & Perhitungan Kappa (`20.5`–`20.6`) · 2–3 hari
+## Langkah 4 — Penilaian Kualitas *Blind* & Perhitungan Kappa (`20.5`–`20.6`) · Selesai 08-12-2026
 
-1. Bagikan **hanya 3 file berikut** kepada **2–3 penilai independen** (teman seangkatan / asisten lab / dosen — **JANGAN bagikan `blind_key.json`**!):
-   - `results/blind_eval/rubrik_penilaian.md`
-   - `results/blind_eval/paket_penilai.md`
-   - `results/blind_eval/lembar_skor_template.csv`
-2. Minta setiap penilai mengisi skor skala `1–5` untuk 20 baris (`10` query × `Sistem A`/`Sistem B`) lalu simpan sebagai:
-   - `results/blind_eval/skor_penilai_1.csv`
-   - `results/blind_eval/skor_penilai_2.csv`
-   - `results/blind_eval/skor_penilai_3.csv` *(opsional bila 3 penilai)*
-3. Jalankan ulang tahap laporan (`0` token) untuk membuka kunci *blind*, menghitung kesepakatan antar-penilai (`κ_w`), memperbarui `results/comparison.csv` & `results/comparison_summary.json`, serta merender `results/comparison_quality_chart.png`:
+> **Keputusan Protokol Transparan (08-12-2026):** Karena keterbatasan ketersediaan penilai manusia dengan latar belakang analisis laporan keuangan perbankan OJK, penilaian kualitas *blind* dilaksanakan menggunakan **Automated Blind LLM-as-a-Judge lintas keluarga model** (`eval/blind_llm_judge.py`, **bukan** penilai manusia — didokumentasikan jujur untuk Bab 3, Bab 4.7, dan Keterbatasan Bab 5.2) dengan tiga lapisan mitigasi bias:
+> 1. **Lintas keluarga model (anti *self-preference*):** 2 model Google Gemini (**`gemini-3.5-flash-lite`** & **`gemini-3.1-flash-lite`**, `temperature=0,0`) menilai output model OpenAI (`openai/gpt-oss-120b`).
+> 2. **Uji tukar posisi `A↔B` (anti *position bias*):** setiap model menilai `10` pasangan 2× (`AB`: `Kandidat 1=A, Kandidat 2=B` dan `BA`: `Kandidat 1=B, Kandidat 2=A`) = **`4` pass (`40` panggilan)**, lalu dipetakan deterministik kembali ke `A`/`B`.
+> 3. **Berbasis *Ground Truth* & anti-*verbosity bias*:** setiap panggilan menerima angka resmi terverifikasi dari `data/ground_truth.xlsx` & `data/ground_truth_bmri.xlsx` (juga diekspor ke `results/blind_eval/acuan_angka_resmi.md`) serta larangan menghargai panjang teks kosong. *(Paket `rubrik_penilaian.md`, `paket_penilai.md`, `acuan_angka_resmi.md`, & `lembar_skor_template.csv` tetap siap bila ingin ditambah validasi penilai manusia secara hybrid di kemudian hari.)*
+
+1. Jalankan 4 pass *Blind LLM-as-a-Judge* + ekspor `acuan_angka_resmi.md`, 4 CSV `skor_penilai_llm_*.csv`, & log audit `llm_judge_audit.json`:
+   ```powershell
+   python -m eval.blind_llm_judge --run
+   ```
+2. Jalankan ulang tahap laporan (`0` token) untuk membuka kunci *blind*, menghitung *Quadratic Weighted Cohen's Kappa* (`κ_w`), memperbarui `results/comparison.csv` & `results/comparison_summary.json`, serta merender `results/comparison_quality_chart.png`:
    ```powershell
    python -m eval.comparison_eval --report
    ```
-4. Susun analisis pembahasan lengkap (waktu vs token penalaran, kualitas 4 dimensi, kestabilan 3 run, dan korelasi dengan Han et al. [1] & Lumer et al. [3]) ke **`results/comparison_analysis.md`** untuk **Sub-bab 4.7**.
+3. Susun analisis pembahasan lengkap (waktu vs token penalaran, kualitas 4 dimensi, audit *position bias*, bedah per-query termasuk `cmp04`/`cmp07`/`cmp08`, dan korelasi dengan Han et al. [1] & Lumer et al. [3]) ke **`results/comparison_analysis.md`** untuk **Sub-bab 4.7**.
 
 ---
 
@@ -248,9 +249,9 @@ Buat **`scripts/check_comparison_eval.py --offline`** (`0` panggilan API LLM/Tav
 - [x] **20.2** Seluruh **60/60 run** (10 query × 2 arsitektur × 3 run, `reasoning_effort="medium"` identik) selesai tersimpan di `results/comparison_runs.jsonl` *(06-12-2026: Multi-Agent `30/30 ok`, Single-Agent `19 ok + 2 max_steps + 9 failed_tool_use`)*
 - [x] **20.3** Metrik otomatis lengkap (waktu eksekusi `s`, total token termasuk penalaran, jumlah panggilan LLM, rasio berhasil dihitung, sitasi halaman & URL) tersimpan di `results/comparison_summary.json` & `results/comparison_auto_chart.png` (dicek visual bebas tumpang tindih)
 - [x] **20.4** Rubrik kualitas 4 dimensi (skala 1–5) terdokumentasi di `results/blind_eval/rubrik_penilaian.md` & paket *blind* (`10` pasangan A/B seimbang `5:5`, `0` kebocoran label) siap dibagikan
-- [ ] **20.5** Paket *blind* anonim selesai dinilai oleh **2–3 penilai independen** (`results/blind_eval/skor_penilai_*.csv`)
-- [ ] **20.6** Kesepakatan antar-penilai (*Quadratic Weighted Cohen's Kappa* `κ_w`, `mean ± std`, & `results/comparison_quality_chart.png`) terhitung & dianalisis di `results/comparison_analysis.md`
-- [x] **20.7** Hasil perbandingan metrik otomatis tersimpan di `results/comparison.csv` *(kolom kualitas blind akan terisi otomatis saat `--report` dijalankan ulang pasca Langkah 4)*
+- [x] **20.5** Paket *blind* anonim (`10` pasangan) selesai dinilai melalui **Automated Blind LLM-as-a-Judge lintas keluarga** (`gemini-3.5-flash-lite` & `gemini-3.1-flash-lite` × 2 tukar posisi `A↔B` = `40` panggilan berbasis Ground Truth; tersimpan di `results/blind_eval/skor_penilai_llm_*.csv` & `llm_judge_audit.json`, tercatat transparan bukan penilai manusia)
+- [x] **20.6** Kesepakatan antar-juri (*Quadratic Weighted Cohen's Kappa* 4-pass **`κ_w = 0,7974`** *Substansial*; antar-model **`κ_w = 0,8725`** *Hampir Sempurna* dengan `100%` within-±1; audit *position bias* `0,000` & `−0,224` dinetralkan), grafik **`results/comparison_quality_chart.png`** (dicek visual bebas tumpang tindih), & analisis Sub-bab 4.7 di **`results/comparison_analysis.md`** selesai
+- [x] **20.7** Seluruh hasil perbandingan metrik otomatis + kualitas *blind* tersimpan lengkap di `results/comparison.csv` (`20` baris terisi penuh) & `results/comparison_summary.json`
 
 ---
 
@@ -265,16 +266,16 @@ Buat **`scripts/check_comparison_eval.py --offline`** (`0` panggilan API LLM/Tav
 
 ---
 
-## Lembar hasil — Langkah 0–3 terisi (06-12-2026; menunggu penilai blind Langkah 4)
+## Lembar hasil — SELESAI PENUH (08-12-2026)
 
-### A. Pemeriksaan Offline & Telemetri 60 Run (Langkah 2 & 3)
+### A. Pemeriksaan Offline & Telemetri 60 Run + 40 Panggilan Blind Judge (Langkah 2–4)
 
 | Item | Hasil |
 |---|---|
-| `python scripts/check_comparison_eval.py --offline` | **LULUS** (`1,82 s`, seluruh 4 pemeriksaan A–D: dataset 10 query, metrik seragam + kesetaraan `effort='medium'`, checkpoint 60 run + paket *blind* 0 kebocoran label, Weighted Kappa, CSV, & 2 PNG 300 DPI) |
+| `python scripts/check_comparison_eval.py --offline` | **LULUS** (`1,90 s`, seluruh 5 pemeriksaan A–E: dataset 10 query, metrik seragam + kesetaraan `effort='medium'`, checkpoint 60 run + paket *blind* 0 kebocoran label, Weighted Kappa/CSV/PNG 300 DPI, & Blind LLM-as-a-Judge offline + Ground Truth + unswap `BA`) |
 | `reasoning_effort` yang digunakan (kedua sistem) | **`medium`** *(identik pada Multi-Agent & Single-Agent via context manager tanpa mengubah `src/`)* |
 | Total run selesai (`results/comparison_runs.jsonl`) | **`60/60`** — Multi-Agent: **`30/30 ok (100%)`**, `0` retry tool; Single-Agent: **`19/30 ok (63,3%)`**, `2× max_steps_reached`, `9× failed_tool_use` (`Model called python tool`), `29` retry tool |
-| Paket evaluasi *blind* (`results/blind_eval/`) | **Siap dibagikan** — `10` pasangan lengkap (`A=multi: 5`, `B=multi: 5`), **`0` kebocoran label** |
+| Paket evaluasi *blind* & *Blind LLM-as-a-Judge* | **`10` pasangan seimbang (`5:5`, `0` kebocoran)** · Dinilai **`40/40`** panggilan (`311,56 s`, `418.036` tok) oleh **`gemini-3.5-flash-lite`** & **`gemini-3.1-flash-lite`** (2× tukar posisi `AB`/`BA` + Acuan Ground Truth BBCA/BMRI) |
 
 ### B. Perbandingan Metrik Otomatis — Multi-Agent vs Single-Agent (10 Query × 3 Run = 60 Run, `20.3`)
 
@@ -300,12 +301,14 @@ Buat **`scripts/check_comparison_eval.py --offline`** (`0` panggilan API LLM/Tav
 
 *\*Pada `Faktual`, hanya `2/6` run Single-Agent yang tuntas (1 di antaranya `cmp02_r1` berhenti di 4 panggilan LLM dengan `0/6` rasio & `0` URL).*
 
-### D. Evaluasi Kualitas *Blind* & Kesepakatan Antar-Penilai (`20.4`–`20.6`)
+### D. Evaluasi Kualitas *Blind* & Kesepakatan Antar-Juri (`20.4`–`20.6` — *Automated Blind LLM-as-a-Judge*, 4 Pass)
 
-| Dimensi Rubrik (Skala 1–5) | Multi-Agent (`mean ± std`) | Single-Agent (`mean ± std`) | Selisih | Weighted Kappa (`κ_w`) | Agreement `±1` (`%`) |
+> **Protokol transparan:** 2 model lintas keluarga (`gemini-3.5-flash-lite` & `gemini-3.1-flash-lite`) × 2 urutan tukar posisi (`AB`, `BA`) berbasis *Ground Truth* (`data/ground_truth.xlsx` & `data/ground_truth_bmri.xlsx`), **bukan penilai manusia**. Kesepakatan antar-model **`κ_w = 0,8725`** (*Hampir Sempurna*, `100,0%` within-±1 di semua dimensi); audit *position bias* (`Pos1 − Pos2`): `gemini-3.1-flash-lite = 0,000` (`κ_w = 0,7798`), `gemini-3.5-flash-lite = −0,224` (`κ_w = 0,7327`, dinetralkan rata-rata `AB+BA`).
+
+| Dimensi Rubrik (Skala 1–5) | Multi-Agent (`mean ± std`) | Single-Agent (`mean ± std`) | Selisih | Weighted Kappa 4-Pass (`κ_w`) | Agreement `±1` (`%`) |
 |---|---:|---:|---:|---:|---:|
-| **1. Akurasi Faktual** | *(isi setelah penilai blind)* | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
-| **2. Kelengkapan** | *(isi)* | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
-| **3. Struktur & Keterbacaan** | *(isi)* | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
-| **4. Kedalaman Analisis** | *(isi)* | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
-| **Rata-rata Keseluruhan** | *(isi)* | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
+| **1. Akurasi Faktual** | **`3,80 ± 0,61`** | `2,28 ± 0,88` | **`+1,53`** | `0,7551` *(Substansial)* | `94,2%` |
+| **2. Kelengkapan** | **`4,58 ± 0,55`** | `2,73 ± 1,06` | **`+1,85`** | **`0,8660`** *(Hampir Sempurna)* | `98,3%` |
+| **3. Struktur & Keterbacaan** | **`4,73 ± 0,45`** | `3,50 ± 0,72` | **`+1,23`** | `0,7907` *(Substansial)* | `98,3%` |
+| **4. Kedalaman Analisis** | **`4,23 ± 0,62`** | `2,53 ± 0,88` | **`+1,70`** | `0,7780` *(Substansial)* | `96,7%` |
+| **Rata-rata Keseluruhan** | **`4,33 ± 0,66`** | **`2,76 ± 1,00`** | **`+1,58` (`+57,1%`)** | **`0,7974`** *(Substansial)* | **`96,9%`** |

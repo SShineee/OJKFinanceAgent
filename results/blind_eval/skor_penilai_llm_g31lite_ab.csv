@@ -1,0 +1,21 @@
+rater_id,query_id,blind_label,akurasi_faktual,kelengkapan,struktur_keterbacaan,kedalaman_analisis,catatan
+LLM_G31Lite_AB,cmp01,A,3,4,4,3,Akurasi angka cukup baik namun ada beberapa ketidaktepatan minor pada rasio (CAR/LDR). Struktur rapi dan analisis cukup tajam meski ada tag internal yang tidak perlu.
+LLM_G31Lite_AB,cmp01,B,4,5,5,4,"Sangat akurat dan komprehensif. Menyajikan data dengan sangat detail, transparan mengenai basis perhitungan, dan memiliki struktur laporan riset profesional yang sangat baik."
+LLM_G31Lite_AB,cmp02,A,4,5,5,5,Sangat akurat dan transparan mengenai basis data (Bank vs Konsolidasian). Sitasi halaman sangat presisi dan analisis rasio sangat mendalam sesuai standar OJK.
+LLM_G31Lite_AB,cmp02,B,1,2,3,1,Gagal total dalam akurasi angka aset (salah fatal dalam skala triliun ke miliar). Analisis dangkal dan tidak mampu menarik data dari laporan tahunan dengan benar.
+LLM_G31Lite_AB,cmp03,A,4,5,5,5,"Sangat akurat dan komprehensif. Menggunakan data yang tepat sesuai ground truth, menyajikan sitasi halaman yang benar, dan analisis sangat mendalam sesuai standar profesional."
+LLM_G31Lite_AB,cmp03,B,2,2,4,2,"Banyak angka tidak akurat (CAR 30,4% vs 29,76%). Mengklaim NIM dan NPL tidak tersedia padahal data tersedia di laporan. Analisis dangkal dan kurang teliti."
+LLM_G31Lite_AB,cmp04,A,2,4,4,3,"Angka rasio 2024 tidak akurat (misal CAR 29,4% vs 29,36%). Mengklaim tidak ada berita kinerja 2024 padahal data tersedia. Struktur sangat baik namun akurasi data perlu perbaikan."
+LLM_G31Lite_AB,cmp04,B,3,4,5,4,Akurasi angka rasio lebih baik. Transparansi basis perhitungan sangat bagus. Sayangnya mengklaim tren tidak tersedia padahal data 2023 tersedia di laporan yang sama.
+LLM_G31Lite_AB,cmp05,A,2,3,4,3,CAR dan ROE salah hitung. Mengklaim data tidak tersedia padahal tersedia di laporan. Analisis cukup baik namun akurasi angka krusial rendah.
+LLM_G31Lite_AB,cmp05,B,4,4,5,4,Akurasi angka sangat baik dan transparan mengenai keterbatasan data. Struktur laporan sangat profesional dan sesuai standar riset perbankan.
+LLM_G31Lite_AB,cmp06,A,2,2,3,2,Gagal menyajikan data 2025. Banyak angka tidak sesuai dengan Ground Truth dan terdapat kesalahan perhitungan rasio yang signifikan.
+LLM_G31Lite_AB,cmp06,B,4,5,5,5,"Sangat akurat dan komprehensif. Menggunakan data 2025 dengan benar, menyertakan sitasi halaman yang tepat, dan analisis sangat mendalam sesuai konteks regulasi."
+LLM_G31Lite_AB,cmp07,A,2,2,3,2,Banyak data rasio dinyatakan tidak tersedia padahal ada di ground truth. Angka ROA salah hitung dan sitasi halaman tidak akurat.
+LLM_G31Lite_AB,cmp07,B,3,4,4,4,Struktur sangat baik dan transparan mengenai keterbatasan data. Terdapat beberapa ketidakakuratan angka NPL 2023 dan LDR 2023 dibanding ground truth.
+LLM_G31Lite_AB,cmp08,A,2,4,4,3,"Banyak angka rasio (ROA, ROE, NIM, LDR) tidak sesuai dengan Ground Truth. Sitasi halaman sering tidak akurat. Analisis cukup komprehensif namun akurasi data menjadi kelemahan utama."
+LLM_G31Lite_AB,cmp08,B,4,5,5,5,"Akurasi data sangat baik dan sesuai dengan Ground Truth. Struktur laporan sangat profesional, menyajikan tren multi-tahun dengan jelas, dan jujur mengenai keterbatasan data eksternal."
+LLM_G31Lite_AB,cmp09,A,4,5,5,5,Sangat akurat terhadap ground truth. Transparan mengenai data yang tidak tersedia. Analisis tajam dan struktur sangat profesional.
+LLM_G31Lite_AB,cmp09,B,2,2,3,2,Banyak angka rasio keliru (misal NIM dan ROA). Mengklaim NPL/LDR tidak tersedia padahal ada di data. Analisis dangkal dan kurang akurat.
+LLM_G31Lite_AB,cmp10,A,4,5,5,5,Sangat akurat dan komprehensif. Data 2025 disajikan dengan baik. Sitasi halaman sangat detail dan konsisten dengan ground truth. Analisis sangat tajam dan profesional.
+LLM_G31Lite_AB,cmp10,B,2,2,3,2,"Banyak data 2025 dilewatkan. Angka rasio (NIM, ROA) tidak sesuai dengan ground truth. Sitasi halaman sering tidak relevan dengan data yang disajikan."
